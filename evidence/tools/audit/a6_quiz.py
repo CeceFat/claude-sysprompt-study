@@ -7,7 +7,7 @@ For every block quote (<div class="q" data-file= data-cite= data-in=>):
   * the quote is verbatim (case-sensitive, whitespace-normalised) in the cited file;
   * the cite "Model / YYYY-MM-DD / block" matches the file and the quote lies inside that block;
   * data-in lists exactly those of the four current prompts that contain the quote
-    (O = Opus 5.5, F = Fable 5.2, S = Sonnet 5.5, H = Haiku 5.5; each one's latest entry).
+    (O = Opus 5.6, S = Sonnet 5.6, F = Fable 5.2, H = Haiku 5.5; each one's latest entry).
   * the models named in the question's kicker ("四個現行模型" = all four) all carry the first quote.
 For every inline quote (<span class="en">): where it is found (current prompts, other versions,
   overview diffs, external excerpts), for a human to compare with what the sentence around it says.
@@ -29,8 +29,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = sys.argv[1]
 PAGE = sys.argv[2] if len(sys.argv) > 2 else "quiz.html"
-CURRENT = [("O", "claude-opus-5-5"), ("F", "claude-fable-5-2"), ("S", "claude-sonnet-5-5"), ("H", "claude-haiku-5-5")]
-NAMES = [("O", "Opus 5.5"), ("F", "Fable 5.2"), ("S", "Sonnet 5.5"), ("H", "Haiku 5.5")]
+CURRENT = [("O", "claude-opus-5-6"), ("S", "claude-sonnet-5-6"), ("F", "claude-fable-5-2"), ("H", "claude-haiku-5-5")]
+NAMES = [("O", "Opus 5.6"), ("S", "Sonnet 5.6"), ("F", "Fable 5.2"), ("H", "Haiku 5.5")]
 
 norm = lambda s: re.sub(r"\s+", " ", html.unescape(s)).strip()
 strip_tags = lambda s: re.sub(r"<[^>]+>", "", s)
@@ -94,7 +94,7 @@ for n, (attrs, body) in enumerate(secs, 1):
 
     # models named in the kicker must all carry the first block quote
     ktext = norm(strip_tags(kick.group(1)))
-    named = ["O", "F", "S", "H"] if "四個現行模型" in ktext else [c for c, nm in NAMES if nm in ktext]
+    named = ["O", "S", "F", "H"] if "四個現行模型" in ktext else [c for c, nm in NAMES if nm in ktext]
     first = True
     for qattrs, qbody in re.findall(r'<div class="q"([^>]*)>(.*?)</div>', body, re.S):
         nq += 1
@@ -151,7 +151,7 @@ for n, (attrs, body) in enumerate(secs, 1):
             fail("Q%d: inline quote found nowhere: %s" % (n, text[:60]))
         print("   en %-40s | %s" % (" ".join(where), text[:70]))
 
-    for m in re.finditer(r"第 (\d+) 題", strip_tags(body)):
+    for m in re.finditer(r"第 ?(\d+) ?題", strip_tags(body)):
         t = int(m.group(1))
         if not 1 <= t <= len(secs):
             fail("Q%d: cross-reference to question %d, which does not exist" % (n, t))
@@ -162,7 +162,7 @@ for n, (attrs, body) in enumerate(secs, 1):
 count = re.search(r'id="progress">0 / (\d+) 作答', src)
 if not count or int(count.group(1)) != len(secs):
     fail("progress counter does not say %d" % len(secs))
-for m in re.finditer(r"(\d+) 題", src.split("<div id=\"qs\">")[0]):
+for m in re.finditer(r"(\d+) ?題", src.split("<div id=\"qs\">")[0]):
     if int(m.group(1)) != len(secs):
         fail("page header says %s 題 but there are %d questions" % (m.group(1), len(secs)))
 

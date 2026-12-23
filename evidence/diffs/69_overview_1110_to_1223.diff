@@ -1,0 +1,9 @@
+@@ -7 +7,3 @@ description: See updates to the core system prompts on [claude.ai](https://claud
+Claude’s web interface [-([claude.ai](https://claude.ai))-]{+([claude.ai](https://claude.ai)), desktop apps,+} and mobile apps use a system prompt[-to provide up-to-date information, such as the current date, to Claude-] at the start of every conversation. {+It provides Claude with up-to-date information, such as Anthropic’s current models and products.+} The system prompt also encourages certain behaviors, such as [-always providing code snippets in Markdown. This prompt is-]{+discussing topics factually and objectively. Anthropic+} periodically [-updated-]{+updates the system prompt+} to improve Claude’s responses. These[-system prompt-] updates do not apply to the Claude API.
+
+{+For current models, these pages publish one version of the core system prompt, used in some chats with web search turned off. Other chats, including those with web search turned on, use other versions, which these pages don’t publish.+} Some models have multiple dated entries on their pages.
+@@ -9,0 +12,4 @@ Claude’s web interface ([claude.ai](https://claude.ai)) and mobile apps use a
+  {+<Card id="claude-opus-5-6" title="Claude Opus 5.6" icon="file" href="https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-6" />+}
+
+{+  <Card id="claude-sonnet-5-6" title="Claude Sonnet 5.6" icon="file" href="https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-6" />+}
+

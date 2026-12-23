@@ -36,6 +36,23 @@ NEW_COLS = [  # (i, file stem, model, family, date)
     (51, "claude-fable-5-1__October_30_2026__default", "Fable 5.1", "Fable", "2026-10-30"),
     # 第四輪（2026-11-10 重抓）
     (52, "claude-fable-5-2__November_9_2026__default", "Fable 5.2", "Fable", "2026-11-09"),
+    # 第五輪（2026-12-23 重抓）：依條目日期，同日多頁時依模型首發順序；Opus 3 的 2026-05-29 條目是事後上架
+    (53, "claude-opus-3__May_29_2026__default", "Opus 3", "Opus", "2026-05-29"),
+    (54, "claude-haiku-4-5__November_9_2026__default", "Haiku 4.5", "Haiku", "2026-11-09"),
+    (55, "claude-opus-4-5__November_9_2026__default", "Opus 4.5", "Opus", "2026-11-09"),
+    (56, "claude-opus-4-6__November_9_2026__default", "Opus 4.6", "Opus", "2026-11-09"),
+    (57, "claude-sonnet-4-6__November_9_2026__default", "Sonnet 4.6", "Sonnet", "2026-11-09"),
+    (58, "claude-opus-4-7__November_9_2026__default", "Opus 4.7", "Opus", "2026-11-09"),
+    (59, "claude-opus-4-8__November_9_2026__default", "Opus 4.8", "Opus", "2026-11-09"),
+    (60, "claude-fable-5__November_9_2026__default", "Fable 5", "Fable", "2026-11-09"),
+    (61, "claude-sonnet-5__November_9_2026__default", "Sonnet 5", "Sonnet", "2026-11-09"),
+    (62, "claude-opus-5__November_9_2026__default", "Opus 5", "Opus", "2026-11-09"),
+    (63, "claude-opus-5-5__November_9_2026__default", "Opus 5.5", "Opus", "2026-11-09"),
+    (64, "claude-sonnet-5-5__November_9_2026__default", "Sonnet 5.5", "Sonnet", "2026-11-09"),
+    (65, "claude-haiku-5-5__November_9_2026__default", "Haiku 5.5", "Haiku", "2026-11-09"),
+    (66, "claude-fable-5-1__November_13_2026__default", "Fable 5.1", "Fable", "2026-11-13"),
+    (67, "claude-opus-5-6__December_21_2026__default", "Opus 5.6", "Opus", "2026-12-21"),
+    (68, "claude-sonnet-5-6__December_21_2026__default", "Sonnet 5.6", "Sonnet", "2026-12-21"),
 ]
 
 NEW_PHRASES = [
@@ -104,6 +121,31 @@ NEW_PHRASES = [
     "Conversations generally span multiple turns",
     "never writes or helps write a suicide note",
     "never gives calorie targets",
+    # 第五輪（2026-12-23）：Opus 5.6、Sonnet 5.6 與 11 月的舊模型新條目
+    "health_advice",
+    "names the source behind key medical facts",
+    "If a child who is choking",
+    "aims for about 70% of it",
+    "calculate with several numbers",
+    "scripture written before 1929",
+    "can't read print",
+    "a real person's face",
+    "face-swap",
+    "someone else's video game",
+    "no jokes, teasing remarks or clever lines",
+    "alive to be annoyed",
+    "voice message or recording",
+    "it is warm about it",
+    "a moment of warmth",
+    "parental",
+    "bold lead-in",
+    "benzodiazepines",
+    "Claude can help in these areas as usual",
+    "have less confidence in its preconceptions",
+    "claude-opus-5-6",
+    "the most advanced generally available Claude model",
+    "Oct 2026",
+    "Fable 5.2",
 ]
 
 

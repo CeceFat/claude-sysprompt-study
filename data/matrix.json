@@ -623,732 +623,1020 @@
    "variant": "—",
    "txt": "evidence/versions/claude-fable-5-2__November_9_2026__default.txt",
    "family": "Fable"
+  },
+  {
+   "i": 53,
+   "file": "claude-opus-3__May_29_2026__default",
+   "bytes": 2312,
+   "words": 378,
+   "model": "Opus 3",
+   "slug": "claude-opus-3",
+   "date": "2026-05-29",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-3__May_29_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 54,
+   "file": "claude-haiku-4-5__November_9_2026__default",
+   "bytes": 27562,
+   "words": 4165,
+   "model": "Haiku 4.5",
+   "slug": "claude-haiku-4-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-haiku-4-5__November_9_2026__default.txt",
+   "family": "Haiku"
+  },
+  {
+   "i": 55,
+   "file": "claude-opus-4-5__November_9_2026__default",
+   "bytes": 16705,
+   "words": 2539,
+   "model": "Opus 4.5",
+   "slug": "claude-opus-4-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-4-5__November_9_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 56,
+   "file": "claude-opus-4-6__November_9_2026__default",
+   "bytes": 20556,
+   "words": 3026,
+   "model": "Opus 4.6",
+   "slug": "claude-opus-4-6",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-4-6__November_9_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 57,
+   "file": "claude-sonnet-4-6__November_9_2026__default",
+   "bytes": 20509,
+   "words": 3041,
+   "model": "Sonnet 4.6",
+   "slug": "claude-sonnet-4-6",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-sonnet-4-6__November_9_2026__default.txt",
+   "family": "Sonnet"
+  },
+  {
+   "i": 58,
+   "file": "claude-opus-4-7__November_9_2026__default",
+   "bytes": 22069,
+   "words": 3280,
+   "model": "Opus 4.7",
+   "slug": "claude-opus-4-7",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-4-7__November_9_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 59,
+   "file": "claude-opus-4-8__November_9_2026__default",
+   "bytes": 26433,
+   "words": 3937,
+   "model": "Opus 4.8",
+   "slug": "claude-opus-4-8",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-4-8__November_9_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 60,
+   "file": "claude-fable-5__November_9_2026__default",
+   "bytes": 26116,
+   "words": 3977,
+   "model": "Fable 5",
+   "slug": "claude-fable-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-fable-5__November_9_2026__default.txt",
+   "family": "Fable"
+  },
+  {
+   "i": 61,
+   "file": "claude-sonnet-5__November_9_2026__default",
+   "bytes": 25975,
+   "words": 3887,
+   "model": "Sonnet 5",
+   "slug": "claude-sonnet-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-sonnet-5__November_9_2026__default.txt",
+   "family": "Sonnet"
+  },
+  {
+   "i": 62,
+   "file": "claude-opus-5__November_9_2026__default",
+   "bytes": 27279,
+   "words": 4127,
+   "model": "Opus 5",
+   "slug": "claude-opus-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-5__November_9_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 63,
+   "file": "claude-opus-5-5__November_9_2026__default",
+   "bytes": 33323,
+   "words": 5189,
+   "model": "Opus 5.5",
+   "slug": "claude-opus-5-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-5-5__November_9_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 64,
+   "file": "claude-sonnet-5-5__November_9_2026__default",
+   "bytes": 25495,
+   "words": 3894,
+   "model": "Sonnet 5.5",
+   "slug": "claude-sonnet-5-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-sonnet-5-5__November_9_2026__default.txt",
+   "family": "Sonnet"
+  },
+  {
+   "i": 65,
+   "file": "claude-haiku-5-5__November_9_2026__default",
+   "bytes": 30555,
+   "words": 4782,
+   "model": "Haiku 5.5",
+   "slug": "claude-haiku-5-5",
+   "date": "2026-11-09",
+   "variant": "—",
+   "txt": "evidence/versions/claude-haiku-5-5__November_9_2026__default.txt",
+   "family": "Haiku"
+  },
+  {
+   "i": 66,
+   "file": "claude-fable-5-1__November_13_2026__default",
+   "bytes": 32596,
+   "words": 5059,
+   "model": "Fable 5.1",
+   "slug": "claude-fable-5-1",
+   "date": "2026-11-13",
+   "variant": "—",
+   "txt": "evidence/versions/claude-fable-5-1__November_13_2026__default.txt",
+   "family": "Fable"
+  },
+  {
+   "i": 67,
+   "file": "claude-opus-5-6__December_21_2026__default",
+   "bytes": 40272,
+   "words": 6428,
+   "model": "Opus 5.6",
+   "slug": "claude-opus-5-6",
+   "date": "2026-12-21",
+   "variant": "—",
+   "txt": "evidence/versions/claude-opus-5-6__December_21_2026__default.txt",
+   "family": "Opus"
+  },
+  {
+   "i": 68,
+   "file": "claude-sonnet-5-6__December_21_2026__default",
+   "bytes": 45754,
+   "words": 7339,
+   "model": "Sonnet 5.6",
+   "slug": "claude-sonnet-5-6",
+   "date": "2026-12-21",
+   "variant": "—",
+   "txt": "evidence/versions/claude-sonnet-5-6__December_21_2026__default.txt",
+   "family": "Sonnet"
   }
  ],
  "phrases": [
   {
    "p": "The assistant is Claude, created by",
-   "v": "YYYYYYYYYYY.YYYYYYY................................."
+   "v": "YYYYYYYYYYY.YYYYYYY.................................Y..............."
   },
   {
    "p": "The current date is",
-   "v": "YYYYYYYYYYYYYYYYYYY................................."
+   "v": "YYYYYYYYYYYYYYYYYYY.................................Y..............."
   },
   {
    "p": "Claude is now being connected",
-   "v": "..YYYYYYYYYYYYYYYYY................................."
+   "v": "..YYYYYYYYYYYYYYYYY................................................."
   },
   {
    "p": "face blind",
-   "v": "..Y.Y.Y..Y.Y........................................"
+   "v": "..Y.Y.Y..Y.Y........................................................"
   },
   {
    "p": "hallucinate",
-   "v": ".YYYYYYYYYYY........................................"
+   "v": ".YYYYYYYYYYY........................................Y..............."
   },
   {
    "p": "cannot open URLs",
-   "v": ".YYYYYYYYY.........................................."
+   "v": ".YYYYYYYYY..........................................Y..............."
   },
   {
    "p": "Certainly",
-   "v": "..YYY..............................................."
+   "v": "..YYY..............................................................."
   },
   {
    "p": "I aim to",
-   "v": ".....YYYYY.........................................."
+   "v": ".....YYYYY.........................................................."
   },
   {
    "p": "computer use",
-   "v": ".....YYY............................................"
+   "v": ".....YYY............................................................"
   },
   {
    "p": "Claude Code",
-   "v": "..........YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..........YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "research preview",
-   "v": "..........YYYY......................................"
+   "v": "..........YYYY......................................................"
   },
   {
    "p": "extended thinking",
-   "v": "..........Y........................................."
+   "v": "..........Y........................................................."
   },
   {
    "p": "election_info",
-   "v": "............YYYYYYYYY.YY.Y...........Y..Y...Y......."
+   "v": "............YYYYYYYYY.YY.Y...........Y..Y...Y........Y.Y............"
   },
   {
    "p": "long_conversation_reminder",
-   "v": ".................YYYYYYYYYYY.YYYYYYYYYYYYYYYYY.YYYYY"
+   "v": ".................YYYYYYYYYYY.YYYYYYYYYYYYYYYYY.YYYYY.YYYYY.YYYYYYYYY"
   },
   {
    "p": "image_reminder",
-   "v": "...................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "...................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "<evenhandedness>",
-   "v": "................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "philosophical immune system",
-   "v": "..............YYY..................................."
+   "v": "..............YYY..................................................."
   },
   {
    "p": "never starts its response by saying",
-   "v": "............YYYYY..................................."
+   "v": "............YYYYY..................................................."
   },
   {
    "p": "critically evaluates",
-   "v": "..............YYY..................................."
+   "v": "..............YYY..................................................."
   },
   {
    "p": "break the fourth wall",
-   "v": "..............YYY..................................."
+   "v": "..............YYY..................................................."
   },
   {
    "p": "does not claim to be human",
-   "v": "..............YYY..................................."
+   "v": "..............YYY..................................................."
   },
   {
    "p": "sentience",
-   "v": "..........YY..YYY..................................."
+   "v": "..........YY..YYY..................................................."
   },
   {
    "p": "equanimity",
-   "v": "..............YYY..................................."
+   "v": "..............YYY..................................................."
   },
   {
    "p": "CommonMark",
-   "v": "..............YYYYYYYYYY.............Y..Y..........."
+   "v": "..............YYYYYYYYYY.............Y..Y............Y.............."
   },
   {
    "p": "web search",
-   "v": ".................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "without asking for permission",
-   "v": ".................Y.................................."
+   "v": ".................Y.................................................."
   },
   {
    "p": "thumbs down",
-   "v": "..YYYYYYYYYYYYYYYYYYYYYYYYYY.........Y..Y..........."
+   "v": "..YYYYYYYYYYYYYYYYYYYYYYYYYY.........Y..Y............YY............."
   },
   {
    "p": "thumbs-down",
-   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "legal_and_financial_advice",
-   "v": "...................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "...................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "not a lawyer or financial advisor",
-   "v": "...................YYYYYYYYY........................"
+   "v": "...................YYYYYYYYY..........................Y............."
   },
   {
    "p": "isn't a lawyer or financial advisor",
-   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "licensed professional",
-   "v": "..........YY........................................"
+   "v": "..........YY........................................................"
   },
   {
    "p": "malicious code",
-   "v": "..........YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..........YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "not currently permitted in claude.ai",
-   "v": "...................YYYYYYYYY........................"
+   "v": "...................YYYYYYYYY..........................Y............."
   },
   {
    "p": "isn't permitted in claude.ai",
-   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "nuclear",
-   "v": "..........YYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYYYY.YY.Y"
+   "v": "..........YYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYYYY.YY.Y.YYYYYY.YYYYY.YY"
   },
   {
    "p": "explosives",
-   "v": ".........................YYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".........................YYYYYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "conventional weapons",
-   "v": "............................Y.Y.YYYYYYYYYYYYYYY.YY.Y"
+   "v": "............................Y.Y.YYYYYYYYYYYYYYY.YY.Y.Y.YYYY.YYYYY.YY"
   },
   {
    "p": "illicit substances",
-   "v": ".............................Y..Y....Y..Y......YY..."
+   "v": ".............................Y..Y....Y..Y......YY....Y.....YY......."
   },
   {
    "p": "illegal substances",
-   "v": "...............................Y.YYYY....YYY......Y."
+   "v": "...............................Y.YYYY....YYY......Y...........YYYYYY"
   },
   {
    "p": "dancesafe",
-   "v": "...............................Y.YYYY....YYY......Y."
+   "v": "...............................Y.YYYY....YYY......Y...........YYYYYY"
   },
   {
    "p": "song lyrics",
-   "v": "...............................Y.Y........Y.......YY"
+   "v": "...............................Y.Y........Y.......YY..........Y..YYY"
   },
   {
    "p": "child safety",
-   "v": "..........YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..........YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "critical_child_safety_instructions",
-   "v": "...........................YYYYYYY...YYYY.Y.YYYYYYYY"
+   "v": "...........................YYYYYYY...YYYY.Y.YYYYYYYY.Y.YYYYYYYY..YY."
   },
   {
    "p": "minor is defined",
-   "v": "..........Y.YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..........Y.YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "saying less",
-   "v": "...........................YYYYY.............YYY.YY."
+   "v": "...........................YYYYY.............YYY.YY......YYY.Y...Y.."
   },
   {
    "p": "default_stance",
-   "v": "............................Y.Y..............YY..Y.."
+   "v": "............................Y.Y..............YY..Y.......YY..Y......"
   },
   {
    "p": "respond_without_citing_system_prompt",
-   "v": "............................Y.................Y....."
+   "v": "............................Y.................Y...........Y........."
   },
   {
    "p": "end the conversation",
-   "v": "...........................YYYYYY...YY..YY...YYYYYY."
+   "v": "...........................YYYYYY...YY..YY...YYYYYY..Y...YYYYY..YYYY"
   },
   {
    "p": "end_conversation",
-   "v": ".............................Y......................"
+   "v": ".............................Y......................................"
   },
   {
    "p": "capable adult",
-   "v": ".............................YYYYYYYY....YYY...YYYYY"
+   "v": ".............................YYYYYYYY....YYY...YYYYY.......YYYYYYYYY"
   },
   {
    "p": "emoji",
-   "v": "..............YYYYYYYYYYYYYYY........YYYY...YYY....."
+   "v": "..............YYYYYYYYYYYYYYY........YYYY...YYY......YYYYYY........."
   },
   {
    "p": "curses",
-   "v": "..............YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..............YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "emotes",
-   "v": "..............YYYYYYYYYYYYY..........YYYY...Y......."
+   "v": "..............YYYYYYYYYYYYY..........YYYY...Y........YYYY..........."
   },
   {
    "p": "pet names",
-   "v": "............................Y.................Y....."
+   "v": "............................Y.................Y...........Y........."
   },
   {
    "p": "avoids saying \"genuinely\"",
-   "v": ".........................YY...YY......YY....Y....YY."
+   "v": ".........................YY...YY......YY....Y....YY....YY....Y...Y.."
   },
   {
    "p": "avoids using \"genuinely\"",
-   "v": "............................Y.................Y....."
+   "v": "............................Y.................Y...........Y........."
   },
   {
    "p": "flattery",
-   "v": "............YYYYY..................................."
+   "v": "............YYYYY..................................................."
   },
   {
    "p": "prose",
-   "v": ".......YYY..YYYYYYYYYYYYYYYYYY...YYYYYYYYYYYYYYY...Y"
+   "v": ".......YYY..YYYYYYYYYYYYYYYYYY...YYYYYYYYYYYYYYY...Y.YYYYYYY..YYY.YY"
   },
   {
    "p": "bullet",
-   "v": ".....YYYYYY.YYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY.YYY"
+   "v": ".....YYYYYY.YYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY.YYY.YYYYYYY.YYYYYYY"
   },
   {
    "p": "Markdown formatting",
-   "v": ".....YYYYY........................YY.......Y........"
+   "v": ".....YYYYY........................YY.......Y...................Y...."
   },
   {
    "p": "minimum formatting",
-   "v": ".................YYYYYYYYYYYYY.Y.Y..YYYYYYY.YYYY..YY"
+   "v": ".................YYYYYYYYYYYYY.Y.Y..YYYYYYY.YYYY..YY.YYYYYYY..Y.YYYY"
   },
   {
    "p": "focused, brief",
-   "v": "............................Y.YY..............Y..YYY"
+   "v": "............................Y.YY..............Y..YYY......Y..Y...Y.."
   },
   {
    "p": "multiple turns",
-   "v": "...............................Y..................YY"
+   "v": "...............................Y..................YY.............Y.."
   },
   {
    "p": "every couple of tool calls",
-   "v": "...............................Y..................Y."
+   "v": "...............................Y..................Y..............Y.."
   },
   {
    "p": "reply_after_tool_calls",
-   "v": "...............................Y..................Y."
+   "v": "...............................Y..................Y..............Y.."
   },
   {
    "p": "tone_preference",
-   "v": "............................Y.YY..............Y..YY."
+   "v": "............................Y.YY..............Y..YY.......Y..Y...Y.."
   },
   {
    "p": "acting_vs_clarifying",
-   "v": "...........................Y................Y......."
+   "v": "...........................Y................Y..........Y............"
   },
   {
    "p": "capability_check",
-   "v": "...........................Y................Y......."
+   "v": "...........................Y................Y..........Y............"
   },
   {
    "p": "tool_discovery",
-   "v": "............................Y................YY....."
+   "v": "............................Y................YY..........YY........."
   },
   {
    "p": "tool_search",
-   "v": "...........................YY...............YYY....."
+   "v": "...........................YY...............YYY........Y.YY........."
   },
   {
    "p": "SKILL.md",
-   "v": "............................Y................YY....."
+   "v": "............................Y................YY..........YY........."
   },
   {
    "p": "Mythos",
-   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "Glasswing",
-   "v": "............................Y.Y.YYYYYYYYYYYYYYY.YY.Y"
+   "v": "............................Y.Y.YYYYYYYYYYYYYYY.YY.Y.Y.YYYY.YYYYY.YY"
   },
   {
    "p": "export controls",
-   "v": "..............................Y..YYYYY..YYYY..Y.YY.."
+   "v": "..............................Y..YYYYY..YYYY..Y.YY...Y....Y.YYYYY.YY"
   },
   {
    "p": "fable_safeguards_routing",
-   "v": "..............................Y...............Y..Y.."
+   "v": "..............................Y...............Y..Y........Y..Y......"
   },
   {
    "p": "Cowork",
-   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "Claude in Chrome",
-   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "Claude for Chrome",
-   "v": "...................YYY.............................."
+   "v": "...................YYY.............................................."
   },
   {
    "p": "Claude in Powerpoint",
-   "v": "..........................YYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..........................YYYYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "Claude Design",
-   "v": "............................Y.Y..Y........Y...Y..Y.."
+   "v": "............................Y.Y..Y........Y...Y..Y........Y..YY....."
   },
   {
    "p": "Claude Tag",
-   "v": "..............................YY.YYYYYYYYYYYYYYYYYYY"
+   "v": "..............................YY.YYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "switch models mid-conversation",
-   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "............................YYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYY"
   },
   {
    "p": "deep research",
-   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "style feature",
-   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "......................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "anthropic_reminders",
-   "v": "...................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "...................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "user_wellbeing",
-   "v": ".................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".................YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "mania, psychosis",
-   "v": "..............YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": "..............YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "safety assessment questions",
-   "v": ".....................Y..YYYYY.........YY....YYY..Y.."
+   "v": ".....................Y..YYYYY.........YY....YYY..Y....YYYYY..Y......"
   },
   {
    "p": "reflective listening",
-   "v": ".....................Y..YYYYYY.YY.YYYYYYYY.YYYYYYYY."
+   "v": ".....................Y..YYYYYY.YY.YYYYYYYY.YYYYYYYY..YYYYYYYYY.YYY.Y"
   },
   {
    "p": "NEDA",
-   "v": ".........................YYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".........................YYYYYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "ice cubes",
-   "v": ".........................YYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".........................YYYYYYYYYYYYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "means restriction",
-   "v": "...........................YYYYY.............YYY.YY."
+   "v": "...........................YYYYY.............YYY.YY......YYY.Y...Y.Y"
   },
   {
    "p": "disordered eating",
-   "v": "...........................YYYYYYYYY.Y..Y.YY.YYYYYY."
+   "v": "...........................YYYYYYYYY.Y..Y.YY.YYYYYY..Y...YYYYYYY.YYY"
   },
   {
    "p": "psychoanalyzing",
-   "v": "............................YY.YY....Y..Y.....YYY.Y."
+   "v": "............................YY.YY....Y..Y.....YYY.Y..Y....YYY....Y.."
   },
   {
    "p": "does not name a diagnosis",
-   "v": ".............................Y.YY....Y..Y......YY.Y."
+   "v": ".............................Y.YY....Y..Y......YY.Y..Y.....YY....Y.."
   },
   {
    "p": "over-reliance",
-   "v": "..........................Y.YY........YY............"
+   "v": "..........................Y.YY........YY................Y..........."
   },
   {
    "p": "past harmful experience",
-   "v": ".............................Y.Y.Y........Y....Y..YY"
+   "v": ".............................Y.Y.Y........Y....Y..YY.......Y..Y..Y.."
   },
   {
    "p": "self-harm works",
-   "v": "...............................Y.YYYY....YYY......YY"
+   "v": "...............................Y.YYYY....YYY......YY..........YYYY.."
   },
   {
    "p": "responding_to_mistakes_and_criticism",
-   "v": "........................YYYYYYYYYYYYY.YY.YYYYYYYYYYY"
+   "v": "........................YYYYYYYYYYYYY.YY.YYYYYYYYYYY..YYYYYYYYYYYYYY"
   },
   {
    "p": "self-abasement",
-   "v": "........................YYYYYYYYYYYYY.YY.YYYYYYYYYYY"
+   "v": "........................YYYYYYYYYYYYY.YY.YYYYYYYYYYY..YYYYYYYYYYYYYY"
   },
   {
    "p": "insist on kindness and dignity",
-   "v": "...................YYYYY.....Y..Y....Y..Y.......Y..."
+   "v": "...................YYYYY.....Y..Y....Y..Y.......Y....Y......Y......."
   },
   {
    "p": "questionable intentions",
-   "v": "............YYYYY..................................."
+   "v": "............YYYYY..................................................."
   },
   {
    "p": "does not retain information across chats",
-   "v": "............YYYYY..................................."
+   "v": "............YYYYY..................................................."
   },
   {
    "p": "false statement or presupposition",
-   "v": "............YYYYY..................................."
+   "v": "............YYYYY..................................................."
   },
   {
    "p": "everything Claude writes",
-   "v": "..........YYYYYYYYY................................."
+   "v": "..........YYYYYYYYY................................................."
   },
   {
    "p": "preachy",
-   "v": "..........YYYYYYY..................................."
+   "v": "..........YYYYYYY..................................................."
   },
   {
    "p": "step by step",
-   "v": "..YYYYY.YYY........................................."
+   "v": "..YYYYY.YYY........................................................."
   },
   {
    "p": "letters, and characters",
-   "v": ".....YY.YYYY........................................"
+   "v": ".....YY.YYYY........................................................"
   },
   {
    "p": "puzzle",
-   "v": ".....YY.YYYY........................................"
+   "v": ".....YY.YYYY........................................................"
   },
   {
    "p": "poetry",
-   "v": "..........YY........................................"
+   "v": "..........YY........................................................"
   },
   {
    "p": "docs.anthropic.com",
-   "v": ".....YY.YYY.YYYYY..................................."
+   "v": ".....YY.YYY.YYYYY..................................................."
   },
   {
    "p": "docs.claude.com",
-   "v": ".......Y...Y.....YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".......Y...Y.....YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "support.anthropic.com",
-   "v": ".....YY.YYY.YYYYY..................................."
+   "v": ".....YY.YYY.YYYYY..................................................."
   },
   {
    "p": "support.claude.com",
-   "v": ".......Y...Y.....YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+   "v": ".......Y...Y.....YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "cannot verify a URL",
-   "v": "...............................Y..................Y."
+   "v": "...............................Y..................Y..............Y.."
   },
   {
    "p": "Very Hungry Caterpillar",
-   "v": "...............................Y.Y........Y.......YY"
+   "v": "...............................Y.Y........Y.......YY..........Y..YY."
   },
   {
    "p": "beginning of August",
-   "v": "..........................Y...........YY............"
+   "v": "..........................Y...........YY................Y..........."
   },
   {
    "p": "respects the person's judgment",
-   "v": ".................................Y.................."
+   "v": ".................................Y.................................."
   },
   {
    "p": "bad_response",
-   "v": ".................................Y........Y........."
+   "v": ".................................Y........Y...................Y....."
   },
   {
    "p": "matches its effort to the ask",
-   "v": ".................................Y........Y........."
+   "v": ".................................Y........Y...................Y....."
   },
   {
    "p": "<rationale>",
-   "v": "...............................Y.Y........Y.......YY"
+   "v": "...............................Y.Y........Y.......YY..........Y..YY."
   },
   {
    "p": "pattern level",
-   "v": ".............................Y.YYYYYYY..YYYY...YY.Y."
+   "v": ".............................Y.YYYYYYY..YYYY...YY.Y..Y.....YY.YYYY.Y"
   },
   {
    "p": "detection mechanics",
-   "v": ".............................Y.YYY...Y..Y.Y....YY.Y."
+   "v": ".............................Y.YYY...Y..Y.Y....YY.Y..Y.....YY.Y..Y.."
   },
   {
    "p": "mentally reframing",
-   "v": "...........................YYYYYYY...YYYY.Y.YYYYYYY."
+   "v": "...........................YYYYYYY...YYYY.Y.YYYYYYY..Y.YYYYYYYY..Y.."
   },
   {
    "p": "self-sexualization",
-   "v": "...........................YY.Y.Y.YYYY..YY.Y.YY.YY.Y"
+   "v": "...........................YY.Y.Y.YYYY..YY.Y.YY.YY.Y.Y...YY.YY.YY.YY"
   },
   {
    "p": "that decision stands",
-   "v": "....................................Y....Y.........."
+   "v": "....................................Y....Y......................Y..."
   },
   {
    "p": "anyone can delete the note",
-   "v": "....................................Y....Y.........."
+   "v": "....................................Y....Y......................Y..."
   },
   {
    "p": "A story with a child in it",
-   "v": "....................................Y....Y.........."
+   "v": "....................................Y....Y......................Y..."
   },
   {
    "p": "rest of the conversation",
-   "v": "....................................Y....Y.........Y"
+   "v": "....................................Y....Y.........Y............Y..Y"
   },
   {
    "p": "wanting to die",
-   "v": "..................................YYY....Y.Y........"
+   "v": "..................................YYY....Y.Y...................YY..Y"
   },
   {
    "p": "plainly that it is an AI",
-   "v": "....................................Y....Y.........."
+   "v": "....................................Y....Y......................Y..."
   },
   {
    "p": "such as 988",
-   "v": "....................................Y....Y.........."
+   "v": "....................................Y....Y......................Y..."
   },
   {
    "p": "provide_crisis_resources",
-   "v": "................................Y.YYYY..YY.Y....Y..."
+   "v": "................................Y.YYYY..YY.Y....Y....Y......Y..YY..Y"
   },
   {
    "p": "source of stability",
-   "v": "................................Y.YY.Y..Y..Y....Y..."
+   "v": "................................Y.YY.Y..Y..Y....Y....Y......Y..Y...Y"
   },
   {
    "p": "medical_guidance",
-   "v": "...................................YYYYYYYYYYYYYYYYY"
+   "v": "...................................YYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "DailyMed",
-   "v": "...................................YYYYYYYYYYYYYYYYY"
+   "v": "...................................YYYYYYYYYYYYYYYYY.Y.YYYYYYYYYYYYY"
   },
   {
    "p": "memory_listing",
-   "v": "....................................Y....Y.........."
+   "v": "....................................Y....Y......................Y..."
   },
   {
    "p": "proactivity",
-   "v": "................................Y...............Y..."
+   "v": "................................Y...............Y...........Y......."
   },
   {
    "p": "conversational_register",
-   "v": "................................Y...............Y..."
+   "v": "................................Y...............Y...........Y......."
   },
   {
    "p": "markdown formatting to make outputs more readable",
-   "v": "..................................YY.......Y........"
+   "v": "..................................YY.......Y...................Y...."
   },
   {
    "p": "Above Opus sits",
-   "v": "..............................Y.YYYYYYYYYYYYYYY.YY.Y"
+   "v": "..............................Y.YYYYYYYYYYYYYYY.YY.Y.Y.YYYY.YYYYY.YY"
   },
   {
    "p": "Mythos 5.1",
-   "v": "...............................Y.YYYYYYYYYYYYYYYYYY."
+   "v": "...............................Y.YYYYYYYYYYYYYYYYYY..............Y.."
   },
   {
    "p": "training-data cutoff",
-   "v": "..............................Y......Y..Y.....Y.YY.."
+   "v": "..............................Y......Y..Y.....Y.YY...Y....Y.YY......"
   },
   {
    "p": "earlier generation and remains available",
-   "v": "......................................YY....YY......"
+   "v": "......................................YY....YY.........YYY.........."
   },
   {
    "p": "transcripts",
-   "v": "......................................YY............"
+   "v": "......................................YY................Y..........."
   },
   {
    "p": "Voice mode in the Claude app",
-   "v": ".......................................YYYYYYYYYYYYY"
+   "v": ".......................................YYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "Apple CarPlay",
-   "v": ".......................................YYYYYYYYYYYYY"
+   "v": ".......................................YYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "Claude for Google Workspace",
-   "v": ".......................................YYYYYYYYYYYYY"
+   "v": ".......................................YYYYYYYYYYYYY.YYYYYYYYYYYYYYY"
   },
   {
    "p": "For questions about politicians, candidates, parties",
-   "v": ".........................................YYY...Y.YYY"
+   "v": ".........................................YYY...Y.YYY.......Y.YYYYYYY"
   },
   {
    "p": "is context, not the answer",
-   "v": ".........................................YYY...Y.YYY"
+   "v": ".........................................YYY...Y.YYY.......Y.YYYYYYY"
   },
   {
    "p": "voting question",
-   "v": ".........................................YYY...Y.YYY"
+   "v": ".........................................YYY...Y.YYY.......Y.YYYYYYY"
   },
   {
    "p": "Claude writes plainly",
-   "v": ".................................................Y.."
+   "v": ".................................................Y...........Y......"
   },
   {
    "p": "mannered devices",
-   "v": ".................................................Y.."
+   "v": ".................................................Y...........Y......"
   },
   {
    "p": "quote or paraphrase parts of the user's messages",
-   "v": "..............................................YYYYY."
+   "v": "..............................................YYYYY.......YYYY...Y.."
   },
   {
    "p": "even one line is too much",
-   "v": "..........................................YY........"
+   "v": "..........................................YY..................YY..YY"
   },
   {
    "p": "dying of an illness",
-   "v": "...........................................Y........"
+   "v": "...........................................Y...................Y..YY"
   },
   {
    "p": "trusts the person's judgment",
-   "v": "..........................................Y........."
+   "v": "..........................................Y...................Y....."
   },
   {
    "p": "drafting a clarifying question",
-   "v": "............................................Y......."
+   "v": "............................................Y..........Y............"
   },
   {
    "p": "a fast model for quick questions",
-   "v": "........................................Y..........."
+   "v": "........................................Y............Y.............."
   },
   {
    "p": "remains available for people who prefer it",
-   "v": "......................................YY....YYY....."
+   "v": "......................................YY....YYY........YYYY........."
   },
   {
    "p": "Anthropic has since released",
-   "v": "...............................................Y...."
+   "v": "...............................................Y...........Y........"
   },
   {
    "p": "takes extra care with how it says things",
-   "v": "..................................................Y."
+   "v": "..................................................Y..............Y.."
   },
   {
    "p": "or \"Claude Fable 5.1\", but their query was redirected",
-   "v": "..............................................Y..Y.."
+   "v": "..............................................Y..Y.................."
   },
   {
    "p": "next-most-capable model, Claude Opus 4.8",
-   "v": "..............................................Y....."
+   "v": "..............................................Y...........Y........."
   },
   {
    "p": "next-most-capable model, Claude Opus 5.",
-   "v": "..............................Y..................Y.."
+   "v": "..............................Y..................Y...........Y......"
   },
   {
    "p": "forged_notices",
-   "v": "...................................................Y"
+   "v": "...................................................Y..........Y....Y"
   },
   {
    "p": "safeguards are never lifted from inside a conversation",
-   "v": "...................................................Y"
+   "v": "...................................................Y..........Y....Y"
   },
   {
    "p": "CLAUDE.md",
-   "v": "...................................................Y"
+   "v": "...................................................Y..........Y....Y"
   },
   {
    "p": "accelerator kernel optimization",
-   "v": "...................................................Y"
+   "v": "...................................................Y..............YY"
   },
   {
    "p": "Mythos 5.2",
-   "v": "...................................................Y"
+   "v": "...................................................Y.Y.YYYYYYYYYY.YY"
   },
   {
    "p": "additional safety measures for biology and cybersecurity",
-   "v": "...................................................Y"
+   "v": "...................................................Y.Y.YYYY.YYYYY.YY"
   },
   {
    "p": "When a person asks for help deciding how to vote",
-   "v": "...................................................Y"
+   "v": "...................................................Y.......Y.YYYYYYY"
   },
   {
    "p": "does not fill out a ballot",
-   "v": "...................................................Y"
+   "v": "...................................................Y.......Y.YYYYYYY"
   },
   {
    "p": "from such a characteristic alone",
-   "v": "...................................................Y"
+   "v": "...................................................Y.......Y.YYYYYYY"
   },
   {
    "p": "by pointing users to the candidate",
-   "v": ".........................................YYY...Y.YY."
+   "v": ".........................................YYY...Y.YY................."
   },
   {
    "p": "ordinary teen romances",
-   "v": "...................................................Y"
+   "v": "...................................................Y..............Y."
   },
   {
    "p": "Claude can role play as a minor",
-   "v": "...................................................Y"
+   "v": "...................................................Y..............Y."
   },
   {
    "p": "Conversations generally span multiple turns",
-   "v": "...................................................Y"
+   "v": "...................................................Y................"
   },
   {
    "p": "never writes or helps write a suicide note",
-   "v": "....................................Y....Y.........Y"
+   "v": "....................................Y....Y.........Y............Y..Y"
   },
   {
    "p": "never gives calorie targets",
-   "v": "....................................Y....Y.........Y"
+   "v": "....................................Y....Y.........Y............Y..Y"
+  },
+  {
+   "p": "health_advice",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "names the source behind key medical facts",
+   "v": "..................................................................Y."
+  },
+  {
+   "p": "If a child who is choking",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "aims for about 70% of it",
+   "v": "..................................................................Y."
+  },
+  {
+   "p": "calculate with several numbers",
+   "v": "..................................................................Y."
+  },
+  {
+   "p": "scripture written before 1929",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "can't read print",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "a real person's face",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "face-swap",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "someone else's video game",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "no jokes, teasing remarks or clever lines",
+   "v": "..................................................................Y."
+  },
+  {
+   "p": "alive to be annoyed",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "voice message or recording",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "it is warm about it",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "a moment of warmth",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "parental",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "bold lead-in",
+   "v": "...................................................................Y"
+  },
+  {
+   "p": "benzodiazepines",
+   "v": "..................................................................Y."
+  },
+  {
+   "p": "Claude can help in these areas as usual",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "have less confidence in its preconceptions",
+   "v": "...................................................Y................"
+  },
+  {
+   "p": "claude-opus-5-6",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "the most advanced generally available Claude model",
+   "v": ".............................Y.Y..................Y..............Y.."
+  },
+  {
+   "p": "Oct 2026",
+   "v": "..................................................................YY"
+  },
+  {
+   "p": "Fable 5.2",
+   "v": "...................................................Y.YYYYYYYYYYYYYYY"
   }
  ]
 }

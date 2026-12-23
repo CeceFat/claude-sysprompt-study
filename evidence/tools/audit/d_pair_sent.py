@@ -1,6 +1,8 @@
 """Sentence-level comparison of any two versions, same method as d_f51_f52_sent.py: tags and list
 dashes are ignored; a sentence is identical, edited (similarity >= 0.6, paired one-to-one), or
-present in only one of the two versions.
+present in only one of the two versions. Since 2026-12-23 an edited pair must also be similar word by
+word (>= 0.4): two short unrelated sentences of Opus 5.5 and Opus 5.6 had been paired because their
+letters happened to match. None of the other comparisons in the reports changes.
 
 Mode `length` instead counts, for every label given, the general instructions about how long, dense,
 direct or repetitive a reply should be. The list is hand-made (LENGTH_STARTS): a sentence counts when
@@ -77,6 +79,11 @@ def words(xs):
     return sum(len(x.split()) for x in xs)
 
 
+def word_ratio(s, t):
+    a, b = (re.findall(r"[a-z0-9']+", x.lower()) for x in (s, t))
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+
 if sys.argv[2] == "length":
     for lab in sys.argv[3:]:
         v = L[lab]
@@ -101,7 +108,7 @@ for i, (_, s, _) in enumerate(ar):
         if min(len(s), len(t)) * 2.5 < max(len(s), len(t)):
             continue
         r = difflib.SequenceMatcher(None, s, t, autojunk=False).ratio()
-        if r >= 0.6:
+        if r >= 0.6 and word_ratio(s, t) >= 0.4:
             cands.append((r, i, j))
 cands.sort(reverse=True)
 pa, pb = {}, {}

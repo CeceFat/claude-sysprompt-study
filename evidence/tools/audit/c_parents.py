@@ -9,6 +9,7 @@ report/audit-2026-11-10-zh-TW.md.
 
 Usage: python -I c_parents.py <repo_root>
 """
+import collections
 import difflib
 import os
 import re
@@ -27,20 +28,27 @@ CASES = [
     ("S5.5@260928", "S5@260630", "O5.5@260922"),    # F-56
     ("H5.5@261007", "S5.5@260928", "O5.5@260922"),  # checked, no finding
     ("F5.2@261109", "F5.1@261030", "O5.5@261027"),  # round 4
+    ("O5.6@261221", "O5.5@261109", "F5.2@261109"),  # round 5
+    ("S5.6@261221", "S5.5@261109", "H5.5@261109"),  # round 5
+    ("S5.6@261221", "S5.5@261109", "O5.6@261221"),  # round 5, same-day pair
+    ("O4.5@261109", "O4.5@260118", "O4.6@261030"),  # round 5
 ]
 INNER = {"user", "response", "rationale", "example", "bad_response", "good_response"}
 
 
-def best(line, other):
-    b = 0.0
+def near_line(line, other):
+    """True when some line of `other` has similarity >= 0.8 with `line`.
+
+    difflib is slow, so pairs that cannot reach 0.8 are skipped first: the letters two lines
+    share put a ceiling on ratio(). This only saves time; the answer is the same.
+    """
+    c = collections.Counter(line)
     for o in other.lines:
-        # a ratio of 0.8 is impossible when one line is less than half as long as the other
-        if min(len(o), len(line)) * 2 < max(len(o), len(line)):
+        if 2.0 * sum((c & collections.Counter(o)).values()) < 0.8 * (len(line) + len(o)):
             continue
-        r = difflib.SequenceMatcher(None, line, o, autojunk=False).ratio()
-        if r > b:
-            b = r
-    return b
+        if difflib.SequenceMatcher(None, line, o, autojunk=False).ratio() >= 0.8:
+            return True
+    return False
 
 
 def blocks(v):
@@ -50,8 +58,8 @@ def blocks(v):
 def shares(t, a, b, near):
     w = {"A": 0, "B": 0, "AB": 0, "none": 0}
     for l in t.lines:
-        ina = l in a.lineset or (near and best(l, a) >= 0.8)
-        inb = l in b.lineset or (near and best(l, b) >= 0.8)
+        ina = l in a.lineset or (near and near_line(l, a))
+        inb = l in b.lineset or (near and near_line(l, b))
         w["AB" if ina and inb else "A" if ina else "B" if inb else "none"] += len(l.split())
     return {k: 100.0 * x / t.words for k, x in w.items()}
 

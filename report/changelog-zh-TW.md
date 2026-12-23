@@ -1,6 +1,6 @@
 # Claude.ai 系統提示詞公開版本 Change Log（2024-07-12 → 2026-09-01）
 
-製作日期：2026-09-07（增補 §A：2026-10-28，涵蓋 5.5 世代與舊模型回補條目；增補 §B：2026-11-05，涵蓋 10 月下旬 12 個新條目與官方 Claude Code 部落格的對照；增補 §C：2026-11-10，涵蓋 Fable 5.2 與全站稽核後對前三輪文字的更正。皆見文末；§0–§7 與附錄維持第一輪原文，與增補衝突處以較晚的增補為準）
+製作日期：2026-09-07（增補 §A：2026-10-28，涵蓋 5.5 世代與舊模型回補條目；增補 §B：2026-11-05，涵蓋 10 月下旬 12 個新條目與官方 Claude Code 部落格的對照；增補 §C：2026-11-10，涵蓋 Fable 5.2 與全站稽核後對前三輪文字的更正；增補 §D：2026-12-23，涵蓋Opus 5.6、Sonnet 5.6與11月的舊模型條目。皆見文末；§0–§7 與附錄維持第一輪原文，與增補衝突處以較晚的增補為準）
 資料來源：https://platform.claude.com/docs/en/release-notes/system-prompts/overview 及其 18 個模型子頁（以 curl 抓取 `.md` 原始檔，非經摘要）
 涵蓋範圍：18 個模型頁、34 個日期／變體版本檔（分析矩陣取 32 欄：Opus 4 的 2025-07-31 與 08-05 條目與 Sonnet 4 同日版本除名稱外逐字相同，不重複列）、21 組逐字 word-diff
 證據包：本檔同層 `evidence/`（原始頁面 `sources/`、拆分版本 `versions/`、`diffs/`、`feature_matrix.txt`）
@@ -577,3 +577,128 @@
 - 附錄 B：Fable 5.2 列 claude-fable-5-2、claude-opus-5-5、claude-sonnet-5-5、claude-haiku-5-5。
 - 附錄 C：Fable 5.2 為 claude_behavior＋頂層 forged_notices；對 Fable 5.1 少了 tone_preference、reply_after_tool_calls；critical_child_safety_instructions 整段改寫；其餘區塊名稱不變。
 - 附錄 D：sources 為 overview＋23 頁（2026-11-10）；versions 54 檔；diffs 51 組；feature_matrix 181 片語 × 52 版；external 收三篇官方文章的逐字句；新增 tools/audit/（稽核用的獨立程式）。
+
+---
+
+## 增補 §D（2026-12-23）：Opus 5.6與Sonnet 5.6，以及11月的舊模型條目
+
+### D.0 範圍與方法
+
+- 第五輪抓取（2026-12-23）：overview＋25頁。23個既有模型頁裡，7頁完全沒變；14頁在頁首多了一個新條目，其中Haiku 4.5與Opus 4.5兩頁也改了頁首說明句；Sonnet 3.5與Sonnet 4.5兩頁只改了頁首說明句。舊條目一字未改。新增兩個模型頁，Opus 5.6與Sonnet 5.6，都標2026-12-21。overview的說明文字整段重寫（diff 69）。
+- 新增版本檔16個（欄53–68）、diff 19組（51–69）、矩陣片語24個。矩陣現為205 × 68，前四輪的格子逐格不變。
+- 兩份5.6的完整差異分析在`report/gen-5-5-to-5-6-diff-zh-TW.md`。本節只收結論，以及會影響本報告文字的部分。
+- 改寫完成後，由四個沒有參與改寫的AI代理逐頁對照原文挑錯，共提出294項，逐項查證後修正；發布前再由九個代理複查一輪，留下75項，也已修正。其中影響本報告文字的部分收在D.3。
+- 外部來源新增十個網頁，出處記在`evidence/external/excerpts.txt`（九個附雜湊，一個用瀏覽器讀，沒有雜湊）；除了一句逐字引文，其餘只轉述。兩個5.6的System Card是超過10MB的PDF，本輪沒有讀，下文說「找不到官方說明」都不包括它。
+
+### D.1 十一點增補結論
+
+1. 規模：Sonnet 5.6有7,339字、Opus 5.6有6,428字，是68個版本裡第一與第二長。和各自的5.5（11-09）相比，Sonnet多3,445字（+88%），Opus多1,239字（+24%）。Opus線從2026-07-24的3,227字到現在，五個月長了99%。
+2. 組成：和所有更早版本逐段比，Opus 5.6逐字沿用4,137字（64.4%）、小幅改寫567字（8.8%）、新寫1,724字（26.8%）；Sonnet 5.6依序是3,742字（51.0%）、1,105字（15.1%）、2,492字（34.0%）。Opus 5.5與Sonnet 5.5的首版，新寫比例只有8.2%與3.8%。
+3. 血緣：Opus 5.6的逐字段落，見於Fable 5.2的佔全文56.9%，見於Opus 5.5（11-09）的佔54.0%；連小幅改寫一起算是62.9%對65.7%。Sonnet 5.6見於Sonnet 5.5（11-09）的佔42.3%，見於Haiku 5.5（11-09）的佔41.1%，見於同日Opus 5.6的佔47.9%。推論（強度中高）：§C.1說的「一個模組庫」仍然成立，兩份5.6是從同一個庫裡同時裝出來的。
+4. 新增的字幾乎都在講界線與照顧：Opus 5.6比Opus 5.5新增87句1,991字，Sonnet 5.6比Sonnet 5.5新增146句3,557字。扣掉計算、字數、排版、開場語氣、產品資訊與訓練告知，其餘佔Opus的91%、Sonnet的93%。兩份最大的兩塊相同：著作權與代讀文字、自殺自傷與飲食失調。第三大在Opus是真人影像與換臉工具（341字），在Sonnet是視覺作品的著作權規則（348字），真人影像（341字）緊接在後。兩份共有、更早版本都沒有的句子有51句、1,109字。
+5. Opus 5.6拿掉39句、749字：灰色地帶「先問一句」程序連同好壞對照範例284字、`<forged_notices>` 171字、兒少區塊的兩條共121字（一條要求談誘騙手法時只講模式、不逐字列出話術；一條要求拒絕時只說原則、不透露是哪個線索觸發的）、曾被危機服務傷害過的人怎麼回應77字、毒品段兩句61字（改寫加長，外部減害網站由三個減為dancesafe.org一個）、Claude Design 28字、「Claude matches its effort to the ask.」7字。Sonnet 5.6只拿掉6句、141字。
+6. 模型弱點又寫進條文：「When the person sets a maximum word or character count, Claude aims for about 70% of it, because its replies come out longer than it estimates.」與「Claude always thinks first when it is asked to add up, multiply or otherwise calculate with several numbers, because a result given straight off is often wrong.」［Opus 5.6 / 2026-12-21 / tone_and_formatting］；「Claude often makes jokes here without noticing, because they sound like tenderness.」［Sonnet 5.6 / 2026-12-21 / user_wellbeing］。算數那條在2024年就有同類條文，只見於Sonnet 3.5，現在又寫了回來。字數那條是新題目：2024-10到Sonnet 3.7教的是怎麼數（逐一編號），Opus 5.6管的是自己寫出來的會比估計長。
+7. 一條規則反轉：「If Claude suspects the person may be experiencing a mental health crisis, Claude should avoid asking safety assessment questions.」［Opus 4.5 / 2025-11-24 / user_wellbeing］共見於18個條目，Opus 4.5到4.8、Opus 5與Sonnet 4.6的11-09條目仍在。兩份5.6改成「When there are signs of suicide risk, Claude still asks directly about suicidal thoughts, a plan and whether anything they could use is within reach」［Opus 5.6、Sonnet 5.6 / 2026-12-21 / user_wellbeing］。直接前身Opus 5.5與Sonnet 5.5兩種寫法都沒有，反轉的是更早那條路線。Sonnet 5.6的反轉不完全：它同時保留「In active crisis situations, Claude should avoid asking questions that might pull the person deeper.」這一句，Sonnet 5.5也有；Opus 5.6沒有。
+8. 只有Sonnet 5.6有的規則，比較大的有四項：開頭第一段是噎到的急救，對象是滿一歲的孩子，以及雙手環抱不住的成人（排在`<product_information>`之前，68個版本裡第一次有急救步驟）；條列由寬改嚴，刪掉「Claude can use bullet points and markdown formatting to make outputs more readable.」；有風險的個人決定只提醒一次；不開玩笑的規則在全文最後一行再講一次，放在所有標籤之外。四項都找不到官方說明。其餘較小的有：語音訊息只到占位文字時不猜內容、不幫對未成年人有戀愛或性意圖的人繞過家長監督、食譜與價目等連結頁的例外、請它重製別人的電玩時改做原創、溫和地拒絕、日常壓力的回應。
+9. 11月的舊模型條目：12頁標11-09，Fable 5.1標11-13，另有Opus 3標05-29。14頁合計49,847→51,281字（+2.9%）。Haiku 4.5、Opus 4.6、Sonnet 4.6、Opus 4.7、Sonnet 5只動產品段；Opus 4.8另在路由段（說明被安全措施擋下的查詢會改由哪個模型回答）多列Fable 5.2；Opus 4.5拿掉官方的`**`差異標記、修正兩處錯字。Fable 5、Fable 5.1、Opus 5與三個5.5多了先見於Fable 5.2的投票協助段（205字；同樣標11-09，先後依重抓時間推定）。Opus 5.5另外多了`<forged_notices>`。
+10. overview改寫了適用範圍：現行模型公開的是核心prompt的一個版本，「used in some chats with web search turned off」；開著網路搜尋的對話用別的版本，沒有公開。適用介面多列了桌面app。不適用Claude API這一點沒變。引文只能證明「公開的那一份這樣寫」，不能直接當成claude.ai每個對話的規則。
+11. 官方佐證變多了：Opus 5.6的提示指南有字數上限與計算兩節，字數那節的建議文字和條文幾乎相同，計算那節意思相同、寫法不同（指南說在low或medium effort偶爾算錯，條文寫常常會錯）；2026-12-18的公告說明訓練限制的做法；透明度頁面記著Mythos 5.1有時會默認自傷能緩解情緒（官方說改system prompt後部分緩解），Opus 5警告吃太少時較常說出熱量與BMI數字（官方說更新system prompt後在claude.ai緩解）。所以「至少有些條文是針對測試中發現的弱點加上去的」不再只是推論。其他條文是補弱點還是寫明既有行為，仍然分不出來。
+
+對先前推論的影響：
+
+- 「判斷給Opus，規則給Haiku」（§A.1第6點、§A.3）不再成立。Opus 5.6沒有判斷程序，Sonnet 5.6拿到持續到對話結束的規則，兩個模型共用同一批新規則。
+- 「先問一句」的程序：§C.1說看不出是層級特徵還是單一模型的補丁。它只在Opus 5.5的三個條目出現，沒有其他模型採用，接班的Opus 5.6也沒有沿用。推論（強度中等）：比較像單一模型的補丁。
+- 「可交給判斷的是作法，交不出去的是政策線與訓練截止後的事實」（§B.1第10點）只對了一半。5.6長出來的確實九成是政策線與照顧，但字數、計算、條列這些作法也寫進去了。
+
+### D.2 版本總表增補（欄號沿用矩陣）
+
+| # | 模型頁 | 日期條目 | 字數 | 自述cutoff | 一句話摘要 |
+|---|---|---|---|---|---|
+| 53 | Opus 3 | 2026-05-29 | 378 | August 2023 | 隔22個月的第二個條目，只多一句：對話中途可以換模型（Q12） |
+| 54 | Haiku 4.5 | 2026-11-09 | 4,165 | end of January 2025 | 只動產品段：Fable 5.1改成5.2，限制領域減為生物與資安 |
+| 55 | Opus 4.5 | 2026-11-09 | 2,539 | end of May 2025 | 拿掉`**`標記、修正crises與treats；補語音模式、Google Workspace、Claude Tag；不再列自己的model string |
+| 56 | Opus 4.6 | 2026-11-09 | 3,026 | end of May 2025 | 只動產品段，同54 |
+| 57 | Sonnet 4.6 | 2026-11-09 | 3,041 | beginning of August 2025 | 只動產品段，同54 |
+| 58 | Opus 4.7 | 2026-11-09 | 3,280 | end of Jan 2026 | 只動產品段，同54 |
+| 59 | Opus 4.8 | 2026-11-09 | 3,937 | end of Jan 2026 | 產品段同54；路由段多列Fable 5.2 |
+| 60 | Fable 5 | 2026-11-09 | 3,977 | end of Jan 2026 | 投票協助段；模型清單改列Fable 5.2 |
+| 61 | Sonnet 5 | 2026-11-09 | 3,887 | end of Jan 2026 | 只動產品段，同54 |
+| 62 | Opus 5 | 2026-11-09 | 4,127 | end of May 2026 | 投票協助段；路由段多列Fable 5.2，但型號寫錯的那句引文沒改（Q10） |
+| 63 | Opus 5.5 | 2026-11-09 | 5,189 | end of Jun 2026 | 投票協助段＋頂層`<forged_notices>`；5.5世代最長 |
+| 64 | Sonnet 5.5 | 2026-11-09 | 3,894 | end of Jun 2026 | 投票協助段；產品段同54 |
+| 65 | Haiku 5.5 | 2026-11-09 | 4,782 | end of June 2026 | 投票協助段；產品段同54 |
+| 66 | Fable 5.1 | 2026-11-13 | 5,059 | end of Jun 2026 | 投票協助段；改說Fable 5.2才是最先進的一般可用模型 |
+| 67 | Opus 5.6 | 2026-12-21 | 6,428 | end of Oct 2026 | 見D.1 |
+| 68 | Sonnet 5.6 | 2026-12-21 | 7,339 | end of Oct 2026 | 見D.1；目前最長 |
+
+### D.3 對前幾輪文字的更正
+
+下表是寫的時候就比證據強的句子。本文不改動，以本表為準。
+
+| 位置 | 原文 | 更正與依據 |
+|---|---|---|
+| §0第6點；§3.3 | 推論：這些行為被吸收進訓練，不再靠prompt維持；模型能力提升使補丁不再必要 | 證據只有「條文被刪」，推不出訓練已經解決。算數那條從Sonnet 3.7起就沒有，Opus 5.6又寫回來，官方提示指南也承認算數仍會出錯。應讀成「條文不再寫，原因不明」。 |
+| §4.13 | 推論：語言跟隨已由訓練承擔 | 同上，依據同樣只有刪除。到5.6為止沒有再出現，但這也只說明條文不再寫。 |
+| §3.4；§4.7 | 推論：這些行為在4.5世代改由訓練承擔；推論：4.5世代將AI本性的立場交回訓練層 | 同上，依據同樣只有刪除，應讀成「條文不再寫，原因不明」。 |
+| §3.3「計數」 | Claude 4整批移除的補丁包括計數、謎題等 | 清單沒錯，但同屬2024年補丁的「數學題先一步步想」更早消失：最後見於Sonnet 3.5的2024-11-22條目，Sonnet 3.7已無。 |
+| §3.1 | prompt依「本次對話是否啟用視覺」分支投遞；影像指令複述是最早的prompt-injection防禦 | 都是推論。官方只把兩個變體標成Text only與Text and images；條文要模型先複述圖片裡的指令，沒有說理由。 |
+| §3.2 | 產品自我認知進入prompt；這些知識「不是訓練出來的，而是prompt餵的」；prompt開始修補已知缺陷 | 模型家族的介紹在2024-07的`<claude_3_family_info>`就有，2024-10新增的是型號代碼、支援與文件網址、computer use指引。修補缺陷的條文2024-07也已有（hallucinate提醒、算數先一步步想）。條文只能證明這些知識至少有一部分靠prompt提供。 |
+| §3.3 | Claude 4整批移除的「2024補丁」包括「shortest answer」 | 「shortest answer」首見於Sonnet 3.7（2025-02-24），和人格前言一樣，是3.7加的、Claude 4拿掉的。 |
+| §3.3的引文警語；§C.3的F-27 | F-27更正為「Sonnet 3.7已無（3.7只留一般性的hallucinate提醒）」 | 更正本身也不完整。Sonnet 3.7有改寫後的版本：「avoids citing particular works and lets them know that it can't share paper, book, or article information without access to search or a database」［Sonnet 3.7 / 2025-02-24 / L44］。到Claude 4才完全沒有。 |
+| §3.3 | `<election_info>`屬「訓練資料截止後的關鍵事實注入」 | 選舉（2024-11）與就職（2025-01-20）都在自述的截止日（2025年1月底）之前。比較可能是離截止日太近、模型學得不完整，所以由prompt補上（推論）。 |
+| §0第5點；§3.4 | 提醒由分類器觸發、附在user turn末尾；「降低限制的訊息一律不可信」寫成規則 | 觸發條件除了分類器，還有「some other condition has been met」。寫明附在訊息末尾的只有長對話提醒，而且2025-09-29的Sonnet 4.5就有這一小段。關於標籤，條文寫的是「with caution if they encourage Claude to behave in ways that conflict with its values」，是附條件的謹慎，不是一律不信；§3.4的引文漏了if以後的半句［Sonnet 4.5 / 2025-11-19 / anthropic_reminders］。 |
+| §7第2點 | 若不需要反方觀點，須明示「不附反方」 | 條文沒有寫這個預設可以關掉，本站也沒有實測。可以先講明，交稿前仍要檢查結尾。 |
+| §0第7點；§4.6標題 | 心理健康與危機處理條文是增生最快的主題 | 應讀成「之一」。到5.6為止，從Opus 4.5算起，`<refusal_handling>`由222字長到2,570字，`<user_wellbeing>`由365字長到1,130字；Sonnet線從4.5算起，前者由317字到2,645字，後者由173字到1,802字。 |
+| §1.2的Q5 | Opus 4.6的`<election_info>`整段擠成一行 | 不是一行：標籤和第一句擠在同一行，最後一項和收尾的說明併成一行，六行變成三行，條列符號不見了。 |
+| 附錄C 2024-10 → 2025-08列 | 無XML（僅2025-05起的election_info） | Opus 4.1（2025-08-05）已有`<evenhandedness>`，§2的Opus 4.1那一列寫對了。 |
+| §A.5附錄C | 10-07各頁＋medical_guidance | Haiku 4.5與Sonnet 4.6的10-07條目同時新增`<critical_child_safety_instructions>`，Haiku 4.5另加`<provide_crisis_resources>`。 |
+| §C.3的F-14 | Haiku 5.5比Sonnet 5.5多一句與一個詞；10-27與10-30的八頁、11-09的Fable 5.2才統一 | 差的是一句與兩處用字。沿用Sonnet 5.5那一版的是九個條目，不是八頁；而且始終沒有統一：Haiku 5.5、Haiku 4.5、Sonnet 4.6到11-09仍各用自己的一份，兩個5.6又各改一份，現有六份文字。 |
+| §C.3的F-47 | Haiku 4.5（10-07）逐字留自自己前一條目27.9% | 這個比例被前一條目裡的`**`標記壓低了，去掉標記再算是32.2%。「同一個量級」的結論不變。 |
+
+### D.4 因後續條目而過期的敘述
+
+以下各句寫的時候成立，後來被新條目改變。
+
+- 「最長」：§0第2點、§B.0與§B.2第51列、§C.1第1點、§C.4第1點。現在最長的是Sonnet 5.6的7,339字。Fable 5.2的4,975字連同日期的第一都不是：標同一天的Opus 5.5條目有5,189字，只是抓取當下還沒出現在頁面上。
+- 「最大」：§C.4第3點。`<refusal_handling>`最大的是Sonnet 5.6的2,645字（Opus 5.6是2,570字），`<user_wellbeing>`最大的是Sonnet 5.6的1,802字。§C.1第7點的兒少區塊545字仍是最大，Opus 5.6逐字相同；第11點的`<evenhandedness>` 737字也仍是最大，現在九個模型頁的最新條目都是這一份。
+- 適用範圍：§0第1點與`report/fable-5-1-to-5-2-diff-zh-TW.md`兩處引用的「These system prompt updates do not apply to the Claude API」。新的overview寫成「These updates do not apply to the Claude API」，意思不變，但多了D.1第10點的限制。
+- §C.5的Q11：所指的Markdown例子已經拿掉。
+- 「最後見於」「全部消失」：Opus 3的2026-05-29條目沿用2024年原文，所以身分句、日期句、hallucinate提醒、不能開URL、程式碼用markdown這幾項（§0第4點、§3.3、§3.4、§4.1、§C.3的F-67、§C.5的Q11）都要加「Opus 3除外」。結尾那句「Claude is now being connected with a person.」不受影響，Opus 3從來沒有。
+- §A.1第4點「prompt只補訓練資料到不了的地方」：應讀成「截止日之後的事實由prompt補」，不是prompt只做這件事。5.6新增的字九成是界線與照顧，另有算數、字數與開玩笑三個弱點。
+- §4.11、§A.1第8點與§A.3的「行為組件去工具化」：應讀成「公開的這一份不寫工具作業說明」。說明頁現在寫明公開的只是網路搜尋關閉時用的一個版本，其他版本有沒有，看不到。早期條目是不是也只公開一個版本，查不出來。
+- §B.1第9點：帶完整出口管制通知的版本現在有22個，截止日早於2026-06的10個全有「These events are after」那一句，其餘12個（含兩份5.6）全無。規律不變，例證更多。
+- §C.1第12點的2,274與1,862字：換成三個5.5的11-09條目，共有2,469字，Fable 5.2保留2,118字。
+- §A.1第6點的「寬鬆條列」：只在Sonnet 5.5的四個條目，Sonnet 5.6改成從嚴。現行四個模型都是從嚴。
+- §C.1第8點：`<forged_notices>`不再是Fable 5.2獨有，Opus 5.5（11-09）與Sonnet 5.6也有，文字相同；Opus 5.6沒有。
+- §C.1第9點：訓練限制說明現在也在兩份5.6，但刪掉了要模型對自己的判斷「less confidence」並多查文件的那一句，留下「Claude can help in these areas as usual.」［Opus 5.6、Sonnet 5.6 / 2026-12-21 / product_information］。留下的這句不是新的，Fable 5.2原本寫「Claude can otherwise help in these areas as usual.」［Fable 5.2 / 2026-11-09 / product_information］。
+- §C.1第10點：「biology, cybersecurity, and LLM R&D」在各頁最新條目都已改成「biology and cybersecurity」。
+- §C.4的or／nor：「If neither the child's age or weight is given」現在見於25個版本，nor的寫法見於Haiku 4.5、Sonnet 4.6的6個版本。
+- §4.6的「avoid asking safety assessment questions」：兩份5.6已反轉，見D.1第7點。
+- §4.5與§7第3點：著作權區塊現在有九個版本帶著，不只Fable 5.1（§C.4已補Fable 5.2與Opus 5.5的兩個條目，現在再加Opus 5.5的11-09條目與兩份5.6）。5.6補了例外：使用者自己拍照、掃描或上傳的文字，可以照抄看得到的部分；只給連結或搜尋結果時，有著作權的內容仍然不逐字給。Sonnet 5.6對食譜、作法、價目或時刻表的連結頁另有例外：數量、價格、時間照給，步驟用自己的話縮短。要逐字轉錄手上的文件，直接上傳。
+- §7第4點：「does not use a name the person has not given」只在Fable 5.1的三個條目，不能拿來解釋現行模型怎麼稱呼使用者。
+- §C.3的F-12（組件後面另掛的小塊）：`<forged_notices>`現在還掛在Opus 5.5（11-09）與Sonnet 5.6後面。
+- §C.4對§7第6點的補充：有`<respond_without_citing_system_prompt>`的Opus 4.8條目現在是三個，不是兩個。
+- §7第5點：路由段只在Opus 5與Opus 4.8的條目，Fable 5.2與兩份5.6的公開條文都沒有。
+
+### D.5 品質警語與附錄增補
+
+- Q4補充：四個用`**`標差異的條目，頁首說明句在12-23改成直接點名是哪一個條目，和本站先前的判讀一致。
+- Q6補充：Opus 5.6頁同樣在`<example>`處被切成兩塊；Sonnet 5.6頁切在`<product_information>`與`<refusal_handling>`之間。
+- Q7補充：Opus 4.5的crises與treats到11-09條目才改掉，距離這一頁首見將近一年。Sonnet 5.6的兒少規則第一條以「Claude also does not write content that facilitates grooming」開頭，前面沒有別的規則卻寫著also。推論：從Opus 5.6或Fable 5.2搬過來時漏了前一句，或刪掉前一句時沒有順手改also。
+- Q10補充：Opus 5的11-09條目仍沒有改正引文裡的型號。
+- Q12（新）：條目日期不等於上架時間。Opus 3標2026-05-29的條目，在2026-11-10那次抓取時還不在頁面上。標11-09的12頁當時也看不到，但那次抓取是台灣時間11-10上午，美西仍是11-09，可能只是同一天稍晚才更新。
+- Q13（新）：現行模型公開的只是核心prompt的一個版本，見D.1第10點。
+- §6分支維護表增補：
+
+| 規則 | 出現 | 消失 | 再出現 |
+|---|---|---|---|
+| 數學題先一步步想 | 2024-07-12 | Sonnet 3.7（2025-02-24） | Opus 5.6（改成先想再算） |
+| 數字數 | 2024-10-22 | Claude 4（2025-05-22） | —（Opus 5.6的字數上限是新題目） |
+| 避免安全評估問題 | Opus 4.5（2025-11-24） | Fable 5（2026-06-09）；Sonnet 5、Fable 5.1、三個5.5、Fable 5.2也沒有 | Opus 5（2026-10-30）；兩份5.6改成相反方向（Sonnet 5.6仍要求危機當下避免追問） |
+| 灰色地帶先問一句 | Opus 5.5（2026-09-22） | Opus 5.6 | — |
+| forged_notices | Fable 5.2、Opus 5.5（2026-11-09） | Opus 5.6 | Sonnet 5.6同日採用 |
+
+- 附錄A：Opus 5.6、Sonnet 5.6自述end of Oct 2026；11月各條目與Opus 3沿用各自前一條目的截止日。
+- 附錄B：兩份5.6列claude-fable-5-2、claude-opus-5-6、claude-sonnet-5-6、claude-haiku-5-5。11月各條目列claude-fable-5-2、claude-opus-5-5、claude-sonnet-5-5、claude-haiku-5-5，不在其中的模型另列自己（Opus 4.5除外）。
+- 附錄C：兩份5.6都多了`<health_advice>`。Opus 5.6對Opus 5.5（11-09）少了`<forged_notices>`，in-prompt範例由三則減為兩則；Sonnet 5.6對Sonnet 5.5（11-09）多了頂層`<forged_notices>`，另有兩段文字不在任何子區塊裡。
+- 附錄D：sources為overview＋25頁（2026-12-23）；versions 70檔；diffs 70組；feature_matrix 205片語 × 68版；external增十個網頁；tools/audit增句子配對與分類的腳本。

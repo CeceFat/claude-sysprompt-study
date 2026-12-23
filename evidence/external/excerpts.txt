@@ -2,11 +2,13 @@
 # 每段前三行為：網址｜轉址後網址｜抓取時間與原始 HTML 的 SHA-256；其後每行一句，皆由腳本從該 HTML 逐字擷取。
 # 2026-11-10 補記：這些網頁含動態內容，同一篇文章每次抓到的 HTML 都不同，所以 SHA-256 只標示當次抓到的那一份，不能拿來重驗；可重驗的是下面的逐字句。
 # 2026-11-10 補記二：第三行標 READ 的段落是用瀏覽器讀頁面文字，沒有存 HTML，所以沒有 SHA-256；各句在頁面文字中逐字核對過。
+# 2026-12-23 補記（第五輪）：這一輪只逐字引用一句，其他來源只作改述；只作改述的段落仍記網址、抓取時間與 SHA-256，供查對當次讀到的是哪一份。.md 結尾的文件頁是官方提供的 markdown 版。
 
 URL https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models
 FINAL https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/
 FETCHED 2026-11-05 sha256=8dedc2db6539d8c2f85795942be728bf6a15110e24e4473606cbc98fe9aabbdd
 REVERIFIED 2026-11-10 sha256=436d546b84e493606923712a8bf95f9bdeac06716a3b2cd858b6d8863d983fa8（以下各句仍逐字存在）
+READ 2026-12-23（以瀏覽器重讀全文，未存 HTML；用來核對首頁對這篇的改述，六項前後對照與「以寫程式的評測為準」的範圍都相符）
 We removed over 80% of Claude Code's system prompt for more advanced models.
 PUBLISHED Jul 24, 2026
 Thariq Shihipar
@@ -90,3 +92,58 @@ higher effort will involve Claude taking more independent action for judgement a
 same score, half the tokens
 PUBLISHED Sep 25, 2026
 Thariq Shihipar
+
+URL https://www.anthropic.com/news/expanding-safeguards-ai-research
+FINAL https://www.anthropic.com/news/expanding-safeguards-ai-research
+FETCHED 2026-12-23 sha256=df1bc4f3ff3ef822d211532291e23f5ea4c8d6de8f3c66f8c98bf9abd020f26c
+They affect capability by limiting what Claude knows; they don’t target how it acts.
+PUBLISHED Dec 18, 2026
+
+URL https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+FINAL https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+FETCHED 2026-12-23 sha256=8146c9e5c9ad1002879a0077780fbd3f8615abc66a3148f964760b1d4fdd486b
+（只作改述，沒有引用逐字句）
+PUBLISHED Dec 21, 2026
+
+URL https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md
+FINAL https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md
+FETCHED 2026-12-23 sha256=e349f6122f531ecf8caa9e2c028fd4c0cb2c532014037e3fc132ce91697f72b5
+（只作改述，沒有引用逐字句）
+
+URL https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md
+FINAL https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md
+FETCHED 2026-12-23 sha256=1ad53669fa8a66748dc6d2ef135be4ede5a2853777112c42ab92cfd379c3985d
+（只作改述，沒有引用逐字句）
+
+URL https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+FINAL https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+READ 2026-12-23（以瀏覽器讀取頁面文字，未存 HTML，故無 SHA-256）
+（只作改述，沒有引用逐字句；內容談Claude Code的用法，沒有提到claude.ai的條文）
+PUBLISHED Dec 21, 2026
+Addy Osmani
+
+URL https://www.anthropic.com/transparency/model-report
+FINAL https://www.anthropic.com/transparency/model-report
+FETCHED 2026-12-23 sha256=578964f068fe37c83943d5c5d28ed9d241cb2b39cada9bc94231b41d02100cc6
+（只作改述，沒有引用逐字句）
+
+URL https://claude.com/changelog/web-search-on-by-default
+FINAL https://claude.com/changelog/web-search-on-by-default
+FETCHED 2026-12-23 sha256=5e4cd5d4e30dcd7734e801bc5970e6a5164f909b189e4975f6428d4264da397a
+（只作改述，沒有引用逐字句）
+PUBLISHED Dec 16, 2026
+
+URL https://newsroom.heart.org/news/updated-cpr-guidelines-tackle-choking-response-opioid-related-emergencies-and-a-revised-chain-of-survival
+FINAL https://newsroom.heart.org/news/updated-cpr-guidelines-tackle-choking-response-opioid-related-emergencies-and-a-revised-chain-of-survival
+FETCHED 2026-12-23 sha256=71813bcc6f62c69641e6bd9ebc8d04a4a3e519c9ab30020445c10b0eda0ea753
+（只作改述，沒有引用逐字句）
+
+URL https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+FINAL https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+FETCHED 2026-12-23 sha256=65cb8f7fb112ab726c34d95e6594b53f701ef6c41e57ea69d1d3a84b5016012a
+（只作改述，沒有引用逐字句）
+
+URL https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide
+FINAL https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide
+FETCHED 2026-12-23 sha256=45eee410c8411df33b25f9a0e6fcffeace5bb36832677692694d105bcfe69f46
+（只作改述，沒有引用逐字句）

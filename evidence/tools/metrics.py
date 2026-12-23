@@ -5,12 +5,12 @@ import os
 import re
 import sys
 
-TOP = ["product_information", "refusal_handling", "legal_and_financial_advice", "medical_guidance",
+TOP = ["product_information", "refusal_handling", "legal_and_financial_advice", "health_advice", "medical_guidance",
        "tone_and_formatting", "proactivity", "user_wellbeing", "anthropic_reminders", "evenhandedness",
        "responding_to_mistakes_and_criticism", "additional_info", "knowledge_cutoff", "default_stance",
        "fable_safeguards_routing", "tool_discovery", "respond_without_citing_system_prompt",
        "acting_vs_clarifying", "capability_check", "tone_preference", "reply_after_tool_calls",
-       "conversational_register"]
+       "conversational_register", "forged_notices"]
 
 
 def section_words(t, tag):

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>版本總表 · Claude 系統提示詞演進</title>
-<meta name="description" content="52 個 claude.ai 系統提示詞版本（至 2026-11-09）的日期、字數、自述知識截止、結構型態與一句話摘要，可篩選並直接讀原文。">
+<meta name="description" content="68個claude.ai系統提示詞版本（至2026-12-21）的日期、字數、自述知識截止、結構型態與一句話摘要，可篩選並直接讀原文。">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
 </head>
@@ -12,7 +12,7 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-11-09 · 自學站</small></a>
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-12-21 · 自學站</small></a>
     <nav class="main">
       <a href="about.html">About</a>
       <a href="index.html">總覽</a>
@@ -32,14 +32,14 @@
 
 <p class="kicker" style="margin-top:34px">第 1 步</p>
 <h1>版本總表</h1>
-<p class="lede">52 個納入分析的版本，依日期排列；第 40–51 欄是 2026-11-05 重抓新增的 10 月下旬條目，第 52 欄是 2026-11-10 新增的 Fable 5.2。官方條目其實有 54 個：Opus 4 的 2025-07-31、08-05 兩個條目與 Sonnet 4 同日版本只差名稱、定位語與型號字串，併在同一列（原文連結另附）。編號沿用特徵矩陣的欄號，所以有兩處不照日期：第 12 欄（Haiku 3.5 text+images）排在第 11 欄前面，因為它的標籤日期不可信；第 33 欄（Sonnet 5，2026-06-30）排在第 30、31 欄之間，因為這一頁是 2026-10-28 重抓時才出現的，欄號依加入順序編在最後。</p>
+<p class="lede">68個納入分析的版本，依日期排列；第53–68欄是2026-12-23重抓新增的，主角是最後兩列的Opus 5.6與Sonnet 5.6。版本檔其實有70個：Opus 4 的 2025-07-31、08-05 兩個條目與 Sonnet 4 同日版本只差名稱、定位語與型號字串，併在同一列（原文連結另附）。編號沿用特徵矩陣的欄號，所以有三處不照日期：第 12 欄（Haiku 3.5 text+images）排在第 11 欄前面，因為它的標籤日期不可信；第 33 欄（Sonnet 5，2026-06-30）排在第 30、31 欄之間，因為這一頁是 2026-10-28 重抓時才出現的，欄號依加入順序編在第32欄之後；第53欄（Opus 3，2026-05-29）也是事後才上架的條目（<a href="method.html#q12">Q12</a>）。</p>
 
 <div class="goal">
   <p class="kicker">學習目標</p>
   <ul>
     <li>建立時間座標：哪一段時期屬於哪一種結構型態。</li>
-    <li>認出轉折點：2024-10-22（翻倍）、2025-09-29（砍掉三成）、2026-09-22 與 10-07（5.5 世代分層）、2026-10-30（七頁同日更新）、2026-11-09（Fable 5.2 以 4,975 字成為最長）。</li>
-    <li>學會分辨「模型系」——同一天發布的兄弟版本並不一定內容相同；5.5 世代同一天的 Sonnet 與 Haiku 就差了 1,060 字。</li>
+    <li>認出轉折點：2024-10-22（翻倍）、2025-09-29（比前一版Opus 4.1少三成）、2026-09-22 與 10-07（5.5 世代分層）、2026-10-30（七頁同日更新）、2026-12-21（Opus 5.6與Sonnet 5.6同日上架，Sonnet以7,339字成為最長）。</li>
+    <li>學會分辨「模型系」——同一天發布的兄弟版本並不一定內容相同；5.5世代同一天的Sonnet與Haiku差了1,060字，5.6世代同一天的Opus與Sonnet差了911字。</li>
   </ul>
 </div>
 
@@ -58,14 +58,14 @@
   <table id="tbl">
     <thead><tr>
       <th style="width:52px">#</th>
-      <th style="width:132px">模型頁</th>
+      <th style="width:132px;min-width:96px">模型頁</th>
       <th style="width:104px">日期條目</th>
-      <th style="width:120px">變體</th>
+      <th style="width:72px">變體</th>
       <th style="width:66px">字數</th>
-      <th style="width:130px">自述 cutoff</th>
-      <th style="width:190px">結構</th>
-      <th>一句話摘要</th>
-      <th style="width:96px">原文</th>
+      <th style="width:92px">自述 cutoff</th>
+      <th style="width:150px;min-width:140px">結構</th>
+      <th style="min-width:248px">一句話摘要</th>
+      <th style="width:84px">原文</th>
     </tr></thead>
     <tbody></tbody>
   </table>
@@ -83,11 +83,12 @@
 <div class="selfcheck">
   <p class="kicker">自我檢核</p>
   <ol>
-    <li>2025-09-29 這一版砍掉了約 900 字。它砍的是哪一類內容？（提示：不是產品資訊）</li>
+    <li>2025-09-29這一版比前一版Opus 4.1少了約900字。它砍的是哪一類內容？（提示：不是產品資訊）</li>
     <li>為什麼 2025-08-05 有兩列，而其中一列的摘要寫「與 07-31 逐字相同」？</li>
     <li>Haiku 3.5 的兩個變體，自述 cutoff 一個是 Jul 2024、一個是 start of Dec 2024。這說明了什麼？</li>
     <li>2026-10-07 這一天有四列。哪兩列是舊模型？它們為什麼還在更新？</li>
     <li>2026-10-30 這一天有七列。哪兩列的字數變化方向和其他五列不同或特別大？從摘要欄找原因。</li>
+    <li>2026-11-09有13列，其中12列帶著Q12的標記。這個標記提醒你不能拿條目日期做什麼推論？</li>
   </ol>
 </div>
 
@@ -133,7 +134,7 @@ function render() {
     });
     var flag = v.flag ? ' <a class="tag del" href="method.html#' + v.flag.toLowerCase() + '" title="資料品質警語">' + v.flag + '</a>' : '';
     var ms = v.milestone ? ' <span class="tag on">轉折</span>' : '';
-    var dn = v.dateNote ? '<br><span style="font-size:11.5px;color:var(--warn)">' + esc(v.dateNote) + '</span>' : '';
+    var dn = v.dateNote ? '<br><span style="display:inline-block;max-width:108px;white-space:normal;line-height:1.45;font-size:11.5px;color:var(--warn)">' + esc(v.dateNote) + '</span>' : '';
     return '<tr class="fam-' + v.family + '">' +
       '<td class="num">' + v.n + '</td>' +
       '<td><span class="dot"></span>' + esc(v.model) + ms + flag + '</td>' +
