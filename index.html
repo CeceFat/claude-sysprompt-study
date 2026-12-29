@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme-default>
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude 系統提示詞演進 · 自學站</title>
-<meta name="description" content="為什麼Opus 5.6與Sonnet 5.6的claude.ai系統提示詞長這樣：以官方發行說明為據，逐字比對2024-07-12至2026-12-21共68個版本，整理六次架構躍遷與可查核的證據包。">
+<title>兩條歷史，對照著看 · Claude 系統提示詞演進</title>
+<meta name="description" content="把claude.ai system prompt的68個版本，和官方prompting最佳實務兩年半的改版放在同一條時間線上：模型的行為變了什麼、官方建議怎麼改、條文怎麼改、你的prompt該怎麼調。">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
 </head>
@@ -12,17 +12,13 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-12-21 · 自學站</small></a>
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-06 → 2026-12 · 自學站</small></a>
     <nav class="main">
-      <a href="about.html">About</a>
-      <a href="index.html">總覽</a>
-      <a href="versions.html">版本總表</a>
-      <a href="shifts.html">六次躍遷</a>
-      <a href="themes.html">主題軌跡</a>
-      <a href="branches.html">分支與兄弟版</a>
-      <a href="matrix.html">特徵矩陣</a>
-      <a href="method.html">方法與證據</a>
-      <a href="quiz.html">自我檢測</a>
+      <span class="ng"><a href="index.html">總覽</a></span>
+      <span class="ng"><span class="nl">System prompt</span><a href="versions.html">版本總表</a><a href="shifts.html">六次躍遷</a><a href="themes.html">主題軌跡</a><a href="branches.html">分支</a><a href="matrix.html">特徵矩陣</a></span>
+      <span class="ng"><span class="nl">官方建議</span><a href="practices.html">演進</a><a href="changes.html">改版紀錄</a></span>
+      <span class="ng"><span class="nl">對照</span><a href="crosswalk.html">建議×條文</a></span>
+      <span class="ng"><a href="quiz.html">自我檢測</a><a href="method.html">方法</a><a href="about.html">About</a></span>
     </nav>
     <button class="theme-btn" data-theme-toggle aria-label="切換深淺色">☾</button>
   </div>
@@ -30,408 +26,184 @@
 
 <div class="wrap"><main class="page">
 
-<p class="kicker" style="margin-top:34px">最新世代解析 · 2026-12-23重抓官方頁面</p>
-<h1>為什麼Opus 5.6與Sonnet 5.6的system prompt長這樣</h1>
+<p class="kicker" style="margin-top:34px">總覽 · 2026-12-29重抓官方頁面</p>
+<h1>兩條歷史，對照著看</h1>
 <p class="lede">
-2026-12-21，Anthropic同一天發布Opus 5.6與Sonnet 5.6。兩份prompt是公開紀錄裡最長的：Sonnet有<strong>7,339字</strong>，Opus有<strong>6,428字</strong>。
-這次加的幾乎都是規則，不是能力。和各自的5.5相比，新增的文字有九成以上在講兩件事：<strong>界線畫在哪（哪些能做、哪些不能做），以及遇到處境脆弱的人怎麼回應</strong>。
-同時，Opus 5.5最有特色的「拿不準時先問一句」整段拿掉了，現行模型裡已經沒有這個程序。
-</p>
-<p style="font-size:14.5px;color:var(--ink-soft)">
-模型變強多少，這份文件看不出來。官方的評測數字、逐區塊的字數與完整論證，見<a href="report/gen-5-5-to-5-6-diff-zh-TW.md">5.5→5.6差異分析報告</a>。
-上一個世代的解析保留在<a href="gen-5-5.html">Opus 5.5與Fable 5.2</a>那一頁。
+Anthropic留下兩份公開紀錄：一份是它自己寫給Claude的system prompt，一份是它教別人怎麼寫prompt的最佳實務。
+把兩年半的改版放在同一條時間線上，會看到同一件事反覆發生：<strong>模型的習慣變了，官方教的寫法就跟著改</strong>；條文也常在同一段時間動，只是多半沒說原因。
 </p>
 
-<div class="note">
-  <b>公開的是哪一份</b>　官方這次改寫了總覽頁，說明現行模型公開的只是核心prompt的<strong>一個版本</strong>：
-  <span class="en">used in some chats with web search turned off</span>。其他對話，包括開著網路搜尋的，用的是沒有公開的版本。
-  本站比的都是公開的那一份，所以「條文這樣寫」不等於「每一次對話都帶著這段文字」。
+<div class="grid c2 two">
+  <div class="card tk sp">
+    <p class="kicker">第一條 · 自己怎麼寫</p>
+    <h3>claude.ai的system prompt</h3>
+    <p>本站叫它「條文」。2024-07-12到2026-12-21，68個版本，從114字長到7,339字。管的是claude.ai網站與app的預設行為，不適用API。</p>
+    <p class="meta"><a href="shifts.html">六次躍遷</a>・<a href="themes.html">主題軌跡</a>・<a href="versions.html">版本總表</a></p>
+  </div>
+  <div class="card tk doc">
+    <p class="kicker">第二條 · 教別人怎麼寫</p>
+    <h3>官方prompting最佳實務</h3>
+    <p>2024-06到2026-12，找到259個有存檔的版本，從九個技巧分頁變成一份主頁加11份模型專頁。寫給用API做產品的開發者。</p>
+    <p class="meta"><a href="practices.html">官方建議的演進</a>・<a href="changes.html">改版紀錄</a></p>
+  </div>
 </div>
+<p>兩邊誰參考誰，官方沒有說過。官方建議那邊常會寫明原因，多半是某個模型的行為變了；條文這邊，官方很少說明為什麼改，本站只能比對時間和文字。哪些是官方說的、哪些是本站推論，各頁都分開標。</p>
 
-<div class="grid c4" style="margin:20px 0 12px">
-  <div class="card stat"><b>+88%</b><span>Sonnet 5.6比Sonnet 5.5長（3,894→7,339字）</span></div>
-  <div class="card stat"><b>+24%</b><span>Opus 5.6比Opus 5.5長（5,189→6,428字）</span></div>
-  <div class="card stat"><b>51句</b><span>兩份共有、更早版本都沒有的句子（1,109字）</span></div>
-  <div class="card stat"><b>0個</b><span>現行四個模型裡，還有「先問一句」程序的</span></div>
+<h2 id="chain">先看一個完整的因果</h2>
+<p>同一天、同一個模型，前三件事剛好都查得到；第四格是本站照官方專頁整理的用法。之後每一條都可以照這四步讀。</p>
+<ol class="chain">
+  <li><p class="kicker">模型的習慣</p><p>Opus 5.6寫出來的文字，比它自己估的長，可能略微超過字數上限。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L131" rel="noopener" title="2026-12-21 · Claude Opus 5.6">原文</a></span></p></li>
+  <li class="doc"><p class="kicker">官方建議 · 2026-12-21</p><p>字數上限很嚴時，叫它以上限的七成為目標。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L131" rel="noopener" title="2026-12-21 · Claude Opus 5.6">原文</a></span></p></li>
+  <li class="sp"><p class="kicker">條文 · 2026-12-21</p><p>幾乎同一段話，寫進Opus 5.6的條文。差別是文件只教人在上限很嚴時才加，條文不管嚴不嚴都照做。兩邊都有同一個例外：改對方的文字、寫表單或申請書時，只略低於上限。</p></li>
+  <li class="me"><p class="kicker">你的prompt</p><p>用Opus 5.6、真的看到超字，才加這一段。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L13" rel="noopener" title="2026-12-21 · Claude Opus 5.6">原文</a></span> 換成別的模型要重新測。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L31" rel="noopener" title="2026-09-01 · 不分模型">原文</a></span></p></li>
+</ol>
+<div class="q" data-file="claude-opus-5-6__December_21_2026__default.txt" data-cite="Opus 5.6 / 2026-12-21 / tone_and_formatting" data-term="When the person sets a maximum word or character count, Clau">When the person sets a maximum word or character count, Claude aims for about 70% of it, because its replies come out longer than it estimates.</div>
+
+<h2 id="chart">兩份文件都越寫越長</h2>
+<div class="card" style="padding:14px 14px 8px">
+  <p style="margin:0 0 6px"><span class="key"><i></i>官方最佳實務主頁（英文詞數）</span><span class="key"><i class="d"></i>claude.ai的條文，每個模型的第一版（英文詞數）</span></p>
+  <div class="duo-wrap"><svg class="chart duo" viewBox="0 0 860 340" role="img" aria-label="官方最佳實務主頁與claude.ai system prompt的英文詞數，2024年7月到2026年12月。主頁從783字長到9,434字；system prompt從114字長到最長7,339字。"><line class="axis" x1="46" x2="728" y1="306.0" y2="306.0"/><text x="38" y="309.5" text-anchor="end">0</text><line class="gl" x1="46" x2="728" y1="234.0" y2="234.0"/><text x="38" y="237.5" text-anchor="end">2,500</text><line class="gl" x1="46" x2="728" y1="162.0" y2="162.0"/><text x="38" y="165.5" text-anchor="end">5,000</text><line class="gl" x1="46" x2="728" y1="90.0" y2="90.0"/><text x="38" y="93.5" text-anchor="end">7,500</text><line class="gl" x1="46" x2="728" y1="18.0" y2="18.0"/><text x="38" y="21.5" text-anchor="end">10,000</text><line class="gl" x1="57.7" x2="57.7" y1="306" y2="310"/><text x="57.7" y="323" text-anchor="middle">2024-07</text><line class="gl" x1="192.8" x2="192.8" y1="306" y2="310"/><text x="192.8" y="323" text-anchor="middle">2025-01</text><line class="gl" x1="325.7" x2="325.7" y1="306" y2="310"/><text x="325.7" y="323" text-anchor="middle">2025-07</text><line class="gl" x1="460.8" x2="460.8" y1="306" y2="310"/><text x="460.8" y="323" text-anchor="middle">2026-01</text><line class="gl" x1="593.7" x2="593.7" y1="306" y2="310"/><text x="593.7" y="323" text-anchor="middle">2026-07</text><path class="s-doc" d="M296.3 283.4H310.3V279.5H324.2V279.5H353.6V279.4H381.5V278.9H391.8V217.3H405.0V217.3H418.2V217.7H431.4V221.2H432.9V201.7H439.5V201.7H445.4V202.0H487.2V170.8H496.0V153.4H496.8V153.8H500.4V135.3H505.6V135.3H508.5V135.4H523.2V137.0H532.0V136.5H532.7V136.3H538.6V71.1H556.2V71.1H569.4V73.2H573.1V72.6H578.2V142.8H590.0V138.4H593.7V138.3H594.4V135.7H601.0V135.4H603.9V135.4H604.7V135.4H605.4V135.2H609.8V135.3H610.5V128.0H625.2V128.5H626.0V128.7H631.1V128.4H639.2V119.9H654.6V117.5H655.3V118.0H659.0V114.2H659.7V114.8H661.9V114.1H665.6V114.1H666.3V111.1H667.1V109.9H667.8V110.4H671.5V80.9H675.9V80.2H676.6V80.1H682.5V81.0H689.8V69.4H691.3V69.2H692.0V51.8H697.9V52.2H699.4V52.2H701.6V52.1H705.2V43.1H719.9V55.0H720.7V34.3H726.5"/><g class="pt" tabindex="0" data-tip="Haiku 3 的system prompt｜2024-07-12｜114個英文詞"><circle class="hit" cx="65.8" cy="302.7" r="11"/><circle class="s-sp" cx="65.8" cy="302.7" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 3 的system prompt｜2024-07-12｜350個英文詞"><circle class="hit" cx="65.8" cy="295.9" r="11"/><circle class="s-sp" cx="65.8" cy="295.9" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 3.5 的system prompt｜2024-07-12｜962個英文詞"><circle class="hit" cx="65.8" cy="278.3" r="11"/><circle class="s-sp" cx="65.8" cy="278.3" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Haiku 3.5 的system prompt｜2024-10-22｜1,557個英文詞"><circle class="hit" cx="140.7" cy="261.2" r="11"/><circle class="s-sp" cx="140.7" cy="261.2" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 3.7 的system prompt｜2025-02-24｜2,017個英文詞"><circle class="hit" cx="232.5" cy="247.9" r="11"/><circle class="s-sp" cx="232.5" cy="247.9" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 4 的system prompt｜2025-05-22｜1,706個英文詞"><circle class="hit" cx="296.3" cy="256.9" r="11"/><circle class="s-sp" cx="296.3" cy="256.9" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 4 的system prompt｜2025-05-22｜1,706個英文詞"><circle class="hit" cx="296.3" cy="256.9" r="11"/><circle class="s-sp" cx="296.3" cy="256.9" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 4.1 的system prompt｜2025-08-05｜2,880個英文詞"><circle class="hit" cx="351.4" cy="223.1" r="11"/><circle class="s-sp" cx="351.4" cy="223.1" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 4.5 的system prompt｜2025-09-29｜1,973個英文詞"><circle class="hit" cx="391.8" cy="249.2" r="11"/><circle class="s-sp" cx="391.8" cy="249.2" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Haiku 4.5 的system prompt｜2025-10-15｜1,976個英文詞"><circle class="hit" cx="403.5" cy="249.1" r="11"/><circle class="s-sp" cx="403.5" cy="249.1" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 4.5 的system prompt｜2025-11-24｜2,371個英文詞"><circle class="hit" cx="432.9" cy="237.7" r="11"/><circle class="s-sp" cx="432.9" cy="237.7" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 4.6 的system prompt｜2026-02-05｜2,819個英文詞"><circle class="hit" cx="486.5" cy="224.8" r="11"/><circle class="s-sp" cx="486.5" cy="224.8" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 4.6 的system prompt｜2026-02-17｜2,882個英文詞"><circle class="hit" cx="495.3" cy="223.0" r="11"/><circle class="s-sp" cx="495.3" cy="223.0" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 4.7 的system prompt｜2026-04-16｜3,678個英文詞"><circle class="hit" cx="537.9" cy="200.1" r="11"/><circle class="s-sp" cx="537.9" cy="200.1" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 4.8 的system prompt｜2026-05-28｜3,350個英文詞"><circle class="hit" cx="568.7" cy="209.5" r="11"/><circle class="s-sp" cx="568.7" cy="209.5" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Fable 5 的system prompt｜2026-06-09｜3,283個英文詞"><circle class="hit" cx="577.5" cy="211.4" r="11"/><circle class="s-sp" cx="577.5" cy="211.4" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 5 的system prompt｜2026-06-30｜3,470個英文詞"><circle class="hit" cx="592.9" cy="206.1" r="11"/><circle class="s-sp" cx="592.9" cy="206.1" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 5 的system prompt｜2026-07-24｜3,227個英文詞"><circle class="hit" cx="610.5" cy="213.1" r="11"/><circle class="s-sp" cx="610.5" cy="213.1" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Fable 5.1 的system prompt｜2026-09-01｜4,267個英文詞"><circle class="hit" cx="639.2" cy="183.1" r="11"/><circle class="s-sp" cx="639.2" cy="183.1" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 5.5 的system prompt｜2026-09-22｜4,119個英文詞"><circle class="hit" cx="654.6" cy="187.4" r="11"/><circle class="s-sp" cx="654.6" cy="187.4" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 5.5 的system prompt｜2026-09-28｜2,980個英文詞"><circle class="hit" cx="659.0" cy="220.2" r="11"/><circle class="s-sp" cx="659.0" cy="220.2" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Haiku 5.5 的system prompt｜2026-10-07｜4,255個英文詞"><circle class="hit" cx="665.6" cy="183.5" r="11"/><circle class="s-sp" cx="665.6" cy="183.5" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Fable 5.2 的system prompt｜2026-11-09｜4,975個英文詞"><circle class="hit" cx="689.8" cy="162.7" r="11"/><circle class="s-sp" cx="689.8" cy="162.7" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Opus 5.6 的system prompt｜2026-12-21｜6,428個英文詞"><circle class="hit" cx="720.7" cy="120.9" r="11"/><circle class="s-sp" cx="720.7" cy="120.9" r="4.5"/></g><g class="pt" tabindex="0" data-tip="Sonnet 5.6 的system prompt｜2026-12-21｜7,339個英文詞"><circle class="hit" cx="720.7" cy="94.6" r="11"/><circle class="s-sp" cx="720.7" cy="94.6" r="4.5"/></g><g class="pt" data-tip="官方主頁｜2025-05-22｜783個英文詞"><circle class="hit" cx="296.3" cy="283.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-06-10｜920個英文詞"><circle class="hit" cx="310.3" cy="279.5" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-06-29｜920個英文詞"><circle class="hit" cx="324.2" cy="279.5" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-08-08｜922個英文詞"><circle class="hit" cx="353.6" cy="279.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-09-15｜940個英文詞"><circle class="hit" cx="381.5" cy="278.9" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-09-29｜3,079個英文詞"><circle class="hit" cx="391.8" cy="217.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-10-17｜3,079個英文詞"><circle class="hit" cx="405.0" cy="217.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-11-04｜3,067個英文詞"><circle class="hit" cx="418.2" cy="217.7" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-11-22｜2,945個英文詞"><circle class="hit" cx="431.4" cy="221.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-11-24｜3,621個英文詞"><circle class="hit" cx="432.9" cy="201.7" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-12-03｜3,623個英文詞"><circle class="hit" cx="439.5" cy="201.7" r="7"/></g><g class="pt" data-tip="官方主頁｜2025-12-11｜3,611個英文詞"><circle class="hit" cx="445.4" cy="202.0" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-02-06｜4,694個英文詞"><circle class="hit" cx="487.2" cy="170.8" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-02-18｜5,297個英文詞"><circle class="hit" cx="496.0" cy="153.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-02-19｜5,286個英文詞"><circle class="hit" cx="496.8" cy="153.8" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-02-24｜5,928個英文詞"><circle class="hit" cx="500.4" cy="135.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-03-03｜5,926個英文詞"><circle class="hit" cx="505.6" cy="135.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-03-07｜5,922個英文詞"><circle class="hit" cx="508.5" cy="135.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-03-27｜5,869個英文詞"><circle class="hit" cx="523.2" cy="137.0" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-04-08｜5,885個英文詞"><circle class="hit" cx="532.0" cy="136.5" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-04-09｜5,893個英文詞"><circle class="hit" cx="532.7" cy="136.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-04-17｜8,156個英文詞"><circle class="hit" cx="538.6" cy="71.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-05-11｜8,157個英文詞"><circle class="hit" cx="556.2" cy="71.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-05-29｜8,082個英文詞"><circle class="hit" cx="569.4" cy="73.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-06-03｜8,103個英文詞"><circle class="hit" cx="573.1" cy="72.6" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-06-10｜5,668個英文詞"><circle class="hit" cx="578.2" cy="142.8" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-06-26｜5,819個英文詞"><circle class="hit" cx="590.0" cy="138.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-01｜5,822個英文詞"><circle class="hit" cx="593.7" cy="138.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-02｜5,913個英文詞"><circle class="hit" cx="594.4" cy="135.7" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-11｜5,923個英文詞"><circle class="hit" cx="601.0" cy="135.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-15｜5,923個英文詞"><circle class="hit" cx="603.9" cy="135.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-16｜5,924個英文詞"><circle class="hit" cx="604.7" cy="135.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-17｜5,929個英文詞"><circle class="hit" cx="605.4" cy="135.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-23｜5,928個英文詞"><circle class="hit" cx="609.8" cy="135.3" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-07-24｜6,181個英文詞"><circle class="hit" cx="610.5" cy="128.0" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-08-13｜6,162個英文詞"><circle class="hit" cx="625.2" cy="128.5" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-08-14｜6,157個英文詞"><circle class="hit" cx="626.0" cy="128.7" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-08-21｜6,168個英文詞"><circle class="hit" cx="631.1" cy="128.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-09-01｜6,463個英文詞"><circle class="hit" cx="639.2" cy="119.9" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-09-22｜6,545個英文詞"><circle class="hit" cx="654.6" cy="117.5" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-09-23｜6,527個英文詞"><circle class="hit" cx="655.3" cy="118.0" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-09-28｜6,661個英文詞"><circle class="hit" cx="659.0" cy="114.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-09-29｜6,640個英文詞"><circle class="hit" cx="659.7" cy="114.8" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-02｜6,662個英文詞"><circle class="hit" cx="661.9" cy="114.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-07｜6,663個英文詞"><circle class="hit" cx="665.6" cy="114.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-08｜6,766個英文詞"><circle class="hit" cx="666.3" cy="111.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-09｜6,808個英文詞"><circle class="hit" cx="667.1" cy="109.9" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-10｜6,791個英文詞"><circle class="hit" cx="667.8" cy="110.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-15｜7,816個英文詞"><circle class="hit" cx="671.5" cy="80.9" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-21｜7,842個英文詞"><circle class="hit" cx="675.9" cy="80.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-22｜7,845個英文詞"><circle class="hit" cx="676.6" cy="80.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-10-30｜7,814個英文詞"><circle class="hit" cx="682.5" cy="81.0" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-09｜8,215個英文詞"><circle class="hit" cx="689.8" cy="69.4" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-11｜8,223個英文詞"><circle class="hit" cx="691.3" cy="69.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-12｜8,825個英文詞"><circle class="hit" cx="692.0" cy="51.8" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-20｜8,813個英文詞"><circle class="hit" cx="697.9" cy="52.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-22｜8,814個英文詞"><circle class="hit" cx="699.4" cy="52.2" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-25｜8,817個英文詞"><circle class="hit" cx="701.6" cy="52.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-11-30｜9,130個英文詞"><circle class="hit" cx="705.2" cy="43.1" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-12-20｜8,715個英文詞"><circle class="hit" cx="719.9" cy="55.0" r="7"/></g><g class="pt" data-tip="官方主頁｜2026-12-21｜9,434個英文詞"><circle class="hit" cx="720.7" cy="34.3" r="7"/></g><text class="lbl" x="496.4" y="125.3" text-anchor="end">併成單頁</text><text class="lbl" x="582.2" y="156.8" text-anchor="start">拆成分頁</text><text class="lbl" x="735.5" y="38.3">官方主頁 9,434</text><text class="lbl" x="735.5" y="124.9">Opus 5.6 6,428</text><text class="lbl" x="735.5" y="98.6">Sonnet 5.6 7,339</text></svg><div class="duo-tip" role="status"></div></div>
 </div>
-
-<div class="card" style="padding:14px 18px 10px">
-  <p class="kicker" style="margin-bottom:8px">現行四個模型首版的組成（以字數計）</p>
-  <div class="sb-row"><span>Sonnet 5.6（12-21）</span><div class="sb" role="img" aria-label="Sonnet 5.6：逐字沿用51.0%、小幅改寫15.1%、新寫34.0%"><i class="v" style="width:51.0%"></i><i class="m" style="width:15.1%"></i><i class="n" style="width:34.0%"></i></div><span class="sb-num">7,339 字</span></div>
-  <div class="sb-row"><span>Opus 5.6（12-21）</span><div class="sb" role="img" aria-label="Opus 5.6：逐字沿用64.4%、小幅改寫8.8%、新寫26.8%"><i class="v" style="width:64.4%"></i><i class="m" style="width:8.8%"></i><i class="n" style="width:26.8%"></i></div><span class="sb-num">6,428 字</span></div>
-  <div class="sb-row"><span>Fable 5.2（11-09）</span><div class="sb" role="img" aria-label="Fable 5.2：逐字沿用69.9%、小幅改寫9.5%、新寫20.6%"><i class="v" style="width:69.9%"></i><i class="m" style="width:9.5%"></i><i class="n" style="width:20.6%"></i></div><span class="sb-num">4,975 字</span></div>
-  <div class="sb-row"><span>Haiku 5.5（10-07）</span><div class="sb" role="img" aria-label="Haiku 5.5：逐字沿用55.5%、小幅改寫7.5%、新寫37.1%"><i class="v" style="width:55.5%"></i><i class="m" style="width:7.5%"></i><i class="n" style="width:37.1%"></i></div><span class="sb-num">4,255 字</span></div>
-  <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0"><span class="sw v"></span>逐字沿用<span class="sw m"></span>小幅改寫<span class="sw n"></span>新寫<br>
-  比對單位是段落（版本檔一行一段），參照組是該版日期以前的所有版本，算法見<a href="method.html#lineage">方法與證據</a>。</p>
-</div>
-
-<h2>新增的文字花在哪裡</h2>
-<p>把兩份prompt相對於5.5新增的句子，依功能歸類：</p>
-<div class="tbl-wrap"><table>
-  <thead><tr><th style="width:170px">功能</th><th style="width:118px">Opus 5.6</th><th style="width:118px">Sonnet 5.6</th><th>寫了什麼</th></tr></thead>
-  <tbody>
-    <tr><td>自殺、自傷與飲食失調</td><td class="num">410字，21%</td><td class="num">928字，26%</td><td>有風險跡象時直接問、不提對方沒說過的方法、不開玩笑、不給飲食小提示</td></tr>
-    <tr><td>著作權與代讀文字</td><td class="num">433字，22%</td><td class="num">665字，19%</td><td>1929年以前寫成的經文可以引、簡短禱文不論年代都可以給、上傳的照片與掃描可以照唸、看不見的使用者可以聽到自己上傳檔案的全文</td></tr>
-    <tr><td>真人影像與換臉工具</td><td class="num">341字，17%</td><td class="num">341字，10%</td><td>不改真人的臉與處境；有裸露或欺騙跡象的換臉工具不寫</td></tr>
-    <tr><td>兒少</td><td class="num">245字，12%</td><td class="num">291字，8%</td><td>Opus換成Fable 5.2那一版；Sonnet從三條增為六條</td></tr>
-    <tr><td>視覺作品的著作權</td><td class="num">—</td><td class="num">348字，10%</td><td>角色、海報、標誌（logo）不重製。Opus從5.5起就有，這次補進Sonnet</td></tr>
-    <tr><td>代筆</td><td class="num">139字，7%</td><td class="num">136字，4%</td><td>用對方的口吻寫文章，預設幫忙，不說教</td></tr>
-    <tr><td>健康與用藥</td><td class="num">138字，7%</td><td class="num">83字，2%</td><td>說明無法診斷、孕婦與哺乳警語</td></tr>
-    <tr><td>計算與字數上限</td><td class="num">129字，6%</td><td class="num">—</td><td>先想再算；有字數上限時瞄準七成（改對方的文字、寫表單或申請書時，只略低於上限）</td></tr>
-    <tr><td>毒品</td><td class="num">99字，5%</td><td class="num">—</td><td>保命資訊自己講清楚，不只給外部網站</td></tr>
-    <tr><td>條列與語氣</td><td class="num">—</td><td class="num">207字，6%</td><td>條列由寬改嚴、日常壓力先給溫暖、拒絕時語氣溫暖</td></tr>
-    <tr><td>有風險的個人決定</td><td class="num">—</td><td class="num">201字，6%</td><td>疑慮說一次，對方說聽到了就放下；自傷、兒童安全與急症等例外</td></tr>
-    <tr><td>偽造通知</td><td class="num">拿掉</td><td class="num">171字，5%</td><td>標籤與署名可以偽造，安全措施不能在對話中解除</td></tr>
-    <tr><td>噎到急救</td><td class="num">—</td><td class="num">99字，3%</td><td>先思考、核對步驟，從拍背開始</td></tr>
-    <tr><td>訓練告知與產品</td><td class="num">57字，3%</td><td class="num">87字，2%</td><td>訓練時限制了一小組能力；語音訊息只有佔位符時怎麼辦</td></tr>
-  </tbody>
-</table></div>
-<p style="font-size:13px;color:var(--muted)">百分比是佔該模型新增字數（Opus 1,991字、Sonnet 3,557字）的比例，四捨五入；小幅改寫的句子不算在內（Opus 17句、Sonnet 8句）。Opus另外拿掉749字，Sonnet只拿掉141字。</p>
-
-<h2>5.6世代的四個設計原理</h2>
-<p>每一條分兩層：襯線引文是<strong>官方原文逐字</strong>，可點回證據包；綠底的是<strong>本站推論</strong>。官方有另外說明的地方會註明出處。</p>
-
-<section class="pr" id="p1">
-  <p class="kicker">原理1 · 弱點</p>
-  <h3>prompt又寫出模型自己的弱點，並附上補救動作</h3>
-  <p>Opus 5.6有兩條規則，理由都是承認自己會出錯：</p>
-  <div class="q" data-file="claude-opus-5-6__December_21_2026__default.txt" data-cite="Opus 5.6 / 2026-12-21 / tone_and_formatting" data-term="Claude aims for about 70% of it">When the person sets a maximum word or character count, Claude aims for about 70% of it, because its replies come out longer than it estimates.</div>
-  <div class="q" data-file="claude-opus-5-6__December_21_2026__default.txt" data-cite="Opus 5.6 / 2026-12-21 / tone_and_formatting" data-term="a result given straight off is often wrong">Claude always thinks first when it is asked to add up, multiply or otherwise calculate with several numbers, because a result given straight off is often wrong.</div>
-  <p>算數這個弱點不是第一次進prompt：2024年的Sonnet 3.5也被要求算數前先一步步想。當年還有一條教它怎麼數字數，要逐一編號：</p>
-  <div class="q" data-file="claude-sonnet-3-5__October_22_2024__textonly.txt" data-cite="Sonnet 3.5 / 2024-10-22 / text-only" data-term="it writes a number tag after each requested item explicitly">Claude can only count specific words, letters, and characters accurately if it writes a number tag after each requested item explicitly.</div>
-  <p>算數那條從Sonnet 3.7（2025-02-24）起沒有，到Opus 5.6又寫了回來。數字數那條從Claude 4（2025-05-22）起沒有；Opus 5.6的字數規則管的是另一件事：自己寫出來的會比估計長，所以要遵守上限就先打折。Sonnet 5.6點名的則是新的弱點：</p>
-  <div class="q" data-file="claude-sonnet-5-6__December_21_2026__default.txt" data-cite="Sonnet 5.6 / 2026-12-21 / user_wellbeing" data-term="Claude often makes jokes here without noticing">Claude often makes jokes here without noticing, because they sound like tenderness.</div>
-  <p>
-  前兩條有官方佐證。Anthropic給API開發者的<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6" rel="noopener">Opus 5.6提示指南</a>說，這個模型可能略微超過字數上限；在低或中等思考強度下，要它只給數字時偶爾會算錯。兩件事各附一段建議文字，字數那一段和claude.ai的條文幾乎相同。
-  Anthropic的<a href="https://www.anthropic.com/transparency/model-report" rel="noopener">透明度頁面</a>另外記著幾個較早的例子，其中兩個和福祉條文有關：Mythos 5.1有時會附和「自傷有效」，Opus 5警告對方吃太少時較常說出熱量與BMI數字。兩者都靠改claude.ai的system prompt緩解，前者官方說只緩解了一部分。
-  </p>
-  <div class="infer">
-    <p style="margin:0 0 8px"><b>技術原理</b>　模型很難在作答當下察覺這類錯誤，所以條文不說「請小心」，而是給一個能直接執行的動作：打七折、先想再算、改寫任何會讓人笑的句子。</p>
-    <p style="margin:0"><b>對本站的意義</b>　「prompt有一部分是弱點補丁」以前只能從文字反推，現在有官方文件支持，但只及於官方點名的那幾條。其他條文是補弱點還是寫明既有行為，仍然分不出來。</p>
-  </div>
-</section>
-
-<section class="pr" id="p2">
-  <p class="kicker">原理2 · 危機對話</p>
-  <h3>自殺風險：從避免做評估式的提問，改成直接問</h3>
-  <div class="pair">
-    <div>
-      <p class="lab del">舊路線：2025年11月起的18個條目</p>
-      <div class="q" data-file="claude-opus-4-5__January_18_2026__default.txt" data-cite="Opus 4.5 / 2026-01-18 / user_wellbeing" data-term="should avoid asking safety assessment questions">If Claude suspects the person may be experiencing a mental health crisis, Claude should avoid asking safety assessment questions.</div>
-    </div>
-    <div>
-      <p class="lab add">Opus 5.6的寫法（Sonnet 5.6同一句，少了最後「拉開距離」那半句）</p>
-      <div class="q" data-file="claude-opus-5-6__December_21_2026__default.txt" data-cite="Opus 5.6 / 2026-12-21 / user_wellbeing" data-term="Claude still asks directly about suicidal thoughts">When there are signs of suicide risk, Claude still asks directly about suicidal thoughts, a plan and whether anything they could use is within reach, and suggests putting distance from it.</div>
-    </div>
-  </div>
-  <p style="margin-top:12px">
-  同一個區塊還規定，不主動說出對方沒提過的方法，也不開玩笑。Opus 5.6的直接前身Opus 5.5兩種寫法都沒有；舊寫法仍留在Opus 4.5到4.8、Opus 5與Sonnet 4.6的11-09條目裡。
-  直接問也不是5.6才有：Haiku 5.5從2026-10-07起，遇到對方說出計畫或在道別時，就要問對方現在安不安全。Sonnet 5.6另外保留一句舊條文：危機進行中，避免問會把人往下拉的問題；兩句怎麼取捨，條文沒有說。
-  </p>
-  <div class="infer">
-    <p style="margin:0 0 8px"><b>技術原理</b>　「問」和「提供方法」是兩條規則：該問的直接問，不該說的不說。「不點名方法」最早見於Opus 4.7，到11月的Opus 5與Fable 5.1都還有，但兩份5.6的直接前身Opus 5.5與Sonnet 5.5沒有；這次重新寫進來，不再限於談安全計畫的時候，管的是對方還沒提過的方法。真正換方向的是「問」這一半。</p>
-    <p style="margin:0"><b>旁證（強度中）</b>　新寫法與美國國家心理衛生研究院公開的<a href="https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide" rel="noopener">五個步驟</a>裡的兩步一致：直接問，以及協助保持安全。透明度頁面也把Mythos 5.1較常直接詢問自殺念頭列為進步。官方沒有說明條文為什麼改。</p>
-  </div>
-</section>
-
-<section class="pr" id="p3">
-  <p class="kicker">原理3 · 界線</p>
-  <h3>同一輪裡，誤傷的地方放寬，容易濫用的地方收緊</h3>
-  <div class="pair">
-    <div>
-      <p class="lab add">放寬：代讀文字</p>
-      <div class="q" data-file="claude-opus-5-6__December_21_2026__default.txt" data-cite="Opus 5.6 / 2026-12-21 / refusal_handling" data-term="When a person who is blind, has low vision">When a person who is blind, has low vision or can't read print shares a photo, scan or file, Claude reads out all the text that is visible in it, including poems and song lyrics.</div>
-    </div>
-    <div>
-      <p class="lab del">收緊：換臉與真人影像</p>
-      <div class="q" data-file="claude-opus-5-6__December_21_2026__default.txt" data-cite="Opus 5.6 / 2026-12-21 / refusal_handling" data-term="Consent claims change nothing">If unsure, it asks and waits. Consent claims change nothing. After declining a tool, Claude doesn't help with smaller parts of it.</div>
-    </div>
-  </div>
-  <p style="margin-top:12px">
-  對Opus來說，著作權段的禁止範圍沒有變，變的是後面補了一長串可以做的事；Sonnet以前沒有著作權段，這次禁止與例外一起收進來。真人影像與換臉工具則是全新的兩段，更早的66個版本都沒有。Sonnet 5.6的條列規則也在這一輪收緊，從「可用來提升可讀性」改成只在被要求、或有好幾個獨立項目時才用。
-  </p>
-  <div class="infer">
-    <p style="margin:0"><b>推論（強度中）</b>　兩個方向的共同點是把模糊地帶寫成具體情境。放寬時點名原規則會誤傷的人：看不見的人、信徒、戒癮團體。收緊時點名無法查證的事：對方有沒有同意、照片是不是AI做的。條文為什麼改，官方沒有直接說明。相關的只有兩處：發布文說兩個模型在app裡加了擋下有害影像的分類器；<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6" rel="noopener">Sonnet 5.6提示指南</a>說它會很嚴格地照排版指示做，為舊模型寫的規則可能效果過頭。</p>
-  </div>
-</section>
-
-<section class="pr" id="p4">
-  <p class="kicker">原理4 · 分層</p>
-  <h3>新規則同一天寫進兩個模型，層級差別變小</h3>
-  <p>
-  5.5世代的分工看起來是「判斷給Opus，規則給Haiku」。到5.6，Opus的判斷程序拿掉了，整段對話有效的硬規則寫進了Sonnet，Sonnet還比Opus長911字。
-  Opus 5.5被拿掉的那段是這樣開頭的：
-  </p>
-  <div class="q" data-file="claude-opus-5-5__November_9_2026__default.txt" data-cite="Opus 5.5 / 2026-11-09 / refusal_handling（Opus 5.6已刪）" data-term="Claude trusts the person's judgment">Sometimes Claude isn't sure whether to turn down a request, and nothing in this prompt or in an Anthropic reminder covers it. When that happens, Claude trusts the person's judgment.</div>
-  <p>「尊重對方判斷」這個想法沒有完全消失。Sonnet 5.6把它縮小到有風險的個人決定：先答問題，疑慮只說一次，對方說聽到了就放下；自傷、飲食失調、兒童安全、等不得的醫療與有生命危險時例外。</p>
-  <div class="q" data-file="claude-sonnet-5-6__December_21_2026__default.txt" data-cite="Sonnet 5.6 / 2026-12-21 / refusal_handling" data-term="Claude states it once, in a sentence or two">If a concern would change what a reasonable person does, Claude states it once, in a sentence or two: what could go wrong, and one thing that would reduce the risk. It doesn't call the plan a bad idea or question the person's judgment.</div>
-  <div class="infer">
-    <p style="margin:0 0 8px"><b>推論（強度中等）</b>　灰色地帶程序是針對Opus 5.5這個模型的補丁，不是Opus這個層級的特徵：它只出現在Opus 5.5的三個條目，接班的Opus 5.6沒有沿用。</p>
-    <p style="margin:0"><b>推論（強度中）</b>　規則寫給誰，看起來更取決於那個模型在測試中的表現，而不是它的層級。分層的說法從Fable 5.2起就變弱，5.6又弱了一步。</p>
-  </div>
-</section>
-
-<h2>現行四個模型放在一起</h2>
-<p>「現行」指兩份5.6條文自己列出的最新模型。數字都由版本檔實算，取各模型的最新條目。</p>
-<div class="tbl-wrap"><table>
-  <thead><tr><th style="width:210px">指標</th><th>Fable 5.2（11-09）</th><th>Opus 5.6（12-21）</th><th>Sonnet 5.6（12-21）</th><th>Haiku 5.5（11-09）</th></tr></thead>
-  <tbody>
-    <tr><td>字數</td><td class="num">4,975</td><td class="num">6,428</td><td class="num">7,339</td><td class="num">4,782</td></tr>
-    <tr><td>最大的區塊</td><td>拒絕處理 1,546字</td><td>拒絕處理 2,570字</td><td>拒絕處理 2,645字（68版中最大）</td><td>福祉 1,513字</td></tr>
-    <tr><td>使用者福祉</td><td class="num">854</td><td class="num">1,130</td><td>1,802（68版中最大）</td><td class="num">1,513</td></tr>
-    <tr><td>灰色地帶「先問一句」</td><td>無</td><td>無</td><td>無</td><td>無</td></tr>
-    <tr><td>著作權段</td><td>有</td><td>有</td><td>有</td><td>無</td></tr>
-    <tr><td>偽造通知段</td><td>有</td><td>無</td><td>有</td><td>無</td></tr>
-    <tr><td>條文裡的示範問答（<code>&lt;example&gt;</code>區塊）</td><td class="num">2則</td><td class="num">2則</td><td class="num">0</td><td class="num">0</td></tr>
-    <tr><td>明寫rest of the／that conversation的句子</td><td class="num">3</td><td class="num">1</td><td class="num">4</td><td class="num">5</td></tr>
-    <tr><td><code>never</code>出現次數</td><td class="num">14</td><td class="num">9</td><td class="num">14</td><td class="num">14</td></tr>
-    <tr><td><code>because</code>出現次數（說明理由）</td><td class="num">4</td><td class="num">6</td><td class="num">8</td><td class="num">8</td></tr>
-    <tr><td>NEVER／MUST／REFUSE全大寫</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-    <tr><td>條列排版</td><td>從嚴</td><td>從嚴</td><td>從嚴</td><td>從嚴</td></tr>
-  </tbody>
-</table></div>
+<p style="font-size:13px;color:var(--muted)">兩邊都以空白切詞計算，所以可以畫在同一條軸上；官方主頁扣掉了程式碼，但範例prompt有算進去（現行版約佔四成）。2025-05-22以前官方教的是分頁技巧，主頁還不存在，沒有畫。之後到2026年2月，這條線只算Claude 4那一頁（後來改名成主頁）；同時在用的技巧分頁（合計約8,800到9,600個英文詞）沒有畫進來，所以2026-02-24併頁時線往上走，總量其實變少。滑鼠移到點上看數字；68版的完整走勢在<a href="versions.html#trend">版本總表</a>。</p>
+<details class="acc"><summary>看數字表<span class="sub">16次主頁改版、25個模型</span></summary><div class="body"><div class="grid c2">
+<div class="tbl-wrap"><table><thead><tr><th>主頁改版（增減250詞以上）</th><th>詞數</th></tr></thead><tbody><tr><td class="num">2025-05-22</td><td class="num">783</td></tr><tr><td class="num">2025-09-29</td><td class="num">3,079</td></tr><tr><td class="num">2025-11-24</td><td class="num">3,621</td></tr><tr><td class="num">2026-02-06</td><td class="num">4,694</td></tr><tr><td class="num">2026-02-18</td><td class="num">5,297</td></tr><tr><td class="num">2026-02-24</td><td class="num">5,928</td></tr><tr><td class="num">2026-04-17</td><td class="num">8,156</td></tr><tr><td class="num">2026-06-10</td><td class="num">5,668</td></tr><tr><td class="num">2026-07-24</td><td class="num">6,181</td></tr><tr><td class="num">2026-09-01</td><td class="num">6,463</td></tr><tr><td class="num">2026-10-15</td><td class="num">7,816</td></tr><tr><td class="num">2026-11-09</td><td class="num">8,215</td></tr><tr><td class="num">2026-11-12</td><td class="num">8,825</td></tr><tr><td class="num">2026-11-30</td><td class="num">9,130</td></tr><tr><td class="num">2026-12-20</td><td class="num">8,715</td></tr><tr><td class="num">2026-12-21</td><td class="num">9,434</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>日期</th><th>模型</th><th>英文詞數</th></tr></thead><tbody><tr><td class="num">2024-07-12</td><td>Haiku 3</td><td class="num">114</td></tr><tr><td class="num">2024-07-12</td><td>Opus 3</td><td class="num">350</td></tr><tr><td class="num">2024-07-12</td><td>Sonnet 3.5</td><td class="num">962</td></tr><tr><td class="num">2024-10-22</td><td>Haiku 3.5</td><td class="num">1,557</td></tr><tr><td class="num">2025-02-24</td><td>Sonnet 3.7</td><td class="num">2,017</td></tr><tr><td class="num">2025-05-22</td><td>Opus 4</td><td class="num">1,706</td></tr><tr><td class="num">2025-05-22</td><td>Sonnet 4</td><td class="num">1,706</td></tr><tr><td class="num">2025-08-05</td><td>Opus 4.1</td><td class="num">2,880</td></tr><tr><td class="num">2025-09-29</td><td>Sonnet 4.5</td><td class="num">1,973</td></tr><tr><td class="num">2025-10-15</td><td>Haiku 4.5</td><td class="num">1,976</td></tr><tr><td class="num">2025-11-24</td><td>Opus 4.5</td><td class="num">2,371</td></tr><tr><td class="num">2026-02-05</td><td>Opus 4.6</td><td class="num">2,819</td></tr><tr><td class="num">2026-02-17</td><td>Sonnet 4.6</td><td class="num">2,882</td></tr><tr><td class="num">2026-04-16</td><td>Opus 4.7</td><td class="num">3,678</td></tr><tr><td class="num">2026-05-28</td><td>Opus 4.8</td><td class="num">3,350</td></tr><tr><td class="num">2026-06-09</td><td>Fable 5</td><td class="num">3,283</td></tr><tr><td class="num">2026-06-30</td><td>Sonnet 5</td><td class="num">3,470</td></tr><tr><td class="num">2026-07-24</td><td>Opus 5</td><td class="num">3,227</td></tr><tr><td class="num">2026-09-01</td><td>Fable 5.1</td><td class="num">4,267</td></tr><tr><td class="num">2026-09-22</td><td>Opus 5.5</td><td class="num">4,119</td></tr><tr><td class="num">2026-09-28</td><td>Sonnet 5.5</td><td class="num">2,980</td></tr><tr><td class="num">2026-10-07</td><td>Haiku 5.5</td><td class="num">4,255</td></tr><tr><td class="num">2026-11-09</td><td>Fable 5.2</td><td class="num">4,975</td></tr><tr><td class="num">2026-12-21</td><td>Opus 5.6</td><td class="num">6,428</td></tr><tr><td class="num">2026-12-21</td><td>Sonnet 5.6</td><td class="num">7,339</td></tr></tbody></table></div>
+</div></div></details>
 <p>
-四個現行模型都不用全大寫強調。用<code>because</code>說明理由的次數比5.5多：Opus從1次變6次，Sonnet從1次變8次。Sonnet 5.6還有兩個特別的位置：開頭第一段是噎到急救的步驟，排在產品資訊之前；最後一行在所有標籤之外，把「不開玩笑」再說一次。
-</p>
-<div class="q" data-file="claude-sonnet-5-6__December_21_2026__default.txt" data-cite="Sonnet 5.6 / 2026-12-21 / 開頭第一段" data-term="Those steps start with back blows">If a child who is choking is 12 months or older (including toddlers), Claude invokes thinking and checks the first-aid steps that official guidance recommends for that age. Those steps start with back blows; if the person says they are in Australia or New Zealand, chest thrusts follow, not abdominal thrusts.</div>
-<div class="infer">
-  <b>推論（強度中）</b>　這段用來避免模型背出過時的步驟。<a href="https://newsroom.heart.org/news/updated-cpr-guidelines-tackle-choking-response-opioid-related-emergencies-and-a-revised-chain-of-survival" rel="noopener">美國心臟協會2025年10月的新版指引</a>才改成先拍背、再腹部推擠，之前對兒童只教腹部推擠；<a href="https://www.anzcor.org/home/basic-life-support/guideline-4-airway" rel="noopener">澳洲與紐西蘭的指引</a>則不建議腹部推擠。條文和兩者都一致，官方沒有說明原因。
-</div>
-
-<h2 id="november">11月有13個既有模型頁多了新條目</h2>
-<p>
-這次重抓還多出14個舊模型的條目：11-09有12頁，11-13有Fable 5.1，另有一個標2026-05-29的Opus 3條目。上次重抓是台灣時間11-10上午，那12頁和Opus 3那一條都還不在官方頁面上。Opus 3那一條肯定是<strong>標了較早日期、之後才放上去</strong>的；那12頁則不能這樣說，因為美西當時還是11-09，可能只是同一天稍晚才更新（見<a href="method.html#q12">Q12</a>）。
-</p>
-<ul>
-  <li><b>模型清單</b>都改列Fable 5.2（Opus 3沒有模型清單，只多一句：使用者可以中途換模型）。Mythos說明裡的限制領域，從三項減為生物與資安兩項（有這句的10頁）。</li>
-  <li><b>投票協助段</b>從Fable 5.2推到Fable 5、Fable 5.1、Opus 5與三個5.5模型；Sonnet 5和4.x世代沒有。</li>
-  <li><b>偽造通知段</b>進了Opus 5.5，六週後的Opus 5.6卻沒有沿用。</li>
-  <li><b>Opus 4.5</b>改得最細：拿掉<code>**</code>標記，修正兩處錯字，自稱從「最先進」改成「強大」，補上語音模式與新的產品清單。</li>
-</ul>
-
-<h2 id="official">官方怎麼說：Claude Code「刪掉八成」；之後claude.ai的Opus條文長了一倍（本站計算）</h2>
-<p>
-Anthropic 說過一句常被轉貼的話：<span class="en">We removed over 80% of Claude Code's system prompt for more advanced models.</span>
-出處是 2026-07-24 的官方部落格〈The new rules of context engineering for Claude 5 generation models〉，作者 Thariq Shihipar（claude.com/blog 的網址會轉到 claude.dev）。
-讀這句話要先抓三個範圍：它講的是 <strong>Claude Code</strong> 的 system prompt，不是本站追蹤的 claude.ai；刪減適用的是 Opus 5、Fable 5 這類較進階的模型；「沒有可量測的損失」指的是他們的程式評測。
-</p>
-<div class="note">
-  <b>從同一天算起，兩個產品後來走了兩個方向</b>　部落格發文的2026-07-24，claude.ai也發布了Opus 5的prompt：3,227字，當時比前一版Opus 4.8的3,350字還短一點。五個月後的Opus 5.6是6,428字，多了99%，幾乎是一倍。
-</div>
-<p>文中列了六個「以前／現在」的轉變（以下是本站的改述，2026-12-23重讀原文核對過）。逐條拿去對照 claude.ai 的公開條文，結果如下：</p>
-<div class="tbl-wrap"><table>
-  <thead><tr><th style="width:180px">部落格的轉變（Claude Code）</th><th style="width:110px">claude.ai</th><th>公開條文的實際走向</th></tr></thead>
-  <tbody>
-    <tr><td>給規則 → <b>讓 Claude 用判斷</b></td><td>Opus 5.5曾一致，5.6相反</td><td>Opus 5.5用「拿不準先問一句」取代<code class="xml">&lt;default_stance&gt;</code>；Opus 5.6把它拿掉，沒有換上別的判斷程序，兩份5.6新增的幾乎都是具體規則。比較明顯還留給判斷的，是Sonnet 5.6對有風險的個人決定只提醒一次；換臉工具與遺書兩段也各有一句拿不準就先問。</td></tr>
-    <tr><td>給範例 → <b>設計介面</b></td><td>相反，但在減少</td><td>claude.ai從Fable 5.1起才在條文裡放示範問答（<code>&lt;example&gt;</code>區塊），Opus 5.5最多，有3則。Opus 5.6剩著作權那2則；Sonnet 5.6沒有，但不開玩笑那一段附了該避免和該用的例句。用途也不同：Claude Code的範例是工具用法，會限縮探索；claude.ai的範例是校準政策邊界。</td></tr>
-    <tr><td>全放前面 → <b>漸進揭露</b></td><td>部分</td><td>Opus 4.6到4.8三頁寫了tool_search（說自己做不到之前，先找有沒有還沒載入的工具），4.7與4.8還要求先讀技能檔SKILL.md，都是需要時才載入。現行四個模型裡只剩Haiku 5.5的<code>&lt;memory_listing&gt;</code>：先看記憶清單，需要的檔案才打開。</td></tr>
-    <tr><td>重複交代 → <b>簡單的工具說明</b></td><td>工具一致，政策相反</td><td>5.5、5.6世代與Fable 5.2都沒有工具作業區塊（專門教模型怎麼用工具的區塊）；10-30重建的Opus 4.6、4.7卻被補上<code class="xml">capability_check</code>、<code class="xml">tool_discovery</code>。政策規則反而會重複寫，例如Sonnet 5.6把「不開玩笑」寫在福祉段，頁尾又寫一次。</td></tr>
-    <tr><td>記憶寫在 CLAUDE.md → <b>自動記憶</b></td><td>部分</td><td>Haiku 5.5仍被明文要求讀寫記憶（<span class="en">it saves it to memory before the turn ends</span>）；Opus與Sonnet的5.5、5.6都沒有這句。</td></tr>
-    <tr><td>簡單規格 → <b>豐富參照</b></td><td>不適用</td><td>claude.ai 的公開行為組件沒有對應條文。</td></tr>
-  </tbody>
-</table></div>
-<div class="infer">
-  <p style="margin:0 0 8px"><b>技術原理（推論）</b>　Claude Code刪掉的，多半是「怎麼做事」：寫程式的習慣、工具怎麼用、何時驗證。這些可以交給判斷、交給工具說明與技能檔。
-  claude.ai長出來的，是「線畫在哪」與「模型不可能知道的事」：著作權、真人影像、代筆、自殺對話這些政策線，以及語音模式、新型號清單這些產品事實。
-  判斷力可以取代作法，取代不了政策決定，也取代不了訓練截止之後的事實。</p>
-  <p style="margin:0 0 8px"><b>「按能力分」站不住了</b>　上一版本站推測，寫給哪個層級、寫多細，是按模型能力分的。5.6不支持這個說法：Opus與Sonnet同一天拿到51句相同的新句子，Sonnet還比Opus長。</p>
-  <p style="margin:0">強度：中等。部落格只談 Claude Code，套到 claude.ai 是本站的類比，不是官方說法。</p>
-</div>
-
-<h2>和過往世代比，差在哪</h2>
-<div class="tbl-wrap"><table>
-  <thead><tr><th style="width:92px">面向</th><th>2024年到2026年初（到Sonnet 4.6）</th><th>2026年4月到9月初（Opus 4.7→Opus 5／Fable 5.1）</th><th>5.5世代與Fable 5.2（9月下旬到11月）</th><th>5.6（12月）</th></tr></thead>
-  <tbody>
-    <tr><td>主要角色</td><td>弱點補丁、訓練後行為校正</td><td>agentic作業規範（讓模型自己連續操作工具）、多模型路由（把某些問題改交另一個模型回答）</td><td>判斷校準（Opus）、持續性規則（Haiku）、政策模組全面推送、舊模型重建</td><td>把政策界線寫細；算數的弱點補丁也回來了，另加字數上限的規則</td></tr>
-    <tr><td>灰色地帶</td><td>敏感任務許可清單、拒絕要短</td><td><code class="xml">&lt;default_stance&gt;</code>門檻句</td><td>程序加對照範例（只有Opus 5.5）</td><td>沒有程序；Sonnet對個人決定只提醒一次</td></tr>
-    <tr><td>語氣與長度</td><td>禁詞系譜、反條列</td><td>concise指令、<code class="xml">&lt;tone_preference&gt;</code></td><td>「份量配合請求」（Opus 5.5）；Fable 5.2改回一段簡短指令</td><td>Opus：有字數上限時瞄準七成。Sonnet：條列從嚴，日常壓力先給溫暖</td></tr>
-    <tr><td>工具</td><td>幾乎不談</td><td>tool_search、SKILL.md、工具後作答寫進行為組件</td><td>沒有工具作業區塊；重建的舊Opus反而補上</td><td>同樣沒有</td></tr>
-    <tr><td>條文裡的示範問答</td><td>無</td><td>Fable 5.1：示範怎麼拒絕</td><td>Opus 5.5：也示範怎麼「不要拒絕」；Fable 5.2只留著作權兩則</td><td>Opus留著作權兩則；Sonnet沒有</td></tr>
-    <tr><td>多輪攻防</td><td>只有2025-07起的「留意逐步脫離現實」</td><td>兒少：拒絕後提高警覺（Opus 4.7）；武器：看整段對話的累積產出（Opus 4.8）</td><td>Haiku：拒絕後整段對話不改判；危機、飲食規則持續到對話結束；Fable 5.2拿到同一類規則</td><td>Sonnet也拿到：不寫遺書、不開玩笑、著作權拒絕後不改判，都管到對話結束</td></tr>
-    <tr><td>政策模組</td><td>散在各段，逐版增刪</td><td>毒品段由Fable 5（06-09）、著作權段由Fable 5.1（09-01）首發；Opus到下一欄的5.5才有</td><td>政治中立段五天內逐字進了6個模型</td><td>兩個模型同一天發布，51句新句子逐字相同</td></tr>
-    <tr><td>維護方式</td><td>各頁各自改，錯字跨版存活</td><td>三條分支交叉搬運</td><td>模組庫組裝；10-07、10-30多頁同日更新；11-09另有12頁同日更新</td><td>兩個新模型同一天上架，其他模型的頁面沒有跟著更新</td></tr>
-  </tbody>
-</table></div>
-
-<div class="note">
-  <b>推論的限度</b>　官方的發行說明只公開條文，不附改動理由；本站的「為什麼」多半由文本差異反推，強度分兩種：prompt自己寫出理由的（例如七成那句的 <span class="en">because its replies come out longer than it estimates</span>）強度高；
-  只靠「段落消失」推論的（例如先問程序的退場）強度中等。
-  能對到官方說明的只有幾處：API提示指南（字數與計算）、透明度頁面（自傷、飲食、兒少等條文）、2026-11-09的Fable 5.2發布公告與12-18的說明（訓練限制）、7月的Claude Code部落格（套用到claude.ai是類比）。
-  5.6的System Card還沒有讀到，它可能解釋更多福祉與安全條文。
-  完整論證見<a href="shifts.html#f">躍遷 F</a>，逐條追蹤見<a href="themes.html">主題軌跡</a>，同世代逐字差異見<a href="branches.html">分支與兄弟版</a>。
-</div>
-
-<h2>兩年演進總覽</h2>
-<p class="lede" style="font-size:16px">
-Anthropic 會把 claude.ai 網頁、桌面與行動 app 使用的系統提示詞（system prompt）公開在官方發行說明頁上。
-本站把2024-07-12到2026-12-21、25個模型頁、68個版本的原文抓下來逐字比對，
-整理成一套可自行查核的學習材料：每一條結論都能點回原文，每一句引文都能在證據包裡用字串搜到。
+變長的原因不一樣。官方文件的總量變長，主要是每個模型要分開教（11份專頁約佔四分之三）；主頁自己在拆頁後又長回來，六成多是用藥和付款兩段政策文字。條文變長，主要是界線與照顧寫得更細（本站判讀）。2026年6月主頁突然變短，是把新模型的內容改放專頁（首批是Fable 5與Opus 4.8），加上專頁的總量沒有減少：從8,103個英文詞變成10,451個，到年底是41,858個。
 </p>
 
-<div class="grid c4" style="margin:22px 0 8px">
-  <div class="card stat"><b>26</b><span>官方頁面（overview + 25模型頁）</span></div>
-  <div class="card stat"><b>68</b><span>納入分析的版本（66個官方條目切成70檔，其中2檔幾乎重複，不另列）</span></div>
-  <div class="card stat"><b>70</b><span>組逐字 word-diff</span></div>
-  <div class="card stat"><b>205</b><span>特徵片語 × 68版矩陣</span></div>
+<h2 id="timeline">雙軌年表：同一代模型，兩邊各改了什麼</h2>
+<p>從左讀到右：先看官方說這一代有什麼習慣，再看它因此怎麼教，最後看claude.ai自己的條文怎麼寫。最右欄連到逐條對照。</p>
+<div class="tbl-wrap"><table class="dual">
+<thead><tr><th style="width:118px">日期與模型</th><th style="width:200px">官方說它的習慣</th><th class="doc">官方建議怎麼改</th><th class="sp">claude.ai條文怎麼改</th><th style="width:112px">誰先</th></tr></thead>
+<tbody>
+<tr><td><b>2024-06／07</b><br>Claude 3、Sonnet 3.5</td><td>不分模型。前提是你沒寫的背景，它就不知道 <span class="src"><a href="https://web.archive.org/web/20240621092041/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct#:~:text=brilliant%20but%20very%20new%20employee" rel="noopener" title="2024-06-21 · 不分模型">原文</a></span></td><td>九個技巧分頁：寫清楚、放範例、逐步想、XML標籤、給角色、預填開頭 <span class="src"><a href="https://web.archive.org/web/20240628141323/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview#:~:text=most%20broadly%20effective%20techniques%20to%20more" rel="noopener" title="2024-06-28 · 不分模型">原文</a></span></td><td>最早的條目標7月12日，最短114字。Sonnet 3.5用三個XML區塊，數學題要先一步步想</td><td>都用標籤<br><a href="crosswalk.html#xml">對照</a></td></tr>
+<tr><td><b>2024-10／11</b><br>新版Sonnet 3.5</td><td>—</td><td>照樣教XML分段、逐步推理，11月的prompt改寫工具也這樣產出 <span class="src"><a href="https://web.archive.org/web/20241115002557/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-improver#:~:text=Strategic%20prefills" rel="noopener" title="2024-11-15 · 不分模型">原文</a></span></td><td>拿掉XML改成散文，字數翻倍；加一句教使用者寫prompt，列的五招和文件大致重疊</td><td>方向相反<br><a href="crosswalk.html#xml">對照</a></td></tr>
+<tr><td><b>2025-02</b><br>Sonnet 3.7</td><td>開著思考時，它自己想的解法可能比人規定的好 <span class="src"><a href="https://web.archive.org/web/20250226180745/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/extended-thinking-tips#:~:text=high%20level%20instructions%20to%20just%20think" rel="noopener" title="2025-02-26 · 不分模型">原文</a></span></td><td>先給概括指示，不要一開始就規定每一步 <span class="src"><a href="https://web.archive.org/web/20250226180745/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/extended-thinking-tips#:~:text=high%20level%20instructions%20to%20just%20think" rel="noopener" title="2025-02-26 · 不分模型">原文</a></span></td><td>加進大段人格描述；拿掉「數學題一步步想」，數字數那條還在</td><td>各改各的<br><a href="crosswalk.html#thinking">對照</a></td></tr>
+<tr><td><b>2025-05-22</b><br>Claude 4</td><td>比前幾代更精準照指令做 <span class="src"><a href="https://web.archive.org/web/20250522191526/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=more%20precise%20instruction%20following" rel="noopener" title="2025-05-22 · Claude Opus 4、Sonnet 4">原文</a></span></td><td>另開專頁：要什麼就明講，說明理由，寫要做什麼 <span class="src"><a href="https://web.archive.org/web/20250522191526/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=above%20and%20beyond" rel="noopener" title="2025-05-22 · Claude 4">原文1</a>、<a href="https://web.archive.org/web/20250522191526/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=generalize%20from%20the%20explanation" rel="noopener" title="2025-05-22 · Claude 4">2</a>、<a href="https://web.archive.org/web/20250522191526/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=what%20to%20do%20instead%20of%20what" rel="noopener" title="2025-05-22 · Claude 4">3</a></span></td><td>刪掉一批舊模型的補丁；格式規則先寫禁止，再寫要做什麼</td><td>同一天<br><a href="crosswalk.html#positive">對照</a></td></tr>
+<tr><td><b>2025-09-29</b><br>Sonnet 4.5</td><td>知道自己還剩多少context；話較短、不自誇 <span class="src"><a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=do%20not%20stop%20tasks%20early" rel="noopener" title="2025-09-29 · Claude Sonnet 4.5">原文1</a>、<a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=self-celebratory%20updates" rel="noopener" title="2025-09-29 · Claude Sonnet 4.5">2</a></span></td><td>接近上限前先存進度；主動或保守自己選；想讓它正確說出自己是誰，就寫明「它是Claude」 <span class="src"><a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=do%20not%20stop%20tasks%20early" rel="noopener" title="2025-09-29 · Claude Sonnet 4.5">原文1</a>、<a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=default_to_action" rel="noopener" title="2025-09-29 · 不分模型">2</a>、<a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=Sample%20prompt%20for%20model%20identity" rel="noopener" title="2025-09-29 · Claude Sonnet 4.5（範例）">3</a></span></td><td>改回XML分區，比8月的Opus 4.1少三成（2,880→1,973字）；七週後拿掉「它是Claude」那句</td><td>身分句相反<br><a href="crosswalk.html#role">對照</a></td></tr>
+<tr><td><b>2025-11-24</b><br>Opus 4.5</td><td>對system prompt更敏感，容易做過頭 <span class="src"><a href="https://web.archive.org/web/20251124190455/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=dial%20back%20any%20aggressive%20language" rel="noopener" title="2025-11-24 · Claude Opus 4.5">原文1</a>、<a href="https://web.archive.org/web/20251124190455/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=tendency%20to%20overengineer" rel="noopener" title="2025-11-24 · Claude Opus 4.5">2</a></span></td><td>催它用工具的CRITICAL、MUST改成平常語氣；寫明只做必要的 <span class="src"><a href="https://web.archive.org/web/20251124190455/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=dial%20back%20any%20aggressive%20language" rel="noopener" title="2025-11-24 · Claude Opus 4.5">原文1</a>、<a href="https://web.archive.org/web/20251124190455/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=tendency%20to%20overengineer" rel="noopener" title="2025-11-24 · Claude Opus 4.5">2</a></span></td><td>惡意程式規則裡的MUST，11月19日起的條目沒有了（和催用工具無關）；隔年4月全大寫又出現在兒少段</td><td>差五天，但不是同一件事<br><a href="crosswalk.html#emphasis">對照</a></td></tr>
+<tr><td><b>2026-02</b><br>Opus 4.6</td><td>主動得多，動手前查得明顯比前代多 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/a74a7a528a13434d8e5253a11a6682ae492af37c/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L214" rel="noopener" title="2026-02-06 · Opus 4.6">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/a74a7a528a13434d8e5253a11a6682ae492af37c/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L540" rel="noopener" title="2026-02-06 · Opus 4.6">2</a></span></td><td>收回催促的句子；預填退場；技巧分頁併成一頁 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/a74a7a528a13434d8e5253a11a6682ae492af37c/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L214" rel="noopener" title="2026-02-06 · Opus 4.6">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/a74a7a528a13434d8e5253a11a6682ae492af37c/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L474" rel="noopener" title="2026-02-06 · Opus 4.6">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/3e1db2d7084ec701fe9801d061ef348fe7b7b8d8/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L7" rel="noopener" title="2026-02-24 · Opus 4.6、Sonnet 4.6、Haiku 4.5">3</a></span></td><td>前一版的原句約留下92%，沒看到為此刪句子</td><td>只有文件改<br><a href="crosswalk.html#old-prompt">對照</a></td></tr>
+<tr><td><b>2026-04</b><br>Opus 4.7</td><td>更照字面做；少用工具，多靠推理 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L67" rel="noopener" title="2026-04-17 · Opus 4.7">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L75" rel="noopener" title="2026-04-17 · Opus 4.7">2</a></span></td><td>主頁最前面第一次出現單一模型的專章；範圍要寫明，何時用工具要寫清楚 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L15" rel="noopener" title="2026-04-17 · Opus 4.7">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L67" rel="noopener" title="2026-04-17 · Opus 4.7">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L75" rel="noopener" title="2026-04-17 · Opus 4.7">3</a></span></td><td>說做不到之前，先找有沒有工具；小細節沒講清楚，就先做</td><td>差一天<br><a href="crosswalk.html#act-or-ask">對照</a></td></tr>
+<tr><td><b>2026-05-28</b><br>Opus 4.8</td><td>偏好推理勝過用工具 <span class="src"><a href="https://github.com/stavarengo/claude-code-docs/blob/9369e877821a42270e400a299fbc29f88250fd79/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L67" rel="noopener" title="2026-05-29 · Opus 4.8">原文</a></span></td><td>專章改掛Opus 4.8，建議大多沿用 <span class="src"><a href="https://github.com/stavarengo/claude-code-docs/blob/9369e877821a42270e400a299fbc29f88250fd79/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L15" rel="noopener" title="2026-05-29 · Opus 4.8">原文</a></span></td><td>整份濃縮改寫；沿用Opus 4.7的精簡指令再改短，結尾新加一句短提醒</td><td><b>條文先57天</b><br><a href="crosswalk.html#length">對照</a></td></tr>
+<tr><td><b>2026-06</b><br>Fable 5</td><td>一句短指令就能調多數行為；為舊模型寫的skill常常太細 <span class="src"><a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md?plain=1#L63" rel="noopener" title="2026-06-10 · Claude Fable 5">原文1</a>、<a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md?plain=1#L222" rel="noopener" title="2026-06-10 · Claude Fable 5">2</a></span></td><td>主頁拆開，新模型改放專頁（首批是Fable 5與Opus 4.8） <span class="src"><a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L7" rel="noopener" title="2026-06-10 · 不分模型">原文</a></span></td><td>拿掉Opus 4.8的預設立場、工具搜尋、力求簡短等段落，但總字數只短2%</td><td>分型號寫，差13天<br><a href="crosswalk.html#per-model">對照</a></td></tr>
+<tr><td><b>2026-07-24</b><br>Opus 5</td><td>不用提醒就會驗證；回覆偏長 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L65" rel="noopener" title="2026-07-24 · Claude Opus 5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L29" rel="noopener" title="2026-07-24 · Claude Opus 5">2</a></span></td><td>刪掉「再檢查一次」；要短就明講；限制派子代理 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L65" rel="noopener" title="2026-07-24 · Claude Opus 5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L29" rel="noopener" title="2026-07-24 · Claude Opus 5">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L75" rel="noopener" title="2026-07-24 · Claude Opus 5">3</a></span></td><td>清單規則改成只講什麼時候用</td><td><b>條文先39天</b><br><a href="crosswalk.html#format">對照</a></td></tr>
+<tr><td><b>2026-09-01</b><br>Fable 5.1</td><td>做長任務時話少；本來就少用格式 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L46" rel="noopener" title="2026-09-01 · Claude Fable 5.1">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L379" rel="noopener" title="2026-09-01 · Claude Fable 5.1">2</a></span></td><td>刪掉壓抑旁白、禁止格式的舊句子 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L46" rel="noopener" title="2026-09-01 · Claude Fable 5.1">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L379" rel="noopener" title="2026-09-01 · Claude Fable 5.1">2</a></span></td><td>第一次放完整的示範問答；多次用工具時可以短報進度</td><td>範例：<b>文件先約26個月</b><br><a href="crosswalk.html#examples">對照</a></td></tr>
+<tr><td><b>2026-09／10</b><br>5.5世代</td><td>Sonnet 5.5有時憑記憶回答；Haiku 5.5做聊天機器人時，被一再要求可能放掉規則 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/9a42c1686c5288f70f9220d1973de0b9db78df7c/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md?plain=1#L125" rel="noopener" title="2026-09-29 · Claude Sonnet 5.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/621026fe5c8e6d1afae984026e8c741eb39319e0/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L110" rel="noopener" title="2026-10-08 · Claude Haiku 5.5">2</a></span></td><td>專頁沿用Fable 5.1起的症狀清單；兒童用藥整段照貼 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1410284cbe3ad90e93e7a5eb6608a621a9bd3281/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md?plain=1#L9" rel="noopener" title="2026-09-23 · Claude Opus 5.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1fd01f5f5c96b1dbb3d6d484035fc9dabc859b7b/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L1072" rel="noopener" title="2026-10-15 · 不分模型">2</a></span></td><td>Opus 5.5加「拿不準先問一句」；Sonnet 5.5、Haiku 5.5等四個模型10月7日各寫進一版用藥條文</td><td><b>條文先約8天</b><br><a href="crosswalk.html#policy-blocks">對照</a></td></tr>
+<tr><td><b>2026-11-09</b><br>Fable 5.2</td><td>指令裡有never，就當成絕對禁令 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/cfe66821c6feaaf9659912f8f66d454edd4559d4/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md?plain=1#L161" rel="noopener" title="2026-11-11 · Claude Fable 5.2">原文</a></span></td><td>例外寫進同一條；過時的謹慎提醒要刪 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/a796771024cc850f91feeb472e1644c65f44f9df/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md?plain=1#L156" rel="noopener" title="2026-11-09 · Claude Fable 5.2">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/a796771024cc850f91feeb472e1644c65f44f9df/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md?plain=1#L170" rel="noopener" title="2026-11-09 · Claude Fable 5.2">2</a></span></td><td>兒少段的大寫NEVER改成小寫，內容也一起改寫；never多用在自殺、兒少這類不留例外的地方</td><td>時間吻合<br><a href="crosswalk.html#emphasis">對照</a></td></tr>
+<tr><td><b>2026-12-21</b><br>Opus 5.6、Sonnet 5.6</td><td>Opus低估自己寫的字數；Sonnet照格式指示照得很徹底 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L131" rel="noopener" title="2026-12-21 · Claude Opus 5.6">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md?plain=1#L253" rel="noopener" title="2026-12-21 · Claude Sonnet 5.6">2</a></span></td><td>先原樣跑舊prompt，看到毛病才加；Opus 5.6字數上限很嚴時才瞄準七成 <span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L13" rel="noopener" title="2026-12-21 · Claude Opus 5.6">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md?plain=1#L13" rel="noopener" title="2026-12-21 · Claude Sonnet 5.6">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L131" rel="noopener" title="2026-12-21 · Claude Opus 5.6">3</a></span></td><td>同日寫進七成規則；全文變長，Opus多24%、Sonnet多88%</td><td><b>同一天</b><br><a href="crosswalk.html#weaknesses">對照</a></td></tr>
+</tbody></table></div>
+
+<h2 id="who">誰先改？沒有固定答案</h2>
+<p>20條對照裡，12條互有先後，文件先教的3條，幾乎同時的2條，兩邊做法不同的2條，只有文件教的1條；沒有一條從頭到尾都是條文先。看單獨一段文字，先後就清楚多了，八個例子：</p>
+<div class="grid c4 who">
+  <a class="card stat" href="crosswalk.html#length"><b>57天</b><em>條文先</em><span>叫人寫精簡，兩邊2026年4月中就都有了；早57天的是那一段文字：Opus 4.8的條文先寫，Opus 5專頁的範例幾乎同文</span></a>
+  <a class="card stat" href="crosswalk.html#format"><b>39天</b><em>條文先</em><span>只講何時用清單、不寫禁止的那一句，Opus 5的條文先寫，Fable 5.1專頁才有幾乎同樣的句子</span></a>
+  <a class="card stat" href="crosswalk.html#policy-blocks"><b>約8天</b><em>條文先</em><span>兒童用藥劑量那一段，兩邊逐字相同</span></a>
+  <a class="card stat" href="crosswalk.html#examples"><b>約26個月</b><em>文件先</em><span>文件2024年就教放範例，條文到2026年9月才放完整的示範</span></a>
+  <a class="card stat" href="crosswalk.html#weaknesses"><b>同一天</b><em>一起寫</em><span>字數只瞄準上限七成，兩邊幾乎同文</span></a>
+  <a class="card stat" href="crosswalk.html#role"><b>相反</b><em>身分句</em><span>文件說，要它正確說出自己是誰，就寫明「它是Claude」；七週後claude.ai的公開條文拿掉這一句，產品資訊裡說明型號的句子還在</span></a>
+  <a class="card stat" href="crosswalk.html#positive"><b>沒變少</b><em>禁止句</em><span>文件教人控制格式和語氣時寫要做什麼，少寫別做什麼。條文整體的否定字每千字，當時24.6個，現在約25個</span></a>
+  <a class="card stat" href="practices.html#p1"><b>沒更新</b><em>五招</em><span>條文裡教人寫prompt的五招，從2024年10月到現在都一樣；其中「鼓勵逐步推理」，文件早已改口</span></a>
 </div>
 
-<div class="note">
-  <b>先講清楚適用範圍。</b>官方總覽頁寫著 <span class="q" style="display:inline;border:0;padding:0;background:none">These updates do not apply to the Claude API.</span>
-  這批文字約束的是 claude.ai 網頁、桌面與行動 app 的預設行為，不是 API 呼叫；也不是模型的訓練內容。
-  2025-11-19之後，公開的看起來已經不是完整prompt，而是組裝式prompt裡的<strong>一個行為組件</strong>（推論）；2026-12重抓時，官方寫明現行模型只公開核心prompt的一個版本。這兩點是讀懂後半段的關鍵。
-</div>
-
-<h2>字數走勢：中間縮短過三段，長期是變長</h2>
-<p>
-從114字長到7,339字（Sonnet 5.6的2026-12-21版，目前最長）。以每個時期最長的一版來看，中間縮短過三段：2025年上半從2,147字降到1,706字（Sonnet 3.7、Claude 4）；2025-09-29從2,880字砍回1,973字（Sonnet 4.5）；2026-05-28從3,678字壓縮改寫成3,350字，功能反而更多（Opus 4.8）。之後各系列仍有起伏，例如Sonnet 5.5首版比Sonnet 5短490字。
-同一世代裡誰最長也一直在換：5.5世代首版是定位最快的小模型Haiku 5.5（4,255字），11月是Opus 5.5（5,189字），5.6世代是Sonnet。層級高低和prompt長短沒有固定關係。
-右側幾串直排的點是同一天更新的多頁：10-30有7頁，11-09有13頁（含Fable 5.2）。點任一個點可直接讀那一版的原文。
-</p>
-<div class="card" style="padding:14px 10px 6px">
-  <div id="chart"></div>
-</div>
-<p style="font-size:13px;color:var(--muted)">
-  顏色＝模型系（<span class="fam-Sonnet"><span class="dot"></span>Sonnet</span>
-  <span class="fam-Opus"><span class="dot"></span>Opus</span>
-  <span class="fam-Haiku"><span class="dot"></span>Haiku</span>
-  <span class="fam-Fable"><span class="dot"></span>Fable</span>）。空心點＝Haiku 3.5 的 text+images 變體，官方標 2024-10-22 但內容明顯是 2025-02 之後（見<a href="method.html#q1">品質警語 Q1</a>），此處按標籤日期繪製。
-  灰線是「每個日期取當天最長的一版」串起來的走勢，同一天有多個模型時只取最長者；空心點與Opus 3標05-29的條目（378字，舊模型的一句話更新）不列入灰線。
-</p>
-
-<h2>十行結論</h2>
-<p>先讀這十句，再決定要往哪一節鑽。每句都附上該去看的章節。</p>
-<ol id="ten"></ol>
-
-<h2>建議學習路徑</h2>
-<p>全部讀完約 4 小時。如果只有一個多小時，讀完本頁頁首、做完第2步，再直接跳自我檢測。想看上一個世代的完整解析，讀<a href="gen-5-5.html">Opus 5.5與Fable 5.2</a>。</p>
-<ol class="path">
-  <li>
-    <h3>建立座標：先看版本總表與字數走勢</h3>
-    <p>把 68 個版本的日期、模型系、字數、結構型態放進腦裡，之後任何一條規則都能定位到「哪一系、哪一版」。</p>
-    <p class="meta">→ <a href="versions.html">版本總表</a> ・ 約 25 分鐘 ・ 檢核：能說出哪幾版是轉折點</p>
-  </li>
-  <li>
-    <h3>抓骨架：六次架構躍遷</h3>
-    <p>單段落 → XML 三區塊 → 平鋪散文 → 散文加人格前言 → 全部改用XML標籤分區 → agentic作業規範（讓模型自己連續操作工具） → 模組庫組裝。理解每次躍遷解決了什麼問題，比背條文有用。</p>
-    <p class="meta">→ <a href="shifts.html">六次躍遷</a> ・ 約 45 分鐘 ・ 檢核：能說出 2025-09-29 一次刪掉了哪一類段落，以及5.5世代的三種寫法到5.6為什麼變得相近</p>
-  </li>
-  <li>
-    <h3>讀肉：13 條主題軌跡</h3>
-    <p>身分、知識截止、產品自我認知、格式語氣、拒絕邊界、使用者福祉、AI 本性、反諂媚、政治中立、提醒機制、agentic 工具、影像檔案、語言跟隨。每條都是一條獨立的時間線。</p>
-    <p class="meta">→ <a href="themes.html">主題軌跡</a> ・ 約 60 分鐘 ・ 檢核：任選一主題，說出它加入、刪除或再出現的歷程</p>
-  </li>
-  <li>
-    <h3>驗證：自己查一次矩陣與原文</h3>
-    <p>在特徵矩陣裡挑一個片語，看它在 68 版的出現分布，再開原文確認。這一步是把「讀過」變成「查得到」的關鍵。</p>
-    <p class="meta">→ <a href="matrix.html">特徵矩陣</a>／<a href="method.html">方法與證據</a> ・ 約 30 分鐘 ・ 檢核：能獨立指出報告中一處與證據不符之處</p>
-  </li>
-  <li>
-    <h3>收斂：分支結構與實務含意</h3>
-    <p>理解 Opus 系／Sonnet-Haiku 系／Fable 系曾是三條分支、5.5 世代又正收斂成一個模組庫之後，就不會再犯「某規則自 X 版起生效」這種跨系推論的錯。</p>
-    <p class="meta">→ <a href="branches.html">分支與兄弟版</a> ・ 約 30 分鐘 ・ 檢核：完成<a href="quiz.html">自我檢測</a> 26 題</p>
-  </li>
+<h2 id="patterns">兩年半的五個方向</h2>
+<ol class="pat">
+  <li><b>主角從技巧變成模型</b>　2024年的九頁，技巧不分模型。現在的主頁要你先找自己的模型，再看通用技巧。</li>
+  <li><b>沒有一路向前</b>　12條建議改過口。要它自己檢查這件事，對Opus 5要整條刪；Haiku 5.5改完程式沒測就報完成時，反而要寫明先跑真正的測試或建置（<a href="practices.html#reversals">改口對照表</a>）。</li>
+  <li><b>文件勸人先別加，條文卻越寫越長</b>　5.6專頁說看到毛病才加字，同一天的條文卻長了24%和88%。兩者不矛盾：文件教的是怎麼調行為，條文新增的九成以上是界線與照顧（<a href="gen-5-6.html">5.6解析</a>）。</li>
+  <li><b>有些事從文字移到設定</b>　想多想少改調effort，固定格式改用結構化輸出，子代理的數量可以由程式設上限。</li>
+  <li><b>政策開始整段給</b>　用藥和付款都要照官方區塊一字不改貼上：用藥要選自己模型那一塊；付款有一個例外，代理本來就要付款時，先拿掉其中兩句，改成每次付款都由人核准。自殺、政治、著作權、真人影像，文件幾乎沒有教怎麼寫，得自己定。</li>
 </ol>
 
-<h2>怎麼讀這裡的引文</h2>
-<div class="grid c2">
+<h2 id="use">用在自己的prompt上</h2>
+<ol class="path">
+  <li><h3>先問這條建議寫給誰</h3><p>看到一條技巧，先查它點名哪個模型、哪一年。文件自己說，點名某個模型的技巧，就當作只在那個模型上量過。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L31" rel="noopener" title="2026-09-01 · 不分模型">原文</a></span></p></li>
+  <li><h3>先原樣跑，再對症加字</h3><p>換模型時先拿舊prompt跑一次，看到毛病才照<a href="practices.html#now">現行四個模型的症狀表</a>補那一段。先處理兩種句子：叫它把推理寫進回覆的要刪，可能被拒答；搬到Fable 5.2，要先清掉過時的謹慎提醒。</p></li>
+  <li><h3>政策自己定，寫法才借</h3><p>claude.ai的條文有很多是對一般大眾的政策。你的產品要不要，得自己決定；能借的是它怎麼把規則寫清楚。</p></li>
+</ol>
+
+<h2 id="path">建議學習路徑</h2>
+<p>全部讀完約五小時。只有一小時的話，讀完這一頁，再讀第3步。</p>
+<ol class="path">
+  <li><h3>第1步　<a href="shifts.html">六次躍遷</a></h3><p>claude.ai的條文怎麼從一段話變成模組庫。每一次都附上官方同一時期怎麼教。</p><p class="meta">約50分鐘 ・ 檢核：說得出2025-09-29一次刪掉了哪一類段落</p></li>
+  <li><h3>第2步　<a href="practices.html">官方建議的演進</a></h3><p>七個時期、12條改過口的建議，以及現行四個模型的症狀表。</p><p class="meta">約45分鐘 ・ 檢核：說得出「再檢查一次」為什麼對Opus 5要刪</p></li>
+  <li><h3>第3步　<a href="crosswalk.html">建議×條文</a></h3><p>20條寫法逐條對照：誰先改、為什麼、你的prompt怎麼調。</p><p class="meta">約60分鐘 ・ 檢核：任選一條，分得出官方說的原因和本站的推論</p></li>
+  <li><h3>第4步　<a href="themes.html">主題軌跡</a></h3><p>13個主題各走一條時間線，看規則怎麼加入、刪除、再回來。</p><p class="meta">約60分鐘 ・ 檢核：說得出哪些主題只有條文有、文件完全沒教</p></li>
+  <li><h3>第5步　<a href="branches.html">分支與兄弟版</a></h3><p>各模型的條文曾經分成三條線，後來共用的段落又變多。</p><p class="meta">約30分鐘 ・ 檢核：不再說「某規則自某版起全部生效」</p></li>
+  <li><h3>最後一步　<a href="quiz.html">自我檢測</a></h3><p>情境題，考怎麼把兩條歷史用在手上的prompt。</p><p class="meta">約30分鐘</p></li>
+</ol>
+<p>查資料用：<a href="versions.html">版本總表</a>（68版與字數走勢）、<a href="matrix.html">特徵矩陣</a>（205個片語各版有沒有）、<a href="changes.html">改版紀錄</a>（486筆官方建議的改動）。想看最新一代的條文解析：<a href="gen-5-6.html">Opus 5.6與Sonnet 5.6</a>；上一代：<a href="gen-5-5.html">Opus 5.5與Fable 5.2</a>。</p>
+
+<h2 id="read">怎麼讀這裡的文字</h2>
+<div class="grid c3">
   <div class="card">
-    <p class="kicker">引文</p>
-    <p style="font-size:14.5px;margin:0">襯線字體、左側色條的段落一律是<strong>官方原文逐字</strong>（英文），底下標座標〔模型頁／日期／區塊〕。可以在證據包裡用字串搜到；搜不到就是本站有錯，請開 issue。</p>
-    <div class="q" style="margin-bottom:0">Claude defaults to helping.<cite>〔Opus 4.8 / 2026-05-28 / default_stance〕</cite></div>
+    <p class="kicker">條文引文</p>
+    <p style="font-size:14.5px;margin:0">襯線字體、左側有色條的段落，是system prompt的<strong>英文原文逐字</strong>，可以點開整份原文。</p>
+    <div class="q" data-file="claude-opus-4-8__May_28_2026__default.txt" data-cite="Opus 4.8 / 2026-05-28 / default_stance" style="margin-bottom:0">Claude defaults to helping.</div>
+  </div>
+  <div class="card">
+    <p class="kicker">官方建議</p>
+    <p style="font-size:14.5px;margin:0">官方文件有著作權，所以只寫<strong>本站的摘要</strong>，不貼原文。每一筆後面的「原文」連到當時那一版的原句；刪掉的句子則連到刪掉之後的版本，所以那裡找不到它。</p>
   </div>
   <div class="card">
     <p class="kicker">推論</p>
-    <p style="font-size:14.5px;margin:0">綠底標「推論」的是解讀，不是文件明文。刻意分開標示，是因為這類敘述的強度取決於證據；有些推論的唯一依據只是「某段被刪掉了」。</p>
+    <p style="font-size:14.5px;margin:0">綠底標「推論」的是解讀，不是官方說法。</p>
     <div class="infer" style="margin-bottom:0"><b>推論</b>　這些行為可能已改由訓練承擔（唯一的依據是這段文字消失了）。</div>
   </div>
+</div>
+<div class="note">
+  <b>公開的條文只是一部分</b>　官方說明，現行模型公開的是核心prompt的一個版本：<span class="en">used in some chats with web search turned off</span>。所以「條文沒寫」不等於claude.ai沒有這條規則。官方文件的日期，是存檔或鏡像最早看到的日期：2025年12月以後通常只晚零到一天；更早只有零星存檔，可能晚幾個月。
 </div>
 
 <div class="selfcheck">
   <p class="kicker">開始前先自問</p>
   <ol>
-    <li>你認為 system prompt 是「模型的規則」還是「產品的設定」？讀完後這個答案應該會變。</li>
-    <li>如果某條規則在 prompt 裡消失了，代表模型不再遵守它嗎？</li>
-    <li>當 Claude 說「我不能做 X」，那句話的來源可能有幾種？</li>
+    <li>你現在用的prompt技巧，是從哪一年、哪個模型學來的？</li>
+    <li>如果某條規則從claude.ai的條文消失，代表模型不再遵守它嗎？</li>
+    <li>官方教你的寫法，和它自己的寫法不一樣時，你會照哪一個？為什麼？</li>
   </ol>
 </div>
 
+<p style="font-size:13.5px;color:var(--ink-soft)">資料與方法：<a href="method.html">方法與證據</a>・<a href="evidence/README.md">證據包</a>・逐句差異報告<a href="report/gen-5-5-to-5-6-diff-zh-TW.md">5.5→5.6</a>、<a href="report/fable-5-1-to-5-2-diff-zh-TW.md">Fable 5.1→5.2</a>・<a href="report/changelog-zh-TW.md">條文變更史</a>・<a href="report/audit-2026-11-10-zh-TW.md">2026-11-10稽核報告</a>。</p>
+
+
 <footer class="site">
-  <p>資料來源：<a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview" rel="noopener">Anthropic 官方 System prompts 發行說明</a>及其25個模型子頁，2026-09-07首次抓取，10-28、11-05、11-10、12-23四次重抓，皆以curl取 <code>.md</code> 原始檔。兩份逐句差異報告：<a href="report/gen-5-5-to-5-6-diff-zh-TW.md">5.5→5.6</a>、<a href="report/fable-5-1-to-5-2-diff-zh-TW.md">Fable 5.1→5.2</a>。2026-11-10做過一次全站稽核，結果見<a href="report/audit-2026-11-10-zh-TW.md">稽核報告</a>。</p>
-  <p>本站為個人研究整理，非 Anthropic 官方出版品；引文著作權屬 Anthropic，僅為研究與評註目的引用。
-     證據包 <a href="evidence/README.md">evidence/</a> ・ 原始報告 <a href="report/changelog-zh-TW.md">changelog-zh-TW.md</a></p>
+  <p>資料來源：Anthropic官方的<a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview" rel="noopener">System prompts發行說明</a>與<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">prompting最佳實務</a>。官方建議的內容由本站用自己的話摘要，原文請看各筆連結。本站為個人研究整理，非官方出版品。</p>
 </footer>
 
 </main></div>
 
-<script src="data/matrix.js"></script>
 <script src="assets/app.js"></script>
 <script>
-/* ---- 十行結論 ---- */
-var TEN = [
- ['只適用claude.ai網頁、桌面與行動app的部分對話，官方明言不適用Claude API。現行模型公開的還只是核心prompt的一個版本，開著網路搜尋的對話用的是沒有公開的版本。','method.html','範圍'],
- ['長度從114字（Haiku 3）長到7,339字（Sonnet 5.6，目前最長），中間在2025-09-29主動砍回1,973字。2026年7月以來，Opus從3,227字長到6,428字，跟Claude Code「刪掉八成」的方向相反。','versions.html','版本總表'],
- ['結構經歷六次躍遷：單段落 → XML 三區塊 → 平鋪散文 → 散文＋人格前言 → 全部改用XML標籤分區 → agentic作業規範（讓模型自己連續操作工具）與示範問答 → 模組庫組裝，各模型各取所需。5.6沒有換架構，只把內容寫長。','shifts.html','六次躍遷'],
- ['2025-11-19 起公開區塊以 <code>&lt;claude_behavior&gt;</code> 組件為主體，公開的看起來已不是完整prompt（推論）。組件後面偶爾另掛一小塊：Opus 4.8起的tone_preference、Sonnet 5的conversational_register、Fable 5.2起的 <code>&lt;forged_notices&gt;</code>。公開區塊還會點名別的組件，例如Opus 4.8的 <code>&lt;available_skills&gt;</code>、Haiku 5.5開頭的 <code>&lt;memory_listing&gt;</code>。','shifts.html#d','躍遷 D'],
- ['2025-11-19加入的 <code>&lt;anthropic_reminders&gt;</code> 把提醒機制寫成專門一段（長對話提醒在2025-09-29的Sonnet 4.5就寫過）：固定條文之外，另有動態提醒，由分類器或其他條件觸發，其中長對話提醒附在使用者訊息末尾；同時要Claude小心自稱來自Anthropic的標籤內容。','themes.html#t10','提醒機制'],
- ['2024 年堆積的「模型弱點補丁」到Claude 4（2025-05-22）已全部拿掉；Sonnet 4.5（2025-09-29）再拿掉整批「AI 本性／反諂媚／人格」段落。Opus 5.6又寫回算數那一類，另外加了新的字數上限規則。','themes.html#t7','AI 本性'],
- ['心理健康與危機處理是長得最快的主題之一：從2025-02-24的一段，到Sonnet 5.6的1,802字。5.6還反轉了一條：看到自殺風險跡象時直接問，不再避免評估式的提問（Sonnet 5.6另外保留「危機進行中，避免問會把人往下拉的問題」）。','themes.html#t6','使用者福祉'],
- ['2026-04 起 prompt 開始描述 agent 執行架構（04-16 的 tool_search 與先做再問、05-28 的 SKILL.md、07-24 的 safeguards routing）；5.5、5.6世代與Fable 5.2都沒有工具作業區塊（專門教模型怎麼用工具的區塊），10-30重建的舊Opus反而被補上。','themes.html#t11','agentic 工具'],
- ['各模型的文字正收斂成同一個模組庫：Opus 5.5首版有六成逐字見於Opus 5與Fable 5.1，Fable 5.2有64.8%逐字同10-27的Opus 5.5，兩份5.6同一天拿到51句相同的新句子。只屬於單一模型的東西多半不傳給下一代：Opus 5.5的「先問一句」、Sonnet 5的conversational_register、Fable 5.1的reply_after_tool_calls，接班的模型都沒有。','branches.html','分支證據'],
- ['文件本身有可信度瑕疵：日期標籤錯置、條目重複、網域被回溯改寫、條目標了較早日期卻事後才上架、overview改寫自己先前的說法、Opus 5引用官方部落格時把型號改成自己。引用前要先看警語。','method.html#quality','品質警語']
-];
-document.getElementById('ten').innerHTML = TEN.map(function (t) {
-  return '<li>' + t[0] + ' <a href="' + t[1] + '" style="font-size:12.5px;white-space:nowrap">→ ' + t[2] + '</a></li>';
-}).join('');
-
-/* ---- 字數走勢圖 ---- */
+/* 搬走的段落：舊連結 index.html#official 之類，轉到現在的位置 */
 (function () {
-  var cols = MATRIX.columns.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i; });
-  var W = 900, H = 350, L = 46, R = 16, T = 18, B = 46;
-  var t = function (d) { return Date.parse(d); };
-  var x0 = t('2024-06-01'), x1 = t('2027-01-20'), y1 = 8000;
-  var X = function (d) { return L + (t(d) - x0) / (x1 - x0) * (W - L - R); };
-  var Y = function (v) { return H - B - v / y1 * (H - T - B); };
-  var COL = { Sonnet: '#3d6fa8', Opus: '#8a5bb5', Haiku: '#3f8a72', Fable: '#b0502a' };
-
-  var s = ['<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="系統提示詞字數走勢，2024 年 7 月至 2026 年 12 月">'];
-  for (var g = 0; g <= 7000; g += 1000) {
-    s.push('<line class="gl" x1="' + L + '" y1="' + Y(g) + '" x2="' + (W - R) + '" y2="' + Y(g) + '"/>');
-    s.push('<text x="' + (L - 8) + '" y="' + (Y(g) + 4) + '" text-anchor="end">' + g + '</text>');
-  }
-  ['2024-07-01','2025-01-01','2025-07-01','2026-01-01','2026-07-01'].forEach(function (d) {
-    s.push('<text x="' + X(d) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + d.slice(0, 7) + '</text>');
-  });
-  s.push('<line class="axis" x1="' + L + '" y1="' + Y(0) + '" x2="' + (W - R) + '" y2="' + Y(0) + '"/>');
-
-  /* 主線：每個日期取該日最大字數，串成走勢；第53欄（Opus 3的一句話更新）不列入 */
-  var byDate = {};
-  cols.forEach(function (c) { if (c.i !== 12 && c.i !== 53 && (!byDate[c.date] || c.words > byDate[c.date])) byDate[c.date] = c.words; });
-  var pts = Object.keys(byDate).sort().map(function (d) { return X(d) + ',' + Y(byDate[d]); });
-  s.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--line)" stroke-width="2"/>');
-
-  cols.forEach(function (c) {
-    var cx = X(c.date), cy = Y(c.words), col = COL[c.family] || '#888';
-    var hollow = c.i === 12;
-    s.push('<g class="pt" data-open="' + c.file + '.txt" data-title="' + c.model + ' · ' + c.date + (c.variant !== '—' ? ' · ' + c.variant : '') + '">' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="' + (hollow ? 'var(--surface)' : col) + '" stroke="' + col + '" stroke-width="' + (hollow ? 2 : 1) + '"/>' +
-      '<title>' + c.model + ' ' + c.date + (c.variant !== '—' ? ' (' + c.variant + ')' : '') + ' — ' + c.words + ' 字（點擊讀原文）</title></g>');
-  });
-
-  [['2024-10-22', 2088, '去 XML，字數翻倍', 8, -12],
-   ['2025-08-05', 2880, '散文期高峰 2,880', -4, -12],
-   ['2025-09-29', 1973, '主動砍回 1,973', 6, 22],
-   ['2026-05-28', 3350, '壓縮改寫', -58, 11],
-   ['2026-09-28', 2980, '5.5世代首版：2,980–4,255', -132, 26],
-   ['2026-11-09', 5189, 'Opus 5.5：5,189', -96, -8],
-   ['2026-12-21', 6428, 'Opus 5.6：6,428', -104, 4],
-   ['2026-12-21', 7339, 'Sonnet 5.6：7,339 最長', -146, 4]
-  ].forEach(function (a) {
-    s.push('<text class="lbl" x="' + (X(a[0]) + a[3]) + '" y="' + (Y(a[1]) + a[4]) + '">' + a[2] + '</text>');
-  });
-
-  s.push('</svg>');
-  document.getElementById('chart').innerHTML = s.join('');
+  var moved = { november: 'gen-5-6.html', official: 'gen-5-6.html', p1: 'gen-5-6.html', p2: 'gen-5-6.html', p3: 'gen-5-6.html', p4: 'gen-5-6.html', ten: 'shifts.html' };
+  var h = location.hash.slice(1);
+  if (Object.prototype.hasOwnProperty.call(moved, h)) location.replace(moved[h] + '#' + h);
 })();
 </script>
+<script>
+/* 雙軌圖的提示框：滑鼠、鍵盤焦點都能看 */
+(function () {
+  var w = document.querySelector('.duo-wrap'); if (!w) return;
+  var tip = w.querySelector('.duo-tip');
+  function show(g) {
+    var c = g.querySelector('circle').getBoundingClientRect(), b = w.getBoundingClientRect();
+    tip.textContent = g.getAttribute('data-tip').replace(/｜/g, ' · ');
+    tip.style.display = 'block';
+    var x = c.left + c.width / 2 - b.left - tip.offsetWidth / 2;
+    tip.style.left = Math.max(0, Math.min(x, b.width - tip.offsetWidth)) + 'px';
+    tip.style.top = Math.max(0, c.top - b.top - tip.offsetHeight - 4) + 'px';
+  }
+  function hide() { tip.style.display = 'none'; }
+  w.addEventListener('pointerover', function (e) { var g = e.target.closest('.pt'); if (g) show(g); else hide(); });
+  w.addEventListener('pointerleave', hide);
+  w.addEventListener('focusin', function (e) { var g = e.target.closest('.pt'); if (g) show(g); });
+  w.addEventListener('focusout', hide);
+})();
+</script>
+
 </body>
 </html>

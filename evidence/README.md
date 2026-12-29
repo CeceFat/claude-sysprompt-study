@@ -1,4 +1,4 @@
-# 證據包重現步驟（第一輪抓取 2026-09-07；第二輪 2026-10-28、第三輪 2026-11-05、第四輪 2026-11-10、第五輪 2026-12-23 重抓）
+# 證據包重現步驟（第一輪抓取 2026-09-07；第二輪 2026-10-28、第三輪 2026-11-05、第四輪 2026-11-10、第五輪 2026-12-23 重抓；第六輪2026-12-29加入官方最佳實務的改版史）
 
 1. 抓取原始頁：`curl -sL -H "Accept: text/markdown" https://platform.claude.com/docs/en/release-notes/system-prompts/<slug>.md`，slug 見 sources/ 檔名。第一輪為 overview 加 18 個模型頁；第二輪為 overview 加 22 個模型頁（新增 Opus 5.5、Sonnet 5.5、Haiku 5.5、Sonnet 5）；第三輪同樣 22 頁，其中12頁新增10月中下旬條目；第四輪 23 頁（新增 Fable 5.2，其餘 22 頁與第三輪逐位元組相同）；第五輪25頁（新增Opus 5.6與Sonnet 5.6；另有14頁多了新條目，其中Haiku 4.5與Opus 4.5也改了頁首說明句；2頁只改頁首說明句；7頁沒變）。sources/ 現存檔案即第五輪版本。
 2. 切分版本：依每頁的 `## <日期>` 標題與 `Text only:` / `Text and images:` 標籤，把 ```text 圍欄內文寫入 `versions/<slug>__<日期>__<變體>.txt`。同一條目被 MDX 切成多個圍欄時依序以換行接回（Fable 5.1、Opus 5.5、Fable 5.2、Opus 5.6在 `<example>` 處；Sonnet 5 在 `<proactivity>` 前後；Sonnet 5.6在 `<refusal_handling>` 之前）。第二輪用 `tools/split_versions.py`，以第一輪的原始頁重切可逐位元組重現 34 個舊版本檔中的 32 個。
@@ -9,5 +9,6 @@
 6. 引文查核：`python -I tools/verify_quotes.py <repo_root>`，檢查全站每一段英文引文都能在 versions/（overview 引文在 diffs/，外部官方網頁的引句在 external/）逐字找到。2026-11-10 起區分大小寫。
 7. 外部來源（第三輪新增）：`external/excerpts.txt` 只存本站引用的外部網頁逐字句；第五輪起，只改述而沒有引用的來源也記下網址與雜湊。各段附原始網址、轉址後網址與抓取時間；除了4篇用瀏覽器讀的，都附原始檔的SHA-256，引句由腳本從原始檔擷取。用瀏覽器讀的沒有存原始檔，引句在頁面文字中逐字核對。一律不存全文。這些網頁含動態內容，重抓的雜湊會不同，可重驗的是逐字句本身。
 8. 稽核（2026-11-10 新增）：`tools/audit/` 是另外寫的獨立程式，可重跑版本檔、矩陣、diff 三項重現檢查，並產生逐頁的引文底稿（每段引文實際出現在哪些版本）；說明見 `tools/audit/README.md`，結果見 `report/audit-2026-11-10-zh-TW.md`。第五輪的句子層級數字由 `tools/audit/d_gen56.py` 產生，見 `report/gen-5-5-to-5-6-diff-zh-TW.md`。
+9. 官方建議的改版史（2026-12-29新增）：`practices/`，步驟、欄位與限制見`practices/README.md`。從Internet Archive的網頁存檔與兩個公開鏡像專案找出27頁、259個版本，去掉排版與程式碼（範例prompt留著）後逐版比對，整理成697筆改動，再和versions/分成20條逐條對照。只存摘要、連結與SHA-256，不存官方全文。查核：`python -I -B practices/tools/check_practices.py <repo_root>`。同一天重抓發行說明26頁，和第五輪完全相同。
 
-注意：sources/ 內為官方頁面原文；versions/、diffs/、feature_matrix.txt 與 tools/ 為本分析產物；報告與網站中的條文引文，均可在 versions/ 內以原文字串搜尋驗證；官方總覽頁的引文在 sources/overview.md 與 diffs/，外部網頁的引句在 external/excerpts.txt。
+注意：sources/ 內為官方頁面原文；versions/、diffs/、feature_matrix.txt 與 tools/ 為本分析產物；報告與網站中的條文引文，均可在 versions/ 內以原文字串搜尋驗證；官方總覽頁的引文在 sources/overview.md 與 diffs/，外部網頁的引句在 external/excerpts.txt。官方最佳實務沒有引文，只有本站的摘要與原文連結。

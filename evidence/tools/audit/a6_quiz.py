@@ -12,6 +12,8 @@ For every block quote (<div class="q" data-file= data-cite= data-in=>):
 For every inline quote (<span class="en">): where it is found (current prompts, other versions,
   overview diffs, external excerpts), for a human to compare with what the sentence around it says.
 Also prints each "第 N 題" cross-reference with the question it points to.
+Also checks that option length does not give the answer away: the correct option may be the single
+longest (or the single shortest) one in at most a third of the questions.
 
 Usage: python -I -B a6_quiz.py <repo_root> [page]
 """
@@ -158,6 +160,21 @@ for n, (attrs, body) in enumerate(secs, 1):
         else:
             tk = re.search(r'<p class="stem">(.*?)</p>', secs[t - 1][1], re.S)
             print("   xref -> Q%d: %s" % (t, norm(strip_tags(tk.group(1)))[:40]))
+
+# option length must not give the answer away
+longest, shortest = [], []
+size = lambda x: len(re.sub(r"[A-Za-z0-9.]+", "xx", norm(strip_tags(x))))
+for n, (attrs, body) in enumerate(secs, 1):
+    ai = int(re.search(r'data-a="(\d+)"', attrs).group(1))
+    ls = [size(x) for x in re.findall(r'<label class="opt">(.*?)</label>', body, re.S)]
+    rest = ls[:ai] + ls[ai + 1:]
+    if ls[ai] > max(rest):
+        longest.append(n)
+    if ls[ai] < min(rest):
+        shortest.append(n)
+print("\ncorrect option is the single longest in", longest, "| the single shortest in", shortest)
+if max(len(longest), len(shortest)) * 3 > len(secs):
+    fail("option length gives the answer away too often: longest %d, shortest %d of %d" % (len(longest), len(shortest), len(secs)))
 
 count = re.search(r'id="progress">0 / (\d+) 作答', src)
 if not count or int(count.group(1)) != len(secs):

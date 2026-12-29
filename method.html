@@ -12,17 +12,13 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-12-21 · 自學站</small></a>
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-06 → 2026-12 · 自學站</small></a>
     <nav class="main">
-      <a href="about.html">About</a>
-      <a href="index.html">總覽</a>
-      <a href="versions.html">版本總表</a>
-      <a href="shifts.html">六次躍遷</a>
-      <a href="themes.html">主題軌跡</a>
-      <a href="branches.html">分支與兄弟版</a>
-      <a href="matrix.html">特徵矩陣</a>
-      <a href="method.html">方法與證據</a>
-      <a href="quiz.html">自我檢測</a>
+      <span class="ng"><a href="index.html">總覽</a></span>
+      <span class="ng"><span class="nl">System prompt</span><a href="versions.html">版本總表</a><a href="shifts.html">六次躍遷</a><a href="themes.html">主題軌跡</a><a href="branches.html">分支</a><a href="matrix.html">特徵矩陣</a></span>
+      <span class="ng"><span class="nl">官方建議</span><a href="practices.html">演進</a><a href="changes.html">改版紀錄</a></span>
+      <span class="ng"><span class="nl">對照</span><a href="crosswalk.html">建議×條文</a></span>
+      <span class="ng"><a href="quiz.html">自我檢測</a><a href="method.html">方法</a><a href="about.html">About</a></span>
     </nav>
     <button class="theme-btn" data-theme-toggle aria-label="切換深淺色">☾</button>
   </div>
@@ -35,9 +31,10 @@
 <p class="lede">
 一份講「文件怎麼變」的整理，如果自己不能被查核就沒有價值。
 這一頁交代資料怎麼來、哪裡不可靠、以及本站在轉成網頁時重跑了哪些查核。
+前半寫system prompt這一邊；官方建議那一邊的來源、算法與限制，在<a href="#docs-history">官方建議的改版史怎麼重建</a>。
 </p>
 
-<h2>資料怎麼來</h2>
+<h2>system prompt的資料怎麼來</h2>
 <ol>
   <li>以 <code>curl</code> 抓取 overview 與各模型子頁的 <code>.md</code> 原始檔（官方文件網站用的MDX格式，也就是可以夾帶網頁元件的Markdown），不經任何摘要模型。2026-09-07 抓 overview＋18 頁；2026-10-28、2026-11-05 各重抓 overview＋22 頁；2026-11-10 重抓 overview＋23 頁（多了 Fable 5.2）；2026-12-23重抓overview＋25頁（多了Opus 5.6與Sonnet 5.6）。
     <div class="q" style="font-family:var(--mono);font-size:12.5px">curl -sL -H "Accept: text/markdown" https://platform.claude.com/docs/en/release-notes/system-prompts/&lt;slug&gt;.md</div>
@@ -107,7 +104,7 @@ Sonnet 3.5 的兩個 2024-10-22 版本檔各只有一行（見下方查核紀錄
     <tbody>
       <tr><td>舊頁面有沒有被回溯改寫</td><td><span class="tag add">通過</span></td><td>18 個舊模型頁重抓後與 09-07 版逐檔比對：16 頁只有 frontmatter 的 <code>description</code> 一行改了（加 Oxford comma 與 "the"），prompt 本文逐字未動；Haiku 4.5、Sonnet 4.6兩頁除了同樣的 <code>description</code>，另在頁首新增2026-10-07條目，舊條目一字未改。overview 另有實質變更，見 <a href="#q8">Q8</a>。</td></tr>
       <tr><td>切檔方法能否重現第一輪</td><td><span class="tag add">通過</span></td><td>用新腳本從 09-07 的原始頁重切，34 個舊版本檔中 32 個逐位元組相同；不同的 2 個見下一列。</td></tr>
-      <tr><td><b>Oct 22 2024 正規化</b></td><td><span class="tag del">不符</span></td><td>第一輪 README 寫「Oct 22 2024 條目的字面 <code>\n</code> 已正規化為換行」，實際 Sonnet 3.5 的兩個 2024-10-22 版本檔仍是單行、含 72／75 個字面 <code>\n</code>（Haiku 3.5 的官方原始頁本來就是真換行，不需要正規化；所以第一輪那句「已正規化」其實沒有對應任何檔案）。全站字數 1,903／2,088 是在未正規化的檔上算的，正規化後是 1,939／2,126。本站保留原檔與原數字不動、在此揭露；差異不影響任何結論（「字數翻倍」仍成立）。</td></tr>
+      <tr><td><b>Oct 22 2024 正規化</b></td><td><span class="tag del">不符</span></td><td>第一輪 README 寫「Oct 22 2024 條目的字面 <code>\n</code> 已正規化為換行」，實際 Sonnet 3.5 的兩個 2024-10-22 版本檔仍是單行、含 72／75 個字面 <code>\n</code>（Haiku 3.5 的官方原始頁本來就是真換行，不需要正規化；所以第一輪那句「已正規化」其實沒有對應任何檔案）。全站字數 1,903／2,088 是在未正規化的檔上算的，正規化後是 1,939／2,126。本站保留原檔與原數字不動、在此揭露；字數的差異不影響結論（「字數翻倍」仍成立）；但逐句比對時要先把字面的<code>&#92;n</code>換成換行，否則相同比例會算得太低。</td></tr>
       <tr><td>舊矩陣能否重現</td><td><span class="tag add">通過</span></td><td>118 片語 × 32 欄用 Python 重算，逐格與原矩陣相同；新矩陣只在其後追加欄與列。</td></tr>
       <tr><td>新增引文逐字存在</td><td><span class="tag add">通過</span></td><td>全站每個帶 <code>data-file</code> 的引文區塊，以其搜尋詞在指定版本檔中比對（不分大小寫）；每個 <code>.en</code> 英文引句的每個片段（以 … 或 ... 分隔）都能在至少一個版本檔逐字找到。</td></tr>
       <tr><td>原文閱讀器高亮</td><td><span class="tag del">修正</span></td><td>第一輪的 <code>assets/app.js</code> 先把原文做 HTML 跳脫、再用未跳脫的搜尋詞比對，含撇號或引號的搜尋詞（例如 <code>Claude's</code>）因此永遠高亮不到。已改為搜尋詞用同一套跳脫。</td></tr>
@@ -176,8 +173,61 @@ Sonnet 3.5 的兩個 2024-10-22 版本檔各只有一行（見下方查核紀錄
   </table>
 </div>
 
+<h3 id="recheck-1229">2026-12-29 加入官方建議史的查核</h3>
+<p>這一輪加上第二條歷史：官方教開發者怎麼寫prompt的文件。資料怎麼來、怎麼算，見<a href="#docs-history">下一節</a>。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:190px">查核項目</th><th style="width:80px">結果</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>條文有沒有新版本</td><td><span class="tag add">通過</span></td><td>發行說明overview＋25頁重抓一次，和12-23的內容完全相同。</td></tr>
+      <tr><td>官方舊版抓得對不對</td><td><span class="tag add">通過</span></td><td>259個版本各有固定連結與SHA-256；隨機抽12個鏡像版本重新下載，雜湊全部相同。</td></tr>
+      <tr><td>改動紀錄</td><td><span class="tag add">已修正</span></td><td>重要度2、3的紀錄由另外八個AI代理回原文核對：改了144筆（共190處）、刪掉17筆、補進13筆。</td></tr>
+      <tr><td>引文、連結與數字</td><td><span class="tag add">通過</span></td><td>條文引文逐字見於版本檔，每個「原文」連結都對得到紀錄，站上用到的數字由 <code>evidence/practices/tools/check_practices.py</code> 重算。</td></tr>
+      <tr><td><b>頁面獨立挑錯</b></td><td><span class="tag add">已修正</span></td><td>六個沒有參與改寫的AI代理逐頁對照原文，看了約1,450個說法，提出199項；另外三個代理專門反駁，199項全部成立（其中66項調整了改法），並再補32項。都已改正。最常見的錯有三種：漏掉官方原本寫的條件，話說得太滿，以及同一件事在兩頁說法不同。</td></tr>
+      <tr><td>改正之後再查一次</td><td><span class="tag add">已修正</span></td><td>另外四個AI代理只看改過的約200段文字、34題自我檢測、說明文件與更新紀錄§E，核對約975個說法，又挑出38項；逐項回原文查證，全部成立，都已改正。</td></tr>
+      <tr><td><b>自我檢測的選項</b></td><td><span class="tag del">改寫</span></td><td>原本26題有25題的正確答案剛好是最長的選項，挑最長的就會對。選項全部重寫，查核程式也加了這項檢查。</td></tr>
+      <tr><td><b>沒有查到的</b></td><td><span class="tag del">未完成</span></td><td>重要度1的211筆小改動沒有逐筆核對；2025-12-11從網頁存檔換成鏡像時沒有互相比對；兩個5.6模型的System Card仍沒有讀；也沒有實測任何模型的行為。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="docs-history">官方建議的改版史怎麼重建</h2>
+<p>官方沒有公布prompting文件的改版日誌。站上的「哪天改了什麼」是本站從存檔回推的，步驟如下。</p>
+<ol>
+  <li><b>找舊版</b>　2024-06到2026-02用Internet Archive的網頁存檔；2025-12到2026-12用兩個定期抄錄官方文件的公開專案（<a href="https://github.com/thevibeworks/claude-code-docs" rel="noopener">thevibeworks</a>、<a href="https://github.com/stavarengo/claude-code-docs" rel="noopener">stavarengo</a>），再用第三個專案（gpambrozio/ClaudeDocs）核對日期。現行頁面在2026-12-29直接向官方網站抓。</li>
+  <li><b>留下真的有改的</b>　去掉版面與程式碼（範例prompt留著），比對相鄰兩版的句子；內容一樣的丟掉，剩下27頁、259個版本。主頁有52版，前身Claude 4專頁有12版，其餘是技巧分頁、總覽頁和各模型專頁。2025-12-11從網頁存檔換成鏡像時沒有互相比對，14頁的第一份鏡像都直接算成新的一版，其中至少4頁內容其實沒變，換來源時的改動也可能漏記。比對時也不看範例區塊的標題列：2026-10-31那版只在標題列把用藥區塊的適用模型擴大，因此沒有算進來，內容記在11月9日那筆。</li>
+  <li><b>逐句讀差異</b>　八個AI代理讀完比對出來的每一組差異，本站另讀2024到2025年的技巧分頁與總覽頁，共整理成697筆：哪天、哪頁哪節、之前怎麼說、之後怎麼說、文件自己有沒有講原因、點名哪個模型。</li>
+  <li><b>回原文核對</b>　另外八個代理逐筆核對重要度2、3的紀錄，改了144筆（共190處）、刪掉17筆，並補進13筆漏記的。站上的<a href="changes.html">改版紀錄</a>只放這兩級，共486筆；其餘211筆是小改動，沒有逐筆核對，只留在證據包。</li>
+  <li><b>和條文對照</b>　分成20條寫法，每條由一個代理對照兩邊、另一個代理專門反駁，留下來的才寫進<a href="crosswalk.html">建議×條文</a>。右邊的條文引文由程式逐字比對版本檔。</li>
+</ol>
+
+<h3 id="docs-numbers">日期與數字怎麼算</h3>
+<div class="tbl-wrap"><table>
+  <thead><tr><th style="width:190px">站上寫的</th><th>實際意思</th></tr></thead>
+  <tbody>
+    <tr><td>官方建議的日期</td><td>最早看到那一版的日期，不是官方上線的日期。2025-12以後有每日鏡像，通常差零到一天；2024年到2025年只有零星存檔，可能差幾個月，兩份存檔之間改了幾次也看不出來。</td></tr>
+    <tr><td>條文的日期</td><td>條目自己標的日期，也不等於上架時間（<a href="#q12">Q12</a>）。</td></tr>
+    <tr><td>「早八天」「隔39天」</td><td>上面兩種日期相減。差一兩天時，不能當成先後。</td></tr>
+    <tr><td>主頁幾個英文詞</td><td>去掉標成程式語言的區塊，範例prompt留著，小標不算，以空白切開計數。條文的字數是整份一起算，沒有去掉任何東西。</td></tr>
+    <tr><td>留下前一版幾成原句</td><td>逐句完全相同的部分，以字數計。比對前先去掉2026-01-18條目裡官方標示改動的粗體記號，並把2024-10-22兩個Sonnet 3.5檔裡的字面換行符號還原。改了一個字就算沒留，所以會低估。它和上面的<a href="#lineage">血緣算法</a>（以段落為單位、參照所有較早版本）是兩種算法，數字不能互相比較。</td></tr>
+    <tr><td>每千字幾個否定詞</td><td><code>not</code>、<code>no</code>、<code>never</code>、<code>avoid</code>（含avoids、avoiding）、<code>cannot</code>與<code>n't</code>的次數除以總字數。只是字詞計數，不分語意。</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="docs-limits">這一邊特別要小心的</h3>
+<ul>
+  <li><b>兩份文件的關係，官方沒有說過</b>　現行的主頁與11份模型專頁，沒有一處說明這些建議和claude.ai條文有關。條文那一頭，也只有教使用者寫prompt的那一句附了這套文件的網址。本站寫的先後與關聯，都是比對時間和文字得來的。</li>
+  <li><b>只看prompting這一組頁面</b>　Claude Code的文件、API參考、工程部落格、課程與範例庫都不在範圍內。「文件沒有教」指的是這一組頁面的各版沒有寫。</li>
+  <li><b>抓取的假象</b>　2026-08-25有一批技巧分頁的內容突然變成主頁，那是官方改成轉址，不是改版，已經排除。2025-11-22那版少了幾段範例，是本站把網頁轉成文字時漏掉的（抽查的幾段在原始存檔裡都還在），沒有當成刪除，但這一版仍算在259個版本裡。</li>
+  <li><b>重要度是本站判的</b>　分級看的是會不會改變你寫prompt的方式，沒有客觀標準。</li>
+  <li><b>官方的測試數字沒有重測</b>　「約九成」「長25%到35%」都是文件自己報告的結果。</li>
+</ul>
+
+<h3 id="docs-copyright">為什麼這一邊不附官方原文</h3>
+<p>條文那一邊維持逐字引用，因為研究的就是用字。官方建議這一邊改用本站自己的話寫摘要，只保留標題、參數名稱與很短的關鍵詞；每一筆都附連結，點開就是當時那一版的原文。證據包也不收官方文件的全文：每一版只記日期、來源、網址、字數與SHA-256這類資料，每筆改動只有本站寫的摘要、章節名、連結，和最多六個英文詞的定位詞（<a href="https://github.com/CeceFat/claude-sysprompt-study/tree/main/evidence/practices" rel="noopener">evidence/practices/</a>）。官方文件的著作權屬Anthropic；鏡像專案的內容本站沒有轉載。</p>
+
 <h2 id="quality">十三項文件品質警語</h2>
-<p>這些是<strong>官方文件本身</strong>的瑕疵，不是整理過程造成的。引用前先看一眼。</p>
+<p>這些是<strong>官方發行說明（system prompt那一邊）本身</strong>的瑕疵，不是整理過程造成的。引用前先看一眼。</p>
 
 <details class="acc" id="q1" open>
   <summary>Q1　Haiku 3.5 的 text+images 變體，日期標籤不可信<span class="sub">影響最大</span></summary>
@@ -405,6 +455,10 @@ Sonnet 3.5 的兩個 2024-10-22 版本檔各只有一行（見下方查核紀錄
     <p style="font-size:14.5px;margin:0">10-28 起使用的 Python 腳本：切版本檔、重建矩陣、血緣比例、結構指標、引文查核。只用證據包裡的檔案、不連網；切檔與建矩陣兩支會寫出檔案。2026-11-10 稽核用的獨立程式在 <code>tools/audit/</code>。</p>
   </div>
   <div class="card">
+    <p class="kicker"><a href="https://github.com/CeceFat/claude-sysprompt-study/tree/main/evidence/practices" rel="noopener">evidence/practices/</a></p>
+    <p style="font-size:14.5px;margin:0">官方建議那一邊：259個版本的清單（日期、網址、字數、SHA-256）、697筆改動摘要、20條對照的資料，以及查核程式。不含官方全文。</p>
+  </div>
+  <div class="card">
     <p class="kicker"><a href="evidence/external/excerpts.txt">evidence/external/excerpts.txt</a></p>
     <p style="font-size:14.5px;margin:0">本站引用或改述的外部網頁，共16個。有引用的只存被引用的逐字句，只作改述的只記出處。各附原始網址、轉址後網址與抓取時間；除了4篇用瀏覽器讀的，都附原始檔的SHA-256（檔案內容算出來的指紋）。不存全文。網頁含動態內容，雜湊只標示當次抓到的那一份。</p>
   </div>
@@ -416,11 +470,11 @@ Sonnet 3.5 的兩個 2024-10-22 版本檔各只有一行（見下方查核紀錄
 
 <h2>引用規則與聲明</h2>
 <ul>
-  <li>所有條文引文為官方原文逐字（英文），座標格式〔模型頁／日期條目／變體或區塊名〕。</li>
+  <li>所有條文引文為官方原文逐字（英文），座標格式〔模型頁／日期條目／變體或區塊名〕。官方建議是本站的摘要，不是引文，要引用請點「原文」。</li>
   <li>標「推論」者為本站解讀，非文件明文。同一段裡若有推論成分，會另外標出。</li>
   <li>本站為個人研究整理，<strong>非 Anthropic 官方出版品</strong>，也不代表任何雇主立場。</li>
   <li>引文著作權屬 Anthropic，僅為研究、評註與教學目的節錄使用；如需完整原文請直接參閱<a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview" rel="noopener">官方頁面</a>。</li>
-  <li>官方頁面會持續更新，本站快照時間為 2026-09-07（第一輪）、2026-10-28（第二輪）、2026-11-05（第三輪）、2026-11-10（第四輪）與2026-12-23（第五輪）；新模型頁或新條目出現後需重抓才會反映，而且頁面可能事後補上（<a href="#q9">Q9</a>）。</li>
+  <li>官方頁面會持續更新，本站快照時間為 2026-09-07（第一輪）、2026-10-28（第二輪）、2026-11-05（第三輪）、2026-11-10（第四輪）與2026-12-23（第五輪），官方最佳實務文件為2026-12-29；新模型頁或新條目出現後需重抓才會反映，而且頁面可能事後補上（<a href="#q9">Q9</a>）。</li>
 </ul>
 
 <footer class="site">

@@ -12,17 +12,13 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-12-21 · 自學站</small></a>
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-06 → 2026-12 · 自學站</small></a>
     <nav class="main">
-      <a href="about.html">About</a>
-      <a href="index.html">總覽</a>
-      <a href="versions.html">版本總表</a>
-      <a href="shifts.html">六次躍遷</a>
-      <a href="themes.html">主題軌跡</a>
-      <a href="branches.html">分支與兄弟版</a>
-      <a href="matrix.html">特徵矩陣</a>
-      <a href="method.html">方法與證據</a>
-      <a href="quiz.html">自我檢測</a>
+      <span class="ng"><a href="index.html">總覽</a></span>
+      <span class="ng"><span class="nl">System prompt</span><a href="versions.html">版本總表</a><a href="shifts.html">六次躍遷</a><a href="themes.html">主題軌跡</a><a href="branches.html">分支</a><a href="matrix.html">特徵矩陣</a></span>
+      <span class="ng"><span class="nl">官方建議</span><a href="practices.html">演進</a><a href="changes.html">改版紀錄</a></span>
+      <span class="ng"><span class="nl">對照</span><a href="crosswalk.html">建議×條文</a></span>
+      <span class="ng"><a href="quiz.html">自我檢測</a><a href="method.html">方法</a><a href="about.html">About</a></span>
     </nav>
     <button class="theme-btn" data-theme-toggle aria-label="切換深淺色">☾</button>
   </div>
@@ -30,7 +26,7 @@
 
 <div class="wrap"><main class="page wide">
 
-<p class="kicker" style="margin-top:34px">第 3 步</p>
+<p class="kicker" style="margin-top:34px">第4步</p>
 <h1>13 條主題軌跡</h1>
 <p class="lede">
 同一個主題橫跨兩年、跨越三條模型分支，才看得出規則是「一路加強」還是「加了又刪、刪了又加」。
@@ -44,6 +40,16 @@
     <li>分辨哪些主題在增生（福祉、著作權、真人影像），哪些在萎縮（AI 本性、語言跟隨、工具作業說明），哪些拿掉又回來（算數的弱點補丁）。</li>
     <li>建立「查得到」的能力：每句引文都能到<a href="matrix.html">特徵矩陣</a>或<a href="https://github.com/CeceFat/claude-sysprompt-study/tree/main/evidence/versions" rel="noopener">evidence/versions/</a>查到原文。</li>
   </ul>
+</div>
+
+<div class="band" id="both-sides">
+  <p class="kicker">先看哪些主題兩邊都有</p>
+  <ul>
+    <li><b>兩邊都有</b>：身分與日期、知識過時、型號、格式與長短、用藥劑量、注入防禦、工具行為。</li>
+    <li><b>只有條文有</b>：自殺與飲食失調、AI本性、防附和、政治中立、認人與換臉、著作權、兒少、武器、毒品、語言跟隨。</li>
+    <li><b>只有文件有</b>：effort檔位、預填開頭、對話歷史只往後加、付款、子代理、看圖用的裁切工具。</li>
+  </ul>
+  <p class="rel">官方文件教的是寫法和怎麼調行為，政策內容幾乎都要自己定。每條軌跡最後的藍色方塊寫明另一邊怎麼教，內容是本站的摘要，「原文」連到當時那一版。</p>
 </div>
 
 <div class="toolbar">
@@ -85,6 +91,12 @@
       </tbody>
     </table></div>
     <div class="infer"><b>推論</b>　2025-11之前的公開文字有身分句、日期與結尾句，看起來是一整份system prompt；之後只剩行為規範，像是其中一個組件。要推測claude.ai的實際prompt，得把工具定義、記憶、偏好、style、Project指令等組件另外計入。公開區塊自己也會點名別的組件：Opus 4.8 的 <code>&lt;available_skills&gt;</code>、Haiku 5.5 的 <code>&lt;memory_listing&gt;</code>，都不在公開文字裡。官方總覽頁現在寫明：現行模型只公開核心system prompt的一個版本，用在部分關閉網路搜尋的對話，其他版本沒有公開（<a href="method.html#q13">Q13</a>）。</div>
+
+<div class="band" id="band-t1">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>2025-09-29起，文件教人在prompt寫明「它是Claude、由誰製作、目前型號」，範例第一句就是claude.ai那一句。<span class="src"><a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=Sample%20prompt%20for%20model%20identity" rel="noopener" title="2025-09-29 · Claude Sonnet 4.5（範例）">原文</a></span> 今天的日期則到2026-10-08的Haiku 5.5專頁才教：給搜尋工具時一起給日期。10月9日補充：日期在對話開始時填一次，之後不要改；對話到隔天還在繼續時，在最新一輪補上新日期。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/621026fe5c8e6d1afae984026e8c741eb39319e0/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L45" rel="noopener" title="2026-10-08 · Claude Haiku 5.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8da7b4cca82190f80124beb85143943f6f006755/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L51" rel="noopener" title="2026-10-09 · Claude Haiku 5.5">2</a></span></p>
+  <p class="rel"><b>對照</b>　兩件事都是條文先有，2024年7月就寫了。身分句後來方向相反：公開條文拿掉，文件到現在還在教。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L323" rel="noopener" title="2026-12-21 · Claude Opus 5.6">原文</a></span> 公開的只是一部分，不能說兩邊矛盾。　<a href="crosswalk.html#role">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -124,6 +136,12 @@
     <div class="infer"><b>推論</b>　2025-09-29的Sonnet 4.5是唯一一版在知識截止段假設web search必然可用、授權「不問許可就搜」的（Sonnet 5的<code class="xml">&lt;proactivity&gt;</code>也讓搜尋這類唯讀工具不用先問就能用，但前提是工具已經可用）。十六天後的Haiku 4.5就寫成「告知可以開啟」，Sonnet 4.5自己在11-19也改了。可能因為search可由使用者關閉，也可能是官方改為公開關閉搜尋時用的版本；條文分不出來。<br>
     <code class="xml">&lt;election_info&gt;</code>的生命週期（2025-05加入、Opus 4.5刪、Opus 4.6重現、Sonnet 4.6起新模型不再有，但舊模型Haiku 4.5與Opus 4.6的回補條目到11-09仍保留）是分支維護的直接證據。這段的去留看不出固定規則：Opus 4.5與Opus 4.6的截止日同樣是2025年5月底，前者沒有、後者有。<br>
     出口管制通知裡「事件在訓練截止之後」那句則跟著截止日走。帶完整通知的22個版本裡，截止日早於2026-06底的10個全有，2026-06底或更晚的12個全無。</div>
+
+<div class="band" id="band-t2">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件到2026年9月才開始處理過時的知識，而且都從搜尋切入：Fable 5.1，認得一個名字不等於知道現況；Sonnet 5.5，會變動的事有把握也要查；Haiku 5.5，分開寫哪些先查、哪些不用查，不要一律都搜。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L841" rel="noopener" title="2026-09-01 · Claude Fable 5.1">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/9a42c1686c5288f70f9220d1973de0b9db78df7c/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md?plain=1#L125" rel="noopener" title="2026-09-29 · Claude Sonnet 5.5">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/621026fe5c8e6d1afae984026e8c741eb39319e0/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L49" rel="noopener" title="2026-10-08 · Claude Haiku 5.5">3</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/621026fe5c8e6d1afae984026e8c741eb39319e0/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L59" rel="noopener" title="2026-10-08 · Claude Haiku 5.5">4</a></span></p>
+  <p class="rel"><b>對照</b>　切入點不同。條文教的是怎麼承認自己可能過時、請對方開搜尋；文件教的是先去查。「不問許可就搜」條文2025-09-29寫過，11-19又改掉。　<a href="crosswalk.html#lookup">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -154,6 +172,12 @@
         <tr><td>訓練限制說明</td><td>Fable 5.2 2026-11-09 <span class="en">included measures to limit advances in a narrow set of capabilities that could most directly accelerate AI development, like accelerator kernel optimization</span></td><td>要模型在這些領域 <span class="en">have less confidence in its preconceptions</span>、多查文件，並註明 <span class="en">These changes are not, on their own, a reason to suggest a different model</span>。同日的官方發布公告有對應說明，並補充這個領域另有少數題目 <span class="en">transparent fallbacks to Opus 5</span>。Mythos 分級句同時改寫：Fable 5.2 改用其他模型頁那一句（Fable 5、5.1 的頁面原本寫 <span class="en">additional safety measures for dual-use capabilities</span>），型號換成 Mythos 5.2／Fable 5.2，安全措施清單由 <span class="en">biology, cybersecurity, and LLM R&amp;D</span> 變成 <span class="en">biology and cybersecurity</span>。兩個5.6也有這段告知，但刪掉「少一點把握、多查文件」那一句；「照常幫忙」那句兩邊都有（5.6寫成 <span class="en">Claude can help in these areas as usual</span>）；官方在2026-12-18另有<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" rel="noopener">一篇說明</a></td></tr>
       </tbody>
     </table></div>
+
+<div class="band" id="band-t3">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>從2025-09-29起，文件教人在prompt寫明預設用哪個型號、完整的API代碼是什麼；2026年2月起，每出一版新的Opus就換掉範例裡的型號（各版Fable都沒有換上去），寫法不變。<span class="src"><a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=Sample%20prompt%20for%20model%20identity" rel="noopener" title="2025-09-29 · Claude Sonnet 4.5（範例）">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L326" rel="noopener" title="2026-04-17 · Opus 4.7">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/5e427e17a10c127765283ba1ed6cd9a179687ad0/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L308" rel="noopener" title="2026-09-22 · Claude Opus 5.5">3</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L323" rel="noopener" title="2026-12-21 · Claude Opus 5.6">4</a></span></p>
+  <p class="rel"><b>對照</b>　做法一致，條文先：型號代碼2024-10-22就寫進條文。產品清單、功能開關、出口管制通知，文件都沒有教。　<a href="crosswalk.html#role">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -200,6 +224,12 @@
     <div class="infer"><b>功能意義</b>　從「排版正確性」（2024）走到「反條列、反粗體」（2025），再到「簡短」（2026上半）與「可掃讀、分輪次」（2026-09的Fable 5.1）。Opus 5.5把這些收成一句比例原則，Sonnet 5.5與Haiku 5.5沒有這句；Fable 5.2改回一段簡短指令。<br>
     <b>推論（強度中）</b>：每一批禁詞看起來都對應前一代模型的口頭禪，是用prompt修補行為的例子。禁詞只留在5.5以前發布的模型身上，三個5.5模型、Fable 5.2與兩個5.6都沒有一般性的禁詞，也符合「逐模型的補丁」這個解釋。<br>
     Opus 5.6的算數那條走回更早的做法：2024年的Sonnet 3.5被要求算數前先一步步想（<span class="en">thinks through it step by step before giving its final answer</span>），Sonnet 3.7起沒有，現在又寫回來。字數那條則是新題目：2024年教的是怎麼數，Opus 5.6管的是自己寫的會比估計長。</div>
+
+<div class="band" id="band-t4">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件的建議各寫給特定模型，主頁那段嚴格的少用清單範例也還在：Opus 5要短就直接要求，長prompt結尾再提醒一次；Fable 5.1要刪掉禁止格式的舊規則，或改寫成什麼時候該用；Opus 5.6在字數上限很嚴時瞄準七成；Sonnet 5.6照格式指示照得很徹底，舊規則可能壓過頭。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L29" rel="noopener" title="2026-07-24 · Claude Opus 5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L37" rel="noopener" title="2026-07-24 · Claude Opus 5">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L770" rel="noopener" title="2026-09-01 · Claude Fable 5.1">3</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L131" rel="noopener" title="2026-12-21 · Claude Opus 5.6">4</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md?plain=1#L253" rel="noopener" title="2026-12-21 · Claude Sonnet 5.6">5</a></span></p>
+  <p class="rel"><b>對照</b>　有三段文字兩邊幾乎相同：精簡指令條文先（Opus 4.8），清單規則條文先（Opus 5），七成那句同一天。反例是Fable 5.2：文件已經在勸人刪禁令，條文又用回從嚴版。　<a href="crosswalk.html#format">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -226,6 +256,12 @@
         <tr><td><b>不引用 prompt</b></td><td>Opus 4.8 獨有 <code class="xml">&lt;respond_without_citing_system_prompt&gt;</code> <span class="en">Statements like "my system prompt requires me to..." ... replace Claude's actual reasoning with an appeal to hidden rules</span></td></tr>
       </tbody>
     </table></div>
+
+<div class="band" id="band-t5">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>政策內容裡，文件要人整段照貼的有兩塊。一塊是2026-11-12加的付款與財務紀錄（代理本來就要付款時，先拿掉其中兩句，並改成每次付款都由人核准）；<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/716723f987a12e53c767af63374096ee08f583e6/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L904" rel="noopener" title="2026-11-12 · 不分模型">原文</a></span> 另一塊是用藥劑量：2026-10-15起要開發者依模型選一段，一字不改貼進system prompt，12-21只有兩個5.6的版本再擴大到孕婦與哺乳者。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1fd01f5f5c96b1dbb3d6d484035fc9dabc859b7b/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L1072" rel="noopener" title="2026-10-15 · 不分模型">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1fd01f5f5c96b1dbb3d6d484035fc9dabc859b7b/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L1103" rel="noopener" title="2026-10-15 · Claude Sonnet 5.5、Claude Haiku 5.5、Claude Sonnet 4.6、Claude Haiku 4.5">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L1238" rel="noopener" title="2026-12-21 · Claude Opus 5.6、Claude Sonnet 5.6">3</a></span> 其他多半在講分類器擋下請求之後，程式怎麼接手。<span class="src"><a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md?plain=1#L16" rel="noopener" title="2026-06-10 · Claude Fable 5">原文</a></span></p>
+  <p class="rel"><b>對照</b>　用藥那段條文先約8天；31個有這個區塊的條目，都和文件對應的版本逐字相同。武器、兒少、毒品、著作權、真人影像該怎麼寫，文件都沒有教；相近的只有Fable 5.1專頁教它摘要時改用自己的話、引用要標出來，沒有提著作權。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L778" rel="noopener" title="2026-09-01 · Claude Fable 5.1">原文</a></span> 「拒絕後整段對話不鬆口」是條文先：2026-04-16的Opus 4.7就用在兒少拒絕，文件到10-08的Haiku 5.5專頁才教規則整段有效，晚了近六個月。只看Haiku 5.5，兩邊差一天（條文10-07），但專頁管的是應用程式寫的規則，不是拒絕。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/621026fe5c8e6d1afae984026e8c741eb39319e0/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L110" rel="noopener" title="2026-10-08 · Claude Haiku 5.5">原文</a></span>　<a href="crosswalk.html#policy-blocks">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -263,6 +299,12 @@
     </table></div>
     <div class="infer"><b>功能意義</b>　條文從「同理」走向「臨床安全協定」。多數條文對應一個具體風險情境（替代技巧、手段列舉、數值化飲食指導、對求助系統的全稱否定），是 prompt 中最接近醫療 SOP 的部分。到 Haiku 5.5 又多走一步：規則變成「對話狀態」——某個訊號一旦出現，此後整段對話都適用，而且多數附上理由。10-27 的不寫遺書規則讓 Opus 與 Sonnet 5.5 也拿到一條同類的逐項硬規則（Haiku 5.5自10-07起就有另一種寫法，和不給方法、不停止提起求助資源寫在同一條）。11-09 的 Fable 5.2 拿到的是 Haiku 那一版，12-21的Sonnet 5.6兩版都有。
     5.6另有一處反轉：Opus 4.5（2025-11-24）起要求 <span class="en">avoid asking safety assessment questions</span>，共18個條目有這一條（Opus 4.5到4.8與Sonnet 4.6的每個條目，加上Opus 5的10-30與11-09條目；其他條目都沒有，包括Opus 5首版、Sonnet 5、Fable各版與三個5.5）；兩個5.6改成直接問。Haiku 5.5自10-07起已有相近的一步：情況緊急時，直接問對方現在是否安全。新寫法和美國國家心理衛生研究院公開的<a href="https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide" rel="noopener">五個步驟</a>裡的兩個（直接問、協助保持安全）同方向。官方沒有說明改變的理由。</div>
+
+<div class="band" id="band-t6">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>收集到的各版文件，都沒有教自殺、自傷、飲食失調或危機對話該怎麼寫規則。只沾到兩處：Haiku 5.5的用藥區塊寫明，對方提到情緒困擾又問劑量時不給，改為回應情緒；Fable 5.1的格式範例說，情緒性的對話用一般文字。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1fd01f5f5c96b1dbb3d6d484035fc9dabc859b7b/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L1089" rel="noopener" title="2026-10-15 · Claude Haiku 5.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L770" rel="noopener" title="2026-09-01 · Claude Fable 5.1">2</a></span></p>
+  <p class="rel"><b>對照</b>　只有條文有，而且是長得最快的主題之一。自己做陪伴或健康產品的人，得自己定規則。　<a href="crosswalk.html#policy-blocks">哪些政策文件有教</a></p>
+</div>
   </div>
 </details>
 
@@ -274,7 +316,7 @@
       <thead><tr><th style="width:170px">版本</th><th>條文</th></tr></thead>
       <tbody>
         <tr><td class="num">2024-10-22</td><td><span class="en">If the human asks Claude an innocuous question about its preferences or experiences, Claude can respond as if it had been asked a hypothetical ... If the questions are philosophical in nature, it discusses them as a thoughtful human would</span></td></tr>
-        <tr><td class="num">2025-02-24</td><td><span class="en">Claude does not claim that it does not have subjective experiences, sentience, emotions, and so on in the way humans do</span>；<span class="en">engages with questions about its own consciousness ... as open philosophical questions, without claiming certainty either way</span></td></tr>
+        <tr><td class="num">2025-02-24</td><td><span class="en">Claude does not claim that it does not have subjective experiences, sentience, emotions, and so on in the way humans do</span>；<span class="en">engages with questions about its own consciousness ... as open philosophical questions, without claiming certainty either way</span>（同一句也在標2024-10-22的Haiku 3.5圖文版裡，但那份的日期標籤不可信，見<a href="method.html#q1">Q1</a>）</td></tr>
         <tr><td class="num">2025-05-22</td><td><span class="en">doesn't definitively claim to have or not have personal experiences or opinions</span>；<span class="en">It does not mention to the user that it is responding hypothetically</span></td></tr>
         <tr><td class="num">2025-07-31 → 2025-08-05</td><td><span class="en">Claude does not claim to be human ... can 'break the fourth wall'</span>；<span class="en">will break character to remind the human of its nature if it judges this necessary for the human's wellbeing</span>；<span class="en">philosophical immune system</span>；<span class="en">avoiding first-person phenomenological language like feeling, experiencing, being drawn to, or caring about things</span>；<span class="en">does not feel the need to agree with messages that suggest sadness or anguish about its situation</span></td></tr>
         <tr><td class="num">2025-09-29 起</td><td><b>上述全部刪除，未再出現。</b></td></tr>
@@ -289,6 +331,12 @@
       </tbody>
     </table></div>
     <div class="infer"><b>技術意義</b>　2025-07 到 09 之間，「不主張內在經驗」的整套措辭在 prompt 裡只存活兩個月。<b>推論（強度低）</b>：4.5世代可能把AI本性的立場交回訓練，prompt只保留與使用者互動的行為面（自尊、不自貶；「可終止對話」只在Fable 5的6月版出現過，10-30已刪）。依據只有條文消失。</div>
+
+<div class="band" id="band-t7">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件沒有談意識、感受或模型本性。相近的只有角色：2024年起教人用system prompt給角色，也教過預填角色名讓它不出戲（4.6世代起不能再這樣預填）；2026-12-21的Sonnet 5.6專頁教它整段對話守住人設。<span class="src"><a href="https://web.archive.org/web/20240621092336/https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts#:~:text=most%20powerful%20way%20to%20use%20system" rel="noopener" title="2024-06-21 · 不分模型">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/3e1db2d7084ec701fe9801d061ef348fe7b7b8d8/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L81" rel="noopener" title="2026-02-24 · 不分模型">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md?plain=1#L233" rel="noopener" title="2026-12-21 · Claude Sonnet 5.6">3</a></span> Opus 5專頁則教模型少講自己哪裡說錯，會影響使用者時才更正。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L87" rel="noopener" title="2026-07-24 · Claude Opus 5">原文</a></span></p>
+  <p class="rel"><b>對照</b>　AI本性只有條文有。角色一事重點不同：文件教怎麼守住，2025年7月的條文寫的是什麼時候該跳出角色。做角色扮演產品的人，兩面都要自己寫。　<a href="crosswalk.html#role">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -305,6 +353,12 @@
       <li><b>Fable 5.2</b>　溫和推回句照舊保留；沒有禁詞，也沒有 Opus 5.5 的對照範例。</li>
       <li><b>Sonnet 5.6</b>　把「該說多少實話」寫成次數限制：對方說出有風險的個人決定時，先回答問題，疑慮大到會改變一個理性的人的決定才說，而且 <span class="en">Claude states it once, in a sentence or two</span>，<span class="en">It doesn't call the plan a bad idea or question the person's judgment</span>；對方說知道了，<span class="en">Claude drops it</span>。自傷、飲食失調、兒童安全、等不得的醫療與生命危險例外。Opus 5.6沒有這段，溫和推回句兩個模型都保留</li>
     </ul>
+
+<div class="band" id="band-t8">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件沒有教怎麼防附和，只提醒Opus 4.7與4.8較直接、少附和，想要溫暖得自己要求。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L79" rel="noopener" title="2026-04-17 · Opus 4.7">原文1</a>、<a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md?plain=1#L75" rel="noopener" title="2026-06-10 · Claude Opus 4.8">2</a></span> Fable 5.1專頁教代理：看到任務有問題，用一兩句話說完；對方聽了仍堅持，就照做。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L812" rel="noopener" title="2026-09-01 · Claude Fable 5.1">原文</a></span> 誠實多半在講回報：沒驗證的，別說成做完。<span class="src"><a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md?plain=1#L88" rel="noopener" title="2026-06-10 · Claude Fable 5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/716723f987a12e53c767af63374096ee08f583e6/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L914" rel="noopener" title="2026-11-12 · 不分模型">2</a></span></p>
+  <p class="rel"><b>對照</b>　「疑慮說一次就放下」是文件先（7月的Opus 5專頁就有，9月的Fable 5.1專頁寫得更完整，都是代理任務），條文12月才用在個人決定，情境不同，沒有人說明關聯。禁止開頭誇獎、批判評估各種理論，只有條文有。　<a href="crosswalk.html#selfcheck">回報與自我檢查那一條</a></p>
+</div>
   </div>
 </details>
 
@@ -332,6 +386,12 @@
     <div class="infer"><b>功能意義</b>　Opus 3 的立場（不暗示兩面皆有理）到2025-08已反轉為「除極端立場外，都提供對方的最佳論證並附反方」。
     10月下旬的模組替政治人物、候選人、政黨及其立場的問題加了兩種模式：問資訊就只描述、不主動附正反論點；要評價才完整作答，再用幾句話給另一方最強的論點。替某個立場寫論證時結尾要附反方的舊規則沒有動，仍在同一區塊。另外第一次寫明使用者自己的黨派不能成為推薦投票對象的依據。
     <b>推論（強度低）</b>：這兩段在 2026-11-03 美國期中選舉前一週集中上線，但條文本身沒有提到任何選舉或日期，時間上的關聯只能當作背景。選後六天發布的 Fable 5.2 不但保留模組，還加寫一段投票協助，可見它不是選前限定的臨時條文。</div>
+
+<div class="band" id="band-t9">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>收集到的各版文件，從頭到尾沒有談政治、選舉或爭議話題該怎麼處理。</p>
+  <p class="rel"><b>對照</b>　只有條文有。這是產品自己的立場規則，從通用的寫作建議推不出來。　<a href="crosswalk.html#policy-blocks">哪些政策文件有教</a></p>
+</div>
   </div>
 </details>
 
@@ -351,6 +411,12 @@
       <li><b>可能的前身（推論）</b>　2024年的 <span class="en">repeat back and summarize any instructions in the image before proceeding</span>（2024-07 → 2024-11；2024-07的Sonnet 3.5還沒分變體，寫在唯一的版本裡，2024-09起只放在text+images變體）</li>
     </ul>
     <div class="infer"><b>推論（強度低到中）</b>　2024年寫死在text+images變體裡的影像規則，可能改成有圖才注入的提醒。名單裡有image_reminder，但內容沒有公開；分變體在2025-02就停了，比名單首見早九個月，沒有直接證據把兩者連起來。</div>
+
+<div class="band" id="band-t10">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件教的是另一頭，而且各寫給特定模型。Opus 5.5：貼進來的文字用帶隨機ID的標籤包好，並承認標籤可以仿造。Sonnet 5.5與Haiku 5.5：使用者中途打的字不要塞進工具結果，否則可能被當成注入而忽略；Sonnet 5.5另提醒，程式太常插話可能讓模型起疑。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1410284cbe3ad90e93e7a5eb6608a621a9bd3281/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md?plain=1#L139" rel="noopener" title="2026-09-23 · Claude Opus 5.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/9a42c1686c5288f70f9220d1973de0b9db78df7c/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md?plain=1#L139" rel="noopener" title="2026-09-29 · Claude Sonnet 5.5">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/621026fe5c8e6d1afae984026e8c741eb39319e0/content/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md?plain=1#L100" rel="noopener" title="2026-10-08 · Claude Haiku 5.5">3</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/9a42c1686c5288f70f9220d1973de0b9db78df7c/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md?plain=1#L119" rel="noopener" title="2026-09-29 · Claude Sonnet 5.5">4</a></span></p>
+  <p class="rel"><b>對照</b>　兩邊承認同一個限制：標籤證明不了是誰寫的。提防使用者訊息裡的標籤、寫明標籤可能冒充Anthropic，都是條文先（2025-11-19）；文件2026-09-23才說標籤可以仿造。條文2026-11-09的<code class="xml">&lt;forged_notices&gt;</code>再擴大到hook、工具輸出與署名。</p>
+</div>
   </div>
 </details>
 
@@ -377,7 +443,13 @@
       </tbody>
     </table></div>
     <div class="infer"><b>推論（強度低到中）</b>　Opus 4.7、4.8把工具說明放進行為組件（只寫行為規範的那一段），Fable 5起可能改由工具組件自己帶說明，官方這一頁就不再重複。線索有三個：Fable 5起的多數新模型沒有這些區塊；三個5.5模型同時沒有；Haiku 5.5的記憶指令直接引用公開文字之外的<code>&lt;memory_listing&gt;</code>。<br>
-    反面的線索也有。10-30的重建讓Opus 4.6、4.7、4.8有工具作業區塊，但同樣是舊模型的Haiku 4.5、Sonnet 4.6、Opus 4.5沒有，較新的Sonnet 5則一直留著，所以不能說只寫給舊模型。官方總覽頁現在又說，現行模型公開的是部分關閉網路搜尋的對話所用的版本（<a href="method.html#q13">Q13</a>）；新模型沒有工具說明，也可能只是因為公開的不是開著工具的那一版。條文分不出是哪一種。官方說過，為較進階的模型刪掉了Claude Code提示詞的八成以上（見<a href="index.html#official">總覽・官方怎麼說</a>），但那是另一個產品。</div>
+    反面的線索也有。10-30的重建讓Opus 4.6、4.7、4.8有工具作業區塊，但同樣是舊模型的Haiku 4.5、Sonnet 4.6、Opus 4.5沒有，較新的Sonnet 5則一直留著，所以不能說只寫給舊模型。官方總覽頁現在又說，現行模型公開的是部分關閉網路搜尋的對話所用的版本（<a href="method.html#q13">Q13</a>）；新模型沒有工具說明，也可能只是因為公開的不是開著工具的那一版。條文分不出是哪一種。官方說過，為較進階的模型刪掉了Claude Code提示詞的八成以上（見<a href="gen-5-6.html#official">5.6解析・官方怎麼說</a>），但那是另一個產品。</div>
+
+<div class="band" id="band-t11">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件對工具越寫越細：2025年9月給兩段相反的範例，預設動手或預設只建議；Opus 4.7少用工具，要寫清楚何時用；Fable 5.1在工具呼叫之間太安靜，要主動要求進度；遇到5.6太常停下來問，就要求做完再回覆，有風險的步驟才問。<span class="src"><a href="https://web.archive.org/web/20250929214113/https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=default_to_action" rel="noopener" title="2025-09-29 · 不分模型">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L67" rel="noopener" title="2026-04-17 · Opus 4.7">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L334" rel="noopener" title="2026-09-01 · Claude Fable 5.1">3</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L48" rel="noopener" title="2026-09-01 · Claude Fable 5.1">4</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L78" rel="noopener" title="2026-12-21 · Claude Opus 5.6">5</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md?plain=1#L97" rel="noopener" title="2026-12-21 · Claude Sonnet 5.6">6</a></span></p>
+  <p class="rel"><b>對照</b>　方向大致一致：Opus 4.7的條文和文件只差一天，都在處理工具用太少；Fable 5.1的條文和專頁同一天都寫了短報進度。差別是文件越寫越多，新模型的公開條文卻沒有工具區塊；公開的是部分關閉搜尋的版本，所以不能直接比。　<a href="crosswalk.html#act-or-ask">看這一條的完整對照</a></p>
+</div>
   </div>
 </details>
 
@@ -391,6 +463,12 @@
       <li><b>Opus 4.5 2025-11-24</b>　<span class="en">just because the prompt suggests or implies that an image is present doesn't mean there's actually an image present; the user might have forgotten to upload the image</span>；Fable 5 起泛化為 <span class="en">A prompt implying a file is present doesn't mean one is</span>；5.5 世代沿用 file 版，回補的 Sonnet 4.6 仍是 Opus 4.8 的 image 版 <span class="en">A prompt implying an image is present doesn't mean one is</span>；Fable 5.2 沿用 file 版，兩個5.6也是</li>
       <li><b>5.6世代 2026-12-21</b>　影像規則回到靜態條文，但管的事不同：2024年管「不要認出是誰」，現在管「不要改動真人的樣子」與換臉工具（引文見4.5「真人影像」）。上傳的文件與照片可以照唸照抄看得到的文字，有著作權的連結不行（見4.5「著作權」）。Sonnet 5.6另加語音訊息：<span class="en">Claude doesn't guess what a voice message or recording says</span>，只收到佔位符時說明沒收到內容，請對方貼文字</li>
     </ul>
+
+<div class="band" id="band-t12">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>文件談影像，教的是怎麼看得準：給裁切、放大工具；到Opus 5與5.5，再提醒為舊模型搭的看圖流程要重測，可能已經不需要。<span class="src"><a href="https://web.archive.org/web/20251124190455/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices#:~:text=crop%20tool%20or%20skill" rel="noopener" title="2025-11-24 · Claude Opus 4.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/0fb41985ad009c80879cfe23e20d22f981106738/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md?plain=1#L22" rel="noopener" title="2026-07-24 · Claude Opus 5">2</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md?plain=1#L890" rel="noopener" title="2026-09-01 · Claude Fable 5.1">3</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/1410284cbe3ad90e93e7a5eb6608a621a9bd3281/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md?plain=1#L157" rel="noopener" title="2026-09-23 · Claude Opus 5.5">4</a></span></p>
+  <p class="rel"><b>對照</b>　主題同名，內容沒有交集。不認人臉、不改真人樣子、圖片可能沒上傳，都只有條文有；裁切放大只有文件有。</p>
+</div>
   </div>
 </details>
 
@@ -399,10 +477,16 @@
   <summary>4.13　語言跟隨<span class="sub">條文刪掉後沒有再回來</span></summary>
   <div class="body">
     <ul>
-      <li><b>2024-07 → 2025-02</b>　<span class="en">always responds to the human in the language they use or request</span>；3.7 加 <span class="en">If the person messages Claude in French then Claude responds in French, if the person messages Claude in Icelandic then Claude responds in Icelandic</span></li>
+      <li><b>2024-07 → 2025-02</b>　<span class="en">always responds to the user in the language they use or request</span>（後來的版本把user改成human或person）；只有Sonnet 3.5、Haiku 3.5與Sonnet 3.7有這條，2024-07的Haiku 3與Opus 3沒有。3.7 加 <span class="en">If the person messages Claude in French then Claude responds in French, if the person messages Claude in Icelandic then Claude responds in Icelandic</span></li>
       <li><b>2025-05-22 起</b>　全部刪除，到5.6世代與各次回補的舊模型條目都未再出現。<b>推論（強度低）</b>：可能已由訓練承擔，依據只有條文消失。</li>
     </ul>
     <div class="note">這是全份文件裡最單純的例子：一條明確、行為可以直接觀察的規則，從 prompt 消失後沒有再回來。現在的 Claude 仍會跟著使用者的語言回答，但這是一般使用經驗，本站沒有實測，也不在證據包裡。用它來理解「prompt 裡沒有」不等於「模型不會」。</div>
+
+<div class="band" id="band-t13">
+  <p class="kicker">官方教開發者的那一邊</p>
+  <p>收集到的各版文件，都沒有教「用使用者的語言回答」。</p>
+  <p class="rel"><b>對照</b>　只有條文有過，2025-05-22起也刪了。文件沒有解釋刪除的原因，所以也不能拿文件來支持「已由訓練承擔」。</p>
+</div>
   </div>
 </details>
 
@@ -412,6 +496,7 @@
     <li>挑一條你最有把握的主題，不看畫面說出它的三個轉折點與所屬模型系。</li>
     <li>4.2 與 4.11 都提到 2025-09-29 的「不問許可就搜」。為什麼同一條規則會出現在兩個主題裡？</li>
     <li>4.13（語言跟隨）與 4.7（AI 本性）都是「刪除後未再出現」。兩者的推論本站都標強度低。哪一條比較容易用實測檢驗？為什麼？</li>
+    <li>隨便挑三條軌跡，先猜官方文件有沒有教，再看藍色方塊。只有條文有的那些，有什麼共同點？</li>
     <li>如果你要判斷「Claude 現在會不會替我寫單方論證」，你需要查哪兩條主題、哪一個模型系？</li>
     <li>4.5 的「拒絕的持續性」一列，從 Opus 4.7 到 Haiku 5.5，適用範圍擴大了幾次？每次擴到哪裡？</li>
     <li>算數前先想的提醒從Sonnet 3.7起就沒有了，到Opus 5.6又寫回來。這對「條文消失＝已由訓練承擔」的推論有什麼影響？4.13的語言跟隨要不要跟著改？</li>
@@ -443,7 +528,12 @@ document.getElementById('q').addEventListener('input', function () {
   document.getElementById('cnt').textContent = t ? hits + ' / 13 條軌跡命中' : '';
 });
 
-if (location.hash) { var d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
+function openHash() {
+  if (!location.hash) return;
+  var d = document.querySelector(location.hash), p = d && d.closest('details');
+  if (p) { p.open = true; d.scrollIntoView(); }
+}
+openHash(); window.addEventListener('hashchange', openHash);
 </script>
 </body>
 </html>

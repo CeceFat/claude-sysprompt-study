@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>官方建議改版紀錄 · Claude 系統提示詞演進</title>
+<meta name="description" content="Anthropic prompting文件2024年6月到2026年12月的改版紀錄：日期、適用模型、之前與之後、文件自述理由，每筆附那一版的原文連結。">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-06 → 2026-12 · 自學站</small></a>
+    <nav class="main">
+      <span class="ng"><a href="index.html">總覽</a></span>
+      <span class="ng"><span class="nl">System prompt</span><a href="versions.html">版本總表</a><a href="shifts.html">六次躍遷</a><a href="themes.html">主題軌跡</a><a href="branches.html">分支</a><a href="matrix.html">特徵矩陣</a></span>
+      <span class="ng"><span class="nl">官方建議</span><a href="practices.html">演進</a><a href="changes.html">改版紀錄</a></span>
+      <span class="ng"><span class="nl">對照</span><a href="crosswalk.html">建議×條文</a></span>
+      <span class="ng"><a href="quiz.html">自我檢測</a><a href="method.html">方法</a><a href="about.html">About</a></span>
+    </nav>
+    <button class="theme-btn" data-theme-toggle aria-label="切換深淺色">☾</button>
+  </div>
+</header>
+
+<div class="wrap"><main class="page">
+
+<p class="kicker" style="margin-top:28px">官方建議 · 改版紀錄</p>
+<h1>官方prompting建議改了哪些地方</h1>
+<p class="lede">Anthropic的prompting文件從2024年6月到2026年12月改了什麼，一筆一筆列在這裡。每一筆都寫明日期、對哪個模型說的、之前和之後各是什麼，並附上那個版本的原文連結。</p>
+<div class="note">
+  <b>怎麼讀</b>　摘要是本站用自己的話寫的，不是官方文字；要引用請點「那一版的原文」。日期是存檔第一次看到那個版本的日子，實際上線可能更早。
+  官方文件寫給用API開發的人，和claude.ai的system prompt是兩份不同的東西；兩邊怎麼對得上，看<a href="crosswalk.html">建議×條文對照</a>。
+</div>
+
+<div class="toolbar">
+  <input type="search" id="q" placeholder="搜尋：prefill、子代理、never…" aria-label="搜尋改版紀錄">
+  <select id="t" aria-label="主題"><option value="">全部主題</option></select>
+  <select id="g" aria-label="哪一頁"><option value="">全部頁面</option></select>
+  <select id="k" aria-label="改動類型"><option value="">全部類型</option></select>
+  <button class="chip" id="big" aria-pressed="false">只看會影響寫法的</button>
+  <span class="count" id="cnt" aria-live="polite"></span>
+</div>
+<div id="list"></div>
+<p id="more" style="text-align:center;margin:22px 0"><button class="btn ghost" id="moreb">再顯示更多</button></p>
+<noscript><p>這一頁需要JavaScript才能篩選。原始資料在<a href="data/practices.js">data/practices.js</a>。</p></noscript>
+
+<footer class="site">
+  <p>資料來源：Anthropic官方的<a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview" rel="noopener">System prompts發行說明</a>與<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">prompting最佳實務</a>。官方建議的內容由本站用自己的話摘要，原文請看各筆連結。本站為個人研究整理，非官方出版品。</p>
+</footer>
+
+</main></div>
+
+<script src="assets/app.js"></script>
+<script src="data/practices.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, P = PRACTICES, T = PRACTICE_TOPICS, K = PRACTICE_KINDS, R = window.PRACTICE_RELEASES || {};
+  var step = 80, shown = step;
+  function opts(el, list) { list.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; el.appendChild(o); }); }
+  opts($('t'), Object.keys(T).map(function (k) { return [k, T[k]]; }));
+  opts($('k'), Object.keys(K).map(function (k) { return [k, K[k]]; }));
+  var pages = {}; P.forEach(function (r) { pages[r[2]] = (pages[r[2]] || 0) + 1; });
+  opts($('g'), Object.keys(pages).sort(function (a, b) { return pages[b] - pages[a]; }).map(function (k) { return [k, k + '（' + pages[k] + '）']; }));
+  var u = new URLSearchParams(location.search);
+  if (T[u.get('t')]) $('t').value = u.get('t');
+  if (u.get('q')) $('q').value = u.get('q');
+  if (u.get('g') && pages[u.get('g')]) $('g').value = u.get('g');
+  function hit() {
+    var q = $('q').value.trim().toLowerCase(), t = $('t').value, g = $('g').value, k = $('k').value, big = $('big').getAttribute('aria-pressed') === 'true';
+    return P.filter(function (r) {
+      return (!t || r[3] === t) && (!g || r[2] === g) && (!k || r[4] === k) && (!big || r[5] === 3) &&
+        (!q || (r[1] + ' ' + r[2] + ' ' + T[r[3]] + ' ' + r[6] + ' ' + r[7] + ' ' + r[8] + ' ' + r[9] + ' ' + r[10]).toLowerCase().indexOf(q) >= 0);
+    });
+  }
+  function row(r) {
+    var tag = r[4] === 'new' ? 'add' : (r[4] === 'reversed' || r[4] === 'retired' ? 'del' : '');
+    return '<div class="rec' + (r[5] === 3 ? ' big' : '') + '"><div class="side"><b>' + esc(r[2]) + '</b>' + esc(r[9]) + '</div><div class="main">' +
+      '<p><span class="tag ' + tag + '">' + K[r[4]] + '</span> <span class="tag">' + T[r[3]] + '</span></p>' +
+      '<p>' + esc(r[7]) + '</p>' + (r[6] ? '<p class="was">之前：' + esc(r[6]) + '</p>' : '') + (r[8] ? '<p class="why">文件寫的理由：' + esc(r[8]) + '</p>' : '') +
+      '<p class="src">' + (r[10] ? '章節：<span class=en>' + esc(r[10]) + '</span>　' : '') + '<a href="' + esc(r[11]) + '" rel="noopener">那一版的原文</a>' + (r[12] ? '　<a href="' + esc(r[12]) + '" rel="noopener">Wayback存檔</a>' : '') + '</p></div></div>';
+  }
+  function draw() {
+    var L = hit(), out = [], day = '';
+    L.slice(0, shown).forEach(function (r) {
+      if (r[1] !== day) { day = r[1]; out.push('<h2 class="rec-day">' + day + (R[day] ? '<small>' + esc(R[day]) + '</small>' : '') + '</h2>'); }
+      out.push(row(r));
+    });
+    $('list').innerHTML = out.join('') || '<p>沒有符合的紀錄。</p>';
+    $('cnt').textContent = L.length + ' / ' + P.length + ' 筆';
+    $('more').style.display = L.length > shown ? '' : 'none';
+  }
+  ['q', 't', 'g', 'k'].forEach(function (i) { $(i).addEventListener('input', function () { shown = step; draw(); }); });
+  $('big').addEventListener('click', function () { this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); shown = step; draw(); });
+  $('moreb').addEventListener('click', function () { shown += step * 2; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -12,17 +12,13 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-12-21 · 自學站</small></a>
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-06 → 2026-12 · 自學站</small></a>
     <nav class="main">
-      <a href="about.html" aria-current="page">About</a>
-      <a href="index.html">總覽</a>
-      <a href="versions.html">版本總表</a>
-      <a href="shifts.html">六次躍遷</a>
-      <a href="themes.html">主題軌跡</a>
-      <a href="branches.html">分支與兄弟版</a>
-      <a href="matrix.html">特徵矩陣</a>
-      <a href="method.html">方法與證據</a>
-      <a href="quiz.html">自我檢測</a>
+      <span class="ng"><a href="index.html">總覽</a></span>
+      <span class="ng"><span class="nl">System prompt</span><a href="versions.html">版本總表</a><a href="shifts.html">六次躍遷</a><a href="themes.html">主題軌跡</a><a href="branches.html">分支</a><a href="matrix.html">特徵矩陣</a></span>
+      <span class="ng"><span class="nl">官方建議</span><a href="practices.html">演進</a><a href="changes.html">改版紀錄</a></span>
+      <span class="ng"><span class="nl">對照</span><a href="crosswalk.html">建議×條文</a></span>
+      <span class="ng"><a href="quiz.html">自我檢測</a><a href="method.html">方法</a><a href="about.html">About</a></span>
     </nav>
     <button class="theme-btn" data-theme-toggle aria-label="切換深淺色">☾</button>
   </div>
@@ -39,18 +35,19 @@
 <p>
 這個站是他的個人自學紀錄。他每天用 Claude Code 做專利與判決分析，想弄清楚自己所用工具的預設行為是怎麼被寫出來、又是怎麼一版一版改的，
 所以把 Anthropic 公開的 claude.ai 系統提示詞68個版本（至2026-12的Opus 5.6與Sonnet 5.6）抓下來逐字比對，整理成可查核的教材。
+2026-12-29再加上另一條歷史：官方教開發者怎麼寫prompt的文件，從2024年6月到現在，找得到的每一版改了什麼，並和條文逐條對照。
 方法沿用專利實務的習慣：每一條結論都要能點回原文，每一句引文都要能在證據包裡用字串搜到；點不回去就是本站有錯。
 </p>
 <div class="note">
   <b>怎麼讀本站的判斷</b>　襯線字體、左側色條的段落是官方原文逐字；綠底標「推論」的是解讀。
-  作者不是 Anthropic 的人，沒有任何內部資訊。條文材料都來自Anthropic的官方公開頁面；少數外部對照（急救與自殺防治指引）另附出處。
+  作者不是 Anthropic 的人，沒有任何內部資訊。條文材料都來自Anthropic的官方公開頁面；官方建議的舊版來自網站存檔與公開的每日鏡像，站上寫的是摘要，連結指向當時的原文；少數外部對照（急救與自殺防治指引）另附出處。
 </div>
 <p>非營利、非 Anthropic 官方出版品、不代表任何雇主或客戶的立場。</p>
 
 <h2>作者的另一個自學站</h2>
 <p>
-<a href="https://cecefat.github.io/ukipo-lex/">英國 SEP／FRAND 判決因子圖譜</a>：22 件英格蘭及威爾斯判決逐案標記，
-沿 UK IPO 授權指引長成 63 因子 × 22 案的矩陣與教義圖譜，給想從判例入手學 SEP 的專利工程師與法律人用。同一套「每句解說都點得回原文」的紀律。
+<a href="https://cecefat.github.io/ukipo-lex/">英國 SEP／FRAND 判決因子圖譜</a>：24件英格蘭及威爾斯判決逐案標記，
+沿UK IPO授權指引長成64因子×24案的矩陣與教義圖譜，給想從判例入手學 SEP 的專利工程師與法律人用。同一套「每句解說都點得回原文」的紀律。
 </p>
 
 <p style="margin-top:26px">
@@ -58,7 +55,7 @@
 </p>
 
 <footer class="site">
-  <p>資料來源：<a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview" rel="noopener">Anthropic 官方 System prompts 發行說明</a>及其25個模型子頁，2026-09-07首次抓取，10-28、11-05、11-10、12-23四次重抓，皆以curl取 <code>.md</code> 原始檔。</p>
+  <p>資料來源：<a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview" rel="noopener">Anthropic 官方 System prompts 發行說明</a>及其25個模型子頁，2026-09-07首次抓取，10-28、11-05、11-10、12-23四次重抓，皆以curl取 <code>.md</code> 原始檔；以及<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">官方prompting最佳實務</a>與各模型專頁，2026-12-29抓取，舊版出處見<a href="method.html#docs-history">方法頁</a>。</p>
   <p>本站為個人研究整理，非 Anthropic 官方出版品；引文著作權屬 Anthropic，僅為研究與評註目的引用。
      證據包 <a href="evidence/README.md">evidence/</a> ・ 原始報告 <a href="report/changelog-zh-TW.md">changelog-zh-TW.md</a></p>
 </footer>

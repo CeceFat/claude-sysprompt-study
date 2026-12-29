@@ -12,17 +12,13 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-07-12 → 2026-12-21 · 自學站</small></a>
+    <a class="brand" href="index.html">Claude 系統提示詞演進<small>2024-06 → 2026-12 · 自學站</small></a>
     <nav class="main">
-      <a href="about.html">About</a>
-      <a href="index.html">總覽</a>
-      <a href="versions.html">版本總表</a>
-      <a href="shifts.html">六次躍遷</a>
-      <a href="themes.html">主題軌跡</a>
-      <a href="branches.html">分支與兄弟版</a>
-      <a href="matrix.html">特徵矩陣</a>
-      <a href="method.html">方法與證據</a>
-      <a href="quiz.html">自我檢測</a>
+      <span class="ng"><a href="index.html">總覽</a></span>
+      <span class="ng"><span class="nl">System prompt</span><a href="versions.html">版本總表</a><a href="shifts.html">六次躍遷</a><a href="themes.html">主題軌跡</a><a href="branches.html">分支</a><a href="matrix.html">特徵矩陣</a></span>
+      <span class="ng"><span class="nl">官方建議</span><a href="practices.html">演進</a><a href="changes.html">改版紀錄</a></span>
+      <span class="ng"><span class="nl">對照</span><a href="crosswalk.html">建議×條文</a></span>
+      <span class="ng"><a href="quiz.html">自我檢測</a><a href="method.html">方法</a><a href="about.html">About</a></span>
     </nav>
     <button class="theme-btn" data-theme-toggle aria-label="切換深淺色">☾</button>
   </div>
@@ -30,7 +26,7 @@
 
 <div class="wrap"><main class="page wide">
 
-<p class="kicker" style="margin-top:34px">第 5 步</p>
+<p class="kicker" style="margin-top:34px">第5步</p>
 <h1>分支與兄弟版</h1>
 <p class="lede">
 這一頁要拆掉一個直覺：以為 prompt 是一份不斷往前修改的主文件。
@@ -111,6 +107,12 @@
   </div>
 </div>
 
+
+<div class="band" id="band-branches">
+  <p class="kicker">同一時期，官方怎麼教</p>
+  <p>官方文件也走過同一條路。2024年的技巧分頁不分模型，2026-02-24併成單頁；04-17開始替單一模型寫專章，06-10起新模型的寫法改放專頁（首批是Fable 5與Opus 4.8；Opus 4.5、4.6的提醒仍留在主頁）。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/3e1db2d7084ec701fe9801d061ef348fe7b7b8d8/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L7" rel="noopener" title="2026-02-24 · Opus 4.6、Sonnet 4.6、Haiku 4.5">原文1</a>、<a href="https://github.com/thevibeworks/claude-code-docs/blob/8afdbf7296aafe02855c8bec4fd533e4327e9cc5/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L15" rel="noopener" title="2026-04-17 · Opus 4.7">2</a>、<a href="https://github.com/stavarengo/claude-code-docs/blob/cbc0fe1913937328cabcafb0e60190be5a8969b7/content/docs/claude/platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L7" rel="noopener" title="2026-06-10 · 不分模型">3</a></span> 09-01主頁再加一條讀法：技巧如果點名某個模型，就當作只在那個模型上量過。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L31" rel="noopener" title="2026-09-01 · 不分模型">原文</a></span></p>
+  <p class="rel"><b>對照</b>　條文的型號差距也在同一段時間拉大，最明顯的是5月底的Opus 4.8；之後各模型共用的段落又變多，9月28日的Sonnet 5.5首版就有69%逐字見於六天前的Opus 5.5。兩邊最後都變成「共用的一份，加上每個模型自己的一份」。官方沒有說明兩件事的關係，這是時間與結構的比較。　<a href="crosswalk.html#per-model">看這一條的完整對照</a></p>
+</div>
 <h2>同日兄弟版本差異</h2>
 <p>同一天（或同一世代）發布不代表同一份文字。下表是十八組跨模型比對，多數有對應的逐字比對檔（word-diff，全部共70組），外加 2026-10-07、10-30、11-09三次多頁同日更新的摘要。</p>
 
@@ -160,7 +162,7 @@
       </tr>
       <tr>
         <td><b>Sonnet 5.5 vs Haiku 5.5</b><br><span class="num" style="font-size:12.5px">2026-10-07</span></td>
-        <td><b>Haiku 5.5 多：</b>開頭記憶指令、故事滑坡段、拒絕後整段對話不改判、不以免責聲明包裝、福祉段大半重寫（約七成新寫：持續性規則、988、明說自己是 AI）、用藥段多一條情緒困擾時不答劑量上限、定位語 <span class="en">the fastest model for quick questions</span>、條列改從嚴版。
+        <td><b>Haiku 5.5 多：</b>開頭記憶指令、故事滑坡段、拒絕後整段對話不改判、不以免責聲明包裝、福祉段大半重寫（約七成新寫：持續性規則、988、明說自己是 AI）、用藥段多一條：對方情緒困擾時，劑量和上限都不答、定位語 <span class="en">the fastest model for quick questions</span>、條列改從嚴版。
         <br><b>Sonnet 5.5 多：</b>寬鬆條列、<span class="en">When a person talks about wanting to die</span> 段的舊寫法、勸說求助段。
         <br>字數 3,195 vs 4,255——同一天、同一世代差了 1,060 字。diff 27。
         <br><a href="#" data-open="claude-sonnet-5-5__October_7_2026__default.txt" data-title="Sonnet 5.5 · 2026-10-07">讀 Sonnet 5.5</a> ／ <a href="#" data-open="claude-haiku-5-5__October_7_2026__default.txt" data-title="Haiku 5.5 · 2026-10-07">讀 Haiku 5.5</a></td>
@@ -244,6 +246,7 @@
 以下十六點是<strong>推論</strong>，不是文件明文，但每一點都能追到具體條文。第 7 到 10 點是 5.5 世代新增的，第 11 點來自 Fable 5.2，第12到16點來自5.6。
 這些都只描述公開條文，沒有實測；公開的又只是核心prompt的一個版本（<a href="method.html#q13">Q13</a>），實際對話可能不同。
 它們回答的是同一個問題：知道了這些結構，實際跟 Claude 工作時該怎麼調整？
+這十六點寫給在claude.ai上使用的人；自己用API寫prompt的人，請看<a href="crosswalk.html">建議×條文</a>每張卡片的「你的prompt怎麼改」。
 </p>
 
 <div class="grid c2">

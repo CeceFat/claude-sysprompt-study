@@ -1,6 +1,6 @@
 # 稽核用的獨立程式（2026-11-10起）
 
-這個資料夾的程式是 2026-11-10 全站稽核時另外寫的，刻意不 import 上一層的工具，用來交叉驗證前三輪的產出。全部只讀證據包、不連網。結果見 `report/audit-2026-11-10-zh-TW.md`。三支 `d_*.py` 是之後為 `report/fable-5-1-to-5-2-diff-zh-TW.md` 寫的，`a6_quiz.py` 是同一天改寫自我檢測時加的。2026-12-23加了 `d_gen56.py`，`a3_diffs.py` 補上51–68的來源對照，`c_parents.py` 補上兩個5.6與Opus 4.5（11-09）的組合，`a6_quiz.py` 的四個現行模型改成Opus 5.6、Sonnet 5.6、Fable 5.2、Haiku 5.5。
+這個資料夾的程式是 2026-11-10 全站稽核時另外寫的，刻意不 import 上一層的工具，用來交叉驗證前三輪的產出。全部只讀證據包、不連網。結果見 `report/audit-2026-11-10-zh-TW.md`。三支 `d_*.py` 是之後為 `report/fable-5-1-to-5-2-diff-zh-TW.md` 寫的，`a6_quiz.py` 是同一天改寫自我檢測時加的。2026-12-23加了 `d_gen56.py`，`a3_diffs.py` 補上51–68的來源對照，`c_parents.py` 補上兩個5.6與Opus 4.5（11-09）的組合，`a6_quiz.py` 的四個現行模型改成Opus 5.6、Sonnet 5.6、Fable 5.2、Haiku 5.5。2026-12-29自我檢測增為34題，程式加了一項檢查：正確答案剛好是最長選項的題數、剛好是最短選項的題數，各自都不能超過三分之一；官方建議那一邊的查核程式放在`evidence/practices/tools/check_practices.py`。
 
 共用模組 `facts.py` 會載入所有版本檔並提供量測函式（字數、區塊字數、片語追蹤、逐字／小改／新寫比例、兩版共有段落）。版本標籤格式是「系列縮寫＋版號@yymmdd」，例如 `O5.5@261027`、`F5.2@261109`；Sonnet 3.5 與 Haiku 3.5 的變體加 `t`（text-only）或 `i`（text+images）。
 
