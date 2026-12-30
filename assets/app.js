@@ -14,9 +14,8 @@
   applyTheme(readTheme());
 
   function currentEffective() {
-    var set = root.getAttribute("data-theme");
-    if (set) return set;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    /* 樣式沒有跟著系統深淺色走，沒選過就是淺色；照實回報，按鈕第一次按才有反應 */
+    return root.getAttribute("data-theme") || "light";
   }
 
   document.addEventListener("click", function (e) {

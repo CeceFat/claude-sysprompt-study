@@ -1,11 +1,12 @@
 """官方建議那一邊的查核。預設只讀證據包與網頁，不連網。
 
 1. threads.json：每段條文引文逐字見於所引的版本檔，日期和檔名一致，引用的紀錄編號都存在。
-2. 網頁：每個「原文」連結都是 changes.json 裡某一筆的連結，提示的日期也一致。
+2. 網頁：每個「原文」連結都是 changes.json 或 migration.json 裡某一筆的連結，提示的日期也一致；
+   migration.json 的每個論點都指到清單裡的某一版，日期和那一版相同。
 3. data/practices.js 和 changes.json 裡重要度2、3的紀錄逐筆相同。
 4. 摘要裡沒有長串英文（連續8個英文詞以上，可能是照抄官方原文）。
 5. 重算站上用到的數字：版本數、紀錄數、關聯分布、日期差、否定詞密度。
-6. 加 --online N：抽N個鏡像版本重新下載，核對SHA-256（鏡像固定在commit上，雜湊不會變；
+6. 加 --online N：prompting頁與搬遷指南各抽N個鏡像版本重新下載，核對SHA-256（鏡像固定在commit上，雜湊不會變；
    網站存檔的雜湊是轉成文字之後的檔案，要先用 html2md.py 轉檔才對得上，這裡不查）。
 
 用法：python -I -B check_practices.py <repo_root> [--online N]
@@ -26,7 +27,7 @@ ROOT = sys.argv[1]
 P = os.path.join(ROOT, "evidence", "practices")
 read = lambda *a: io.open(os.path.join(*a), encoding="utf-8").read()
 load = lambda f: json.loads(read(P, f))
-REV, CH, TH = load("revisions.json"), load("changes.json"), load("threads.json")
+REV, CH, TH, MG = load("revisions.json"), load("changes.json"), load("threads.json"), load("migration.json")
 BY = {c["id"]: c for c in CH}
 fails = 0
 
@@ -67,6 +68,16 @@ for c in CH:
     urls[c["url"]].add(c["date"])
 # 清單外的一版：2026-10-31只改了用藥區塊的標題列（適用模型由一個擴大到九個），比對時不看標題列，所以沒有列進259版；內容記在S4-14
 urls["https://github.com/thevibeworks/claude-code-docs/blob/9599b8dd47eef594b1165a887169f56792d4d6f0/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L1073"].add("2026-10-31")
+MV = {(v["repo"], v["sha"], v["path"]): v["seen"] for v in MG["versions"]}
+used = set()
+for c in MG["claims"]:
+    urls[c["url"]].add(c["date"])
+    m = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/(\w{40})/([^?]+)\?plain=1#L\d+$", c["url"])
+    seen = MV.get(m.groups()) if m else None
+    if not seen:
+        fail(c["id"], "論點沒有指到清單裡的版本", c["url"][:120])
+    elif "%s-%s-%s" % (seen[:4], seen[4:6], seen[6:8]) != c["date"]:
+        fail(c["id"], "日期和版本不符", c["date"], seen)
 for p in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
     h = io.open(p, encoding="utf-8").read()
     n = 0
@@ -77,12 +88,17 @@ for p in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
                 continue
             d = re.search(r'title="(\d{4}-\d\d-\d\d)', attrs)
             n += 1
+            used.add(u)
             if u not in urls:
                 fail(os.path.basename(p), "連結不在紀錄裡", u[:120])
             elif d and d[1] not in urls[u]:
                 fail(os.path.basename(p), "提示的日期不符", d[1], sorted(urls[u]))
     if n:
         print("   %-16s %d個" % (os.path.basename(p), n))
+
+print("   搬遷指南：%d頁%d個版本、%d個論點（站上沒用到的：%s）" % (
+    len({v["page"] for v in MG["versions"]}), len(MG["versions"]), len(MG["claims"]),
+    "、".join(c["id"] for c in MG["claims"] if c["url"] not in used) or "無"))
 
 print("3. 改版紀錄頁的資料檔")
 js = read(ROOT, "data", "practices.js")
@@ -100,6 +116,7 @@ print("4. 摘要裡的長串英文")
 RUN = re.compile(r"(?:\b[A-Za-z][A-Za-z'’\-]*\b[ ,]+){7,}[A-Za-z'’\-]+")
 texts = [(c["id"], k, c[k]) for c in CH for k in ("before", "after", "reason")]
 texts += [(t["id"], k, t[k]) for t in TH for k in ("one_line_zh", "now_zh", "relation_zh", "cause_zh", "limits_zh")]
+texts += [(c["id"], "summary", c["summary"]) for c in MG["claims"]]
 for i, k, s in texts:
     m = RUN.search(s or "")
     if m:
@@ -125,8 +142,10 @@ if "--online" in sys.argv:
     import random
     import urllib.request
     n = int(sys.argv[sys.argv.index("--online") + 1])
-    print("6. 重新下載%d個鏡像版本" % n)
-    for r in random.sample([r for r in REV if r["source"] != "wayback"], n):
+    print("6. 重新下載prompting頁與搬遷指南各%d個鏡像版本" % n)
+    pool = [r for r in REV if r["source"] != "wayback"]
+    pool = random.sample(pool, n) + [dict(v, url="https://github.com/%s/blob/%s/%s" % (v["repo"], v["sha"], v["path"])) for v in random.sample(MG["versions"], n)]
+    for r in pool:
         u = r["url"].split("?")[0].replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/blob/", "/")
         b = urllib.request.urlopen(u, timeout=30).read()
         ok = hashlib.sha256(b).hexdigest() == r["sha256"]

@@ -11277,7 +11277,7 @@
   "section": "Ask for time estimates",
   "topic": "T20",
   "kind": "new",
-  "importance": 1,
+  "importance": 2,
   "models": "Claude Opus 5.6",
   "before": "",
   "after": "可以直接問它工作要多久，不必改prompt，單一任務或整份規劃都行。估計很粗，而且通常假設由模型執行；如果是人來做，要在prompt講明。",
@@ -11285,7 +11285,7 @@
   "anchor": "Estimates are rough",
   "url": "https://github.com/thevibeworks/claude-code-docs/blob/c87b1a5b0a8ea48c01d8a5d8aaba073de38c13f2/content/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md?plain=1#L169",
   "url2": "https://web.archive.org/web/20261221201843/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
-  "checked": false
+  "checked": true
  },
  {
   "id": "S8-45",

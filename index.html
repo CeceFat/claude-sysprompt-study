@@ -120,7 +120,7 @@ Anthropic留下兩份公開紀錄：一份是它自己寫給Claude的system prom
 <h2 id="use">用在自己的prompt上</h2>
 <ol class="path">
   <li><h3>先問這條建議寫給誰</h3><p>看到一條技巧，先查它點名哪個模型、哪一年。文件自己說，點名某個模型的技巧，就當作只在那個模型上量過。<span class="src"><a href="https://github.com/thevibeworks/claude-code-docs/blob/1e8a2c489fc9d10df612b4ce19e6a9ad1e555d36/content/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md?plain=1#L31" rel="noopener" title="2026-09-01 · 不分模型">原文</a></span></p></li>
-  <li><h3>先原樣跑，再對症加字</h3><p>換模型時先拿舊prompt跑一次，看到毛病才照<a href="practices.html#now">現行四個模型的症狀表</a>補那一段。先處理兩種句子：叫它把推理寫進回覆的要刪，可能被拒答；搬到Fable 5.2，要先清掉過時的謹慎提醒。</p></li>
+  <li><h3>先改會報錯的，再原樣跑、對症加字</h3><p>換模型前，先找出<a href="practices.html#migrate-find">會報錯或可能被拒答的舊寫法</a>，例如替它預填開頭、叫它把推理寫進回覆；有些寫在程式裡，不在prompt檔案裡。改完就拿舊prompt跑一次，看到毛病才照<a href="practices.html#now">現行四個模型的症狀表</a>補那一段。有兩個例外：搬到Fable 5.2，要先把帶過來的指令讀一遍，該刪的刪、該測的測；從比5.5更早的模型搬到Opus 5.6，要先讀Opus 5.5專頁。</p></li>
   <li><h3>政策自己定，寫法才借</h3><p>claude.ai的條文有很多是對一般大眾的政策。你的產品要不要，得自己決定；能借的是它怎麼把規則寫清楚。</p></li>
 </ol>
 
@@ -128,13 +128,13 @@ Anthropic留下兩份公開紀錄：一份是它自己寫給Claude的system prom
 <p>全部讀完約五小時。只有一小時的話，讀完這一頁，再讀第3步。</p>
 <ol class="path">
   <li><h3>第1步　<a href="shifts.html">六次躍遷</a></h3><p>claude.ai的條文怎麼從一段話變成模組庫。每一次都附上官方同一時期怎麼教。</p><p class="meta">約50分鐘 ・ 檢核：說得出2025-09-29一次刪掉了哪一類段落</p></li>
-  <li><h3>第2步　<a href="practices.html">官方建議的演進</a></h3><p>七個時期、12條改過口的建議，以及現行四個模型的症狀表。</p><p class="meta">約45分鐘 ・ 檢核：說得出「再檢查一次」為什麼對Opus 5要刪</p></li>
+  <li><h3>第2步　<a href="practices.html">官方建議的演進</a></h3><p>七個時期、12條改過口的建議、現行四個模型的症狀表，以及舊prompt搬過來要改什麼。</p><p class="meta">約55分鐘 ・ 檢核：說得出「再檢查一次」為什麼對Opus 5要刪</p></li>
   <li><h3>第3步　<a href="crosswalk.html">建議×條文</a></h3><p>20條寫法逐條對照：誰先改、為什麼、你的prompt怎麼調。</p><p class="meta">約60分鐘 ・ 檢核：任選一條，分得出官方說的原因和本站的推論</p></li>
   <li><h3>第4步　<a href="themes.html">主題軌跡</a></h3><p>13個主題各走一條時間線，看規則怎麼加入、刪除、再回來。</p><p class="meta">約60分鐘 ・ 檢核：說得出哪些主題只有條文有、文件完全沒教</p></li>
   <li><h3>第5步　<a href="branches.html">分支與兄弟版</a></h3><p>各模型的條文曾經分成三條線，後來共用的段落又變多。</p><p class="meta">約30分鐘 ・ 檢核：不再說「某規則自某版起全部生效」</p></li>
   <li><h3>最後一步　<a href="quiz.html">自我檢測</a></h3><p>情境題，考怎麼把兩條歷史用在手上的prompt。</p><p class="meta">約30分鐘</p></li>
 </ol>
-<p>查資料用：<a href="versions.html">版本總表</a>（68版與字數走勢）、<a href="matrix.html">特徵矩陣</a>（205個片語各版有沒有）、<a href="changes.html">改版紀錄</a>（486筆官方建議的改動）。想看最新一代的條文解析：<a href="gen-5-6.html">Opus 5.6與Sonnet 5.6</a>；上一代：<a href="gen-5-5.html">Opus 5.5與Fable 5.2</a>。</p>
+<p>查資料用：<a href="versions.html">版本總表</a>（68版與字數走勢）、<a href="matrix.html">特徵矩陣</a>（205個片語各版有沒有）、<a href="changes.html">改版紀錄</a>（487筆官方建議的改動）。想看最新一代的條文解析：<a href="gen-5-6.html">Opus 5.6與Sonnet 5.6</a>；上一代：<a href="gen-5-5.html">Opus 5.5與Fable 5.2</a>。</p>
 
 <h2 id="read">怎麼讀這裡的文字</h2>
 <div class="grid c3">

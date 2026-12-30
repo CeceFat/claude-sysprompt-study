@@ -469,3 +469,12 @@ ol.pat { padding-left: 22px; } ol.pat li { margin: 0 0 9px; }
 /* 深色模式：橘底按鈕改用深色字，白字對比不足 */
 html[data-theme="dark"] .btn:not(.ghost), html[data-theme="dark"] .chip[aria-pressed="true"] { color: #1c1510; }
 @media (max-width: 720px) { main [id], .pr, details.acc, .th { scroll-margin-top: 14px; } }
+/* 窄螢幕：文字多的三欄表改成上下疊放，每格前面標欄名 */
+@media (max-width: 720px) {
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: auto; }
+  table.stack thead { display: none; }
+  table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  table.stack tbody tr:last-child { border-bottom: none; }
+  table.stack td { border-bottom: none; padding: 3px 14px; }
+  table.stack td[data-h]::before { content: attr(data-h); display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+}
